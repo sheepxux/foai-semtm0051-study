@@ -100,3 +100,13 @@ ChatGPT（OpenAI Codex）评阅。正号判断正确，理由需修正。两行�
 > The output is positive because each row contributes −2 on the left and +8 on the right. The positive contribution is larger in magnitude.
 
 中文对照　每行左侧贡献 −2，右侧贡献 +8。正贡献的绝对值更大，所以输出为正。
+
+### CNN 1.1 · 反转卷积核后的解释
+
+> This is negative because the weight is the same, but the pixel values are 2 and 8. Since 8 is larger than 2, the contribution of 8 is larger than 2, so it is negative.
+
+ChatGPT（OpenAI Codex）评阅。正确判断负号，已意识到 8 对总和影响更大。“the weight is the same” 需要明确是绝对值相同，两列分别为 +1 和 −1。每行贡献 +2、−8，后者绝对值更大，需说清 8 乘的是负权重。信心未报。下一步用不同权重幅度做一次简短迁移检查，再进入步幅、填充。
+
+> The weights have the same magnitude but opposite signs. In each row, the negative contribution (−8) outweighs the positive contribution (+2), so the output is negative.
+
+中文对照　权重的绝对值相同，符号相反。每行负贡献 −8 的绝对值大于正贡献 +2，所以输出为负。
