@@ -1,0 +1,102 @@
+<div id="foai-pairs8" lang="zh-CN" role="region" aria-label="固定自编码器，对比加入第三张图片前后的重构误差">
+  <style>
+    #foai-pairs8 {display:grid;gap:12px;--mark:color-mix(in srgb,var(--viz-series-2) 64%,var(--foreground));--train:color-mix(in srgb,var(--viz-series-1) 68%,var(--foreground))}
+    #foai-pairs8 .pairhead {padding-right:80px}
+    #foai-pairs8 .pixelmap {display:block;width:55px;height:55px;margin-inline:auto}
+    #foai-pairs8 .emptycell {display:grid;place-items:center;height:55px;width:55px;margin:auto;border:1px dashed var(--border);border-radius:6px;color:var(--foreground)}
+    #foai-pairs8 .fixedrow {display:table-row}
+    #foai-pairs8 .fixedrow[hidden] {display:none}
+    #foai-pairs8 .score {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+    #foai-pairs8 .amount {font-size:1.3em;font-weight:500;line-height:1.4}
+    #foai-pairs8 .accented {color:var(--mark);font-weight:500}
+    #foai-pairs8 .pairtitle {font-weight:500;color:var(--train)}
+  </style>
+  <div class="pairhead">
+    <div class="text-small text-muted">普通 AE · 模型参数固定</div>
+    <h3>哪些图参与计算 Loss？</h3>
+  </div>
+  <div class="viz-controls">
+    <label class="form-check form-switch">
+      <input id="ae8-add" type="checkbox" class="form-check-input">
+      <span class="form-check-label">加入训练图「4」，编码到 −0.5</span>
+    </label>
+  </div>
+  <table class="table table-sm tabular-nums" aria-label="每张训练图的重构误差，以不相同的像素格数计算">
+    <thead>
+      <tr><th class="text-center" scope="col">训练原图</th><th class="text-center" scope="col">坐标 z</th><th class="text-center" scope="col">解码图</th><th class="text-center" scope="col">错几格</th></tr>
+    </thead>
+    <tbody id="ae8-body"></tbody>
+  </table>
+  <div class="score tabular-nums" role="status" aria-live="polite">
+    <span id="ae8-count" class="pairtitle"></span>
+    <span>每张图平均错 <span class="amount" id="ae8-mean"></span> 格</span>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('foai-pairs8');
+  const field=id=>root.querySelector('#ae8-'+id);
+  const input=field('add');
+  const one=['00100','01100','00100','00100','01110'];
+  const seven=['11111','00001','00010','00100','01000'];
+  const four=['10010','10010','11111','00010','00010'];
+  const blob=['00000','11010','11111','01110','00000'];
+  const examples=[['−2','1',one,one],['+2','7',seven,seven],['−0.5','4',four,blob]];
+  const ns='http://www.w3.org/2000/svg';
+  function grid(cell,data,description){
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 55 55');
+    svg.setAttribute('class','pixelmap');
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',description);
+    data.forEach((row,y)=>[...row].forEach((bit,x)=>{
+      const rect=document.createElementNS(ns,'rect');
+      for(const [key,val] of Object.entries({x:x*11+.5,y:y*11+.5,width:10,height:10,rx:1.5,fill:bit==='1'?'var(--foreground)':'color-mix(in srgb,var(--foreground) 8%,var(--background))'}))rect.setAttribute(key,val);
+      svg.append(rect);
+    }));
+    cell.append(svg);
+  }
+  function draw(){
+    const rows=field('body');
+    rows.replaceChildren();
+    const errors=[];
+    examples.forEach(([z,name,source,result],i)=>{
+      const included=i!==2||input.checked;
+      const row=rows.insertRow();
+      const [origin,pos,out,loss]=Array.from({length:4},()=>{
+        const td=row.insertCell();td.className='text-center';return td;
+      });
+      if(included){
+        grid(origin,source,'原图，数字 '+name);
+        const n=[...source.join('')].reduce((sum,bit,k)=>sum+Number(bit!==result.join('')[k]),0);
+        errors.push(n);
+        loss.textContent=String(n);
+        if(n)loss.classList.add('accented');
+      }else{
+        const span=document.createElement('span');
+        span.className='emptycell text-small';span.textContent='无原图';
+        origin.append(span);
+        loss.textContent='未计入';
+      }
+      pos.textContent=z;
+      if(i===2)pos.classList.add('pairtitle');
+      grid(out,result,i===2?'相同的模糊图案':'还原出的数字 '+name);
+    });
+    field('count').textContent=errors.length+' 张训练图';
+    field('mean').textContent=String(errors.reduce((x,y)=>x+y,0)/errors.length);
+  }
+  function restore(s){
+    input.checked=s?.modelContent?.demo==='ae8-training-pairs'&&s.modelContent.added===true;
+    draw();
+  }
+  input.addEventListener('change',()=>{
+    draw();
+    if(typeof window.openai?.setWidgetState==='function')window.openai.setWidgetState({modelContent:{demo:'ae8-training-pairs',added:input.checked},privateContent:null}).catch(()=>{});
+  });
+  window.addEventListener('openai:set_globals',event=>{
+    const g=event.detail?.globals;
+    if(g&&Object.prototype.hasOwnProperty.call(g,'widgetState'))restore(g.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>

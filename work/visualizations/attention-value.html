@@ -1,0 +1,47 @@
+<div id="attention-value-91" lang="zh-CN" role="region" aria-label="固定 Q 和 K，调整第二个值并比较注意力权重与输出">
+  <style>
+    #attention-value-91 {display:grid;gap:14px}
+    #attention-value-91 .av-head {padding-right:90px}
+    #attention-value-91 .av-weight {color:color-mix(in srgb,var(--viz-series-1) 60%,var(--foreground));font-weight:500}
+    #attention-value-91 .av-change {color:color-mix(in srgb,var(--viz-series-2) 60%,var(--foreground));font-weight:500}
+    #attention-value-91 .av-total {display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+    #attention-value-91 .av-controls {display:grid;gap:6px}
+    #attention-value-91 .av-table {margin:0}
+  </style>
+  <div class="av-head"><h3>两个词的加权结果</h3><div class="text-muted text-small">同一个 Query · 两个 Key 固定</div></div>
+  <table class="table table-sm tabular-nums av-table">
+    <thead><tr><th scope="col">词</th><th class="text-end" scope="col">权重</th><th class="text-end" scope="col">Value</th><th class="text-end" scope="col">加权后</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A</th><td class="av-weight text-end">75%</td><td class="text-end">4</td><td class="text-end">3</td></tr>
+      <tr><th scope="row">B</th><td class="av-weight text-end">25%</td><td class="av-change text-end" id="av-v">8</td><td class="av-change text-end" id="av-part">2</td></tr>
+    </tbody>
+  </table>
+  <div class="av-controls">
+    <label class="av-total" for="av-slide"><span>词 B 的 Value</span><span class="av-change tabular-nums" id="av-label">8</span></label>
+    <input type="range" id="av-slide" min="0" max="20" step="4" value="8" class="form-range" />
+    <div class="av-total text-small text-muted"><span>0</span><span>20</span></div>
+  </div>
+  <div class="av-total tabular-nums" role="status" aria-live="polite"><span>Attention 输出</span><h2 class="av-change" id="av-out">5</h2></div>
+</div>
+<script>
+(()=>{
+ const r=document.getElementById('attention-value-91'), e=id=>r.querySelector('#av-'+id), slide=e('slide');
+ function show(v){
+   const n=Number.isFinite(v)&&v>=0&&v<=20&&v%4===0?v:8;
+   slide.value=String(n);
+   e('label').textContent=e('v').textContent=String(n);
+   e('part').textContent=String(n/4);
+   e('out').textContent=String(3+n/4);
+ }
+ function restore(s){show(s?.modelContent?.demo==='attention91'?s.modelContent.valueB:8)}
+ slide.addEventListener('input',()=>show(slide.valueAsNumber));
+ slide.addEventListener('change',()=>{
+   if(typeof window.openai?.setWidgetState==='function')window.openai.setWidgetState({modelContent:{demo:'attention91',valueB:slide.valueAsNumber},privateContent:null}).catch(()=>{});
+ });
+ window.addEventListener('openai:set_globals',ev=>{
+   const g=ev.detail?.globals;
+   if(g&&Object.prototype.hasOwnProperty.call(g,'widgetState'))restore(g.widgetState);
+ });
+ restore(window.openai?.widgetState);
+})();
+</script>

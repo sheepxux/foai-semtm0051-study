@@ -1,0 +1,105 @@
+<div id="vae22" lang="zh-CN" role="region" aria-label="改变正态分布的均值和标准差，观察潜在坐标的分布">
+  <style>
+    #vae22{display:grid;gap:12px;--density:color-mix(in srgb,var(--viz-series-1) 70%,var(--foreground));--center:color-mix(in srgb,var(--viz-series-2) 65%,var(--foreground))}
+    #vae22 .va22-head{padding-right:84px}
+    #vae22 .va22-scene{width:100%;height:auto;display:block}
+    #vae22 .va22-scene text{font-family:inherit;font-variant-numeric:tabular-nums;dominant-baseline:central}
+    #vae22 .va22-read{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;font-variant-numeric:tabular-nums}
+    #vae22 .va22-band{color:var(--density);font-weight:500}
+  </style>
+  <div class="va22-head"><div class="text-small text-muted">Week 8 · 2.2　同一张手写数字 7</div><h3>潜在坐标 z 的正态分布</h3></div>
+  <svg class="va22-scene" role="img" aria-label="正态密度与重复采样得到的坐标"></svg>
+  <div class="va22-read" aria-live="polite" role="status">
+    <span class="va22-band" id="vae22-band"></span>
+    <span id="vae22-var"></span>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">均值 μ <output for="vae22-m" class="tabular-nums" id="vae22-om">2.0</output>
+      <input class="form-range" id="vae22-m" type="range" min="-2" max="2" step="0.1" value="2">
+    </label>
+    <label class="form-label">标准差 σ <output for="vae22-s" class="tabular-nums" id="vae22-os">0.5</output>
+      <input class="form-range" id="vae22-s" type="range" min="0.3" max="1.5" step="0.1" value="0.5">
+    </label>
+  </div>
+  <div class="viz-row"><button class="btn" type="button" id="vae22-new">重新采样 40 次</button><span class="text-small text-muted">每个圆点代表一次采样</span></div>
+</div>
+<script>
+(()=>{
+  const r=document.getElementById('vae22'), svg=r.querySelector('svg'),el=id=>r.querySelector('#vae22-'+id);
+  let noise=[],scale=6;
+  function randoms(){
+    return Array.from({length:40},()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()));
+  }
+  function add(tag,obj){
+    const it=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [k,v] of Object.entries(obj))it.setAttribute(k,v);
+    svg.append(it);
+    return it;
+  }
+  const blue='var(--density)', orange='var(--center)', base='var(--foreground)', edge='color-mix(in srgb,var(--foreground) 30%,var(--background))';
+  const label=(x,y,t,fill=base,anchor='middle',fs=12)=>{
+    add('text',{x,y,fill,'text-anchor':anchor,'font-size':fs}).textContent=t;
+  };
+  const num=v=>v.toFixed(1).replace('-','−');
+  function draw(){
+    const w=r.getBoundingClientRect().width;
+    if(w<1)return;
+    const mu=+el('m').value, s=+el('s').value;
+    const x=z=>w/2+z*(w-32)/(2*scale);
+    const y=z=>144-107*.3/s*Math.exp(-.5*((z-mu)/s)**2);
+    const curve=(lo,hi)=>Array.from({length:241},(_,i)=>{
+      const v=lo+(hi-lo)*i/240;return x(v).toFixed(2)+' '+y(v).toFixed(2);
+    }).join(' L');
+    svg.setAttribute('viewBox','0 0 '+w+' 210');
+    svg.replaceChildren();
+    const a=mu-s,b=mu+s;
+    const full=curve(-scale,scale);
+    add('path',{d:'M'+full+' L'+x(scale)+' 144 H'+x(-scale)+' Z',fill:blue,opacity:.09});
+    add('path',{d:'M'+curve(a,b)+' L'+x(b)+' 144 H'+x(a)+' Z',fill:blue,opacity:.32});
+    add('path',{d:'M'+full,fill:'none',stroke:blue,'stroke-width':2.2});
+    add('line',{x1:16,x2:w-16,y1:144,y2:144,stroke:edge});
+    add('line',{x1:x(mu),x2:x(mu),y1:26,y2:144,stroke:orange,'stroke-width':1.7,'stroke-dasharray':'4 3'});
+    label(x(mu),12,'μ = '+num(mu),orange,'middle',14);
+    label(0,12,'概率密度',base,'start');
+    label(w-1,128,'z',base,'end',14);
+    const step=w<460?2:1;
+    for(let i=-scale;i<=scale;i+=step){
+      add('line',{x1:x(i),x2:x(i),y1:144,y2:149,stroke:edge});
+      label(x(i),160,String(i).replace('-','−'));
+    }
+    for(const [i,v] of noise.entries()){
+      add('circle',{cx:x(mu+s*v),cy:180+7*(i%4),r:3.3,fill:blue,opacity:.66});
+    }
+    el('om').textContent=num(mu);el('os').textContent=num(s);
+    el('var').textContent='方差 σ² = '+(s*s).toFixed(2);
+    el('band').textContent='蓝色深区约占 68%　['+num(a)+', '+num(b)+']';
+    svg.setAttribute('aria-label','正态分布，均值 '+num(mu)+'，标准差 '+num(s)+'，约 68% 的概率集中在 '+num(a)+' 到 '+num(b)+'，下方是 40 次模拟采样。');
+  }
+  function setNoise(ns){
+    noise=ns;
+    scale=Math.max(6,2*Math.ceil((2+1.5*Math.max(...ns.map(Math.abs)))/2));
+    draw();
+  }
+  function save(){
+    if(typeof window.openai?.setWidgetState==='function')window.openai.setWidgetState({modelContent:{topic:'vae22',mu:+el('m').value,sigma:+el('s').value},privateContent:{noise}}).catch(()=>{});
+  }
+  function load(state){
+    const model=state?.modelContent,ns=state?.privateContent?.noise;
+    const ok=model?.topic==='vae22';
+    el('m').value=ok&&Number.isFinite(model.mu)?model.mu:2;
+    el('s').value=ok&&Number.isFinite(model.sigma)?model.sigma:.5;
+    setNoise(ok&&Array.isArray(ns)&&ns.length===40&&ns.every(x=>Number.isFinite(x)&&Math.abs(x)<8)?ns.slice():randoms());
+  }
+  for(const id of ['m','s']){
+    el(id).addEventListener('input',draw);
+    el(id).addEventListener('change',save);
+  }
+  el('new').addEventListener('click',()=>{setNoise(randoms());save()});
+  window.addEventListener('openai:set_globals',e=>{
+    const g=e.detail?.globals;
+    if(g&&Object.prototype.hasOwnProperty.call(g,'widgetState'))load(g.widgetState);
+  });
+  load(window.openai?.widgetState);
+  new ResizeObserver(draw).observe(r);
+})();
+</script>

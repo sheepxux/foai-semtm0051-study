@@ -1,0 +1,140 @@
+<div id="foai-skip9" lang="zh-CN" role="region" aria-label="残差连接的前向计算与梯度回传">
+  <style>
+    #foai-skip9 {display:grid;gap:10px;--res-blue:color-mix(in srgb,var(--viz-series-1) 76%,var(--foreground));--res-gold:color-mix(in srgb,var(--viz-series-2) 76%,var(--foreground));--res-ink:color-mix(in srgb,var(--foreground) 78%,var(--background))}
+    #foai-skip9 .rs-head {padding-right:90px;min-height:42px}
+    #foai-skip9 .rs-diagram {display:block;width:100%;font-size:14px;overflow:visible}
+    #foai-skip9 .rs-params {display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
+    #foai-skip9 .rs-gain {flex:1 1 150px;min-width:120px;display:grid;gap:3px}
+    #foai-skip9 .rs-label {display:flex;justify-content:space-between;gap:8px}
+    #foai-skip9 .rs-controls {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;justify-content:space-between}
+  </style>
+  <div class="rs-head"><h3>残差连接</h3><div class="text-small text-muted">单个 token · 归一化前</div></div>
+  <div class="rs-controls">
+    <div class="viz-row" role="group" aria-label="传播方向">
+      <button class="btn" type="button" aria-pressed="true" id="rs-forward">前向计算</button>
+      <button class="btn" type="button" aria-pressed="false" id="rs-backward">反向传播</button>
+    </div>
+    <label class="form-check form-switch"><input type="checkbox" id="rs-skip" class="form-check-input" checked><span class="form-check-label">保留捷径</span></label>
+  </div>
+  <svg class="rs-diagram tabular-nums" role="img" height="326" aria-label="输入经过变换分支和捷径后逐项相加"></svg>
+  <div class="rs-params">
+    <div class="rs-gain">
+      <label class="rs-label" for="rs-factor"><span>变换分支的系数 a</span><strong class="tabular-nums" id="rs-value">0</strong></label>
+      <input type="range" id="rs-factor" class="form-range" min="-1" max="1" step="0.5" value="0">
+      <div class="rs-label text-small text-muted"><span>−1</span><span>0</span><span>1</span></div>
+    </div>
+  </div>
+  <div role="status" aria-live="polite" class="text-center tabular-nums" id="rs-result"></div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('foai-skip9'), get=s=>root.querySelector(s);
+  const svg=get('.rs-diagram'), fwd=get('#rs-forward'), back=get('#rs-backward'), sw=get('#rs-skip'), slider=get('#rs-factor');
+  const blue='var(--res-blue)', gold='var(--res-gold)', ink='var(--res-ink)', fg='var(--foreground)', bg='var(--background)';
+  let reverse=false;
+  const num=v=>String(v).replace('-','−');
+  const vec=v=>'['+v.map(num).join(', ')+']';
+  function put(tag, attrs, text){
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    if(text!==undefined) el.textContent=text;
+    svg.appendChild(el);
+  }
+  function label(x,y,t,c=fg,size=14,weight=400){
+    put('text',{x,y,fill:c,'text-anchor':'middle','dominant-baseline':'central','font-size':size,'font-weight':weight},t);
+  }
+  function arrow(x,y,z,end,c){
+    const d=Math.sign(end-y), dir=Math.sign(z-x), r=Math.min(11,Math.abs(z-x)/2);
+    const path=x===z?'M'+x+' '+y+'V'+end:
+      'M'+x+' '+y+'H'+(z-dir*r)+'Q'+z+' '+y+' '+z+' '+(y+d*r)+'V'+end;
+    put('path',{d:path+' M'+(z-4.5)+' '+(end-d*6)+'L'+z+' '+end+'l4.5 '+(-d*6),fill:'none',stroke:c,'stroke-width':1.9,'stroke-linecap':'round','stroke-linejoin':'round'});
+  }
+  function draw(){
+    const w=Math.floor(svg.getBoundingClientRect().width);
+    if(!w) return;
+    const m=w/2, delta=Math.min(w*.252,178), l=m-delta,r=m+delta;
+    const cw=Math.min(52,Math.floor((w/2-13)/3)), font=cw<39?12:15;
+    const a=Number(slider.value), on=sw.checked, factor=a+Number(on);
+    const input=reverse?[1,1,1]:[4,-2,1], part=input.map(v=>v*a), out=input.map(v=>v*factor);
+    const title=reverse?'输入梯度':'输出 y';
+    const status=title+'  '+vec(out)+'　·　梯度倍率 '+num(factor)+'×';
+    get('#rs-result').textContent=status;
+    get('#rs-value').textContent=num(a);
+    fwd.setAttribute('aria-pressed',String(!reverse));
+    back.setAttribute('aria-pressed',String(reverse));
+    svg.replaceChildren();
+    svg.setAttribute('viewBox','0 0 '+w+' 326');
+    svg.setAttribute('aria-label',(reverse?'从下向上回传梯度':'从上向下计算输出')+'，变换分支 '+vec(part)+'，捷径'+(on?vec(input):'关闭')+'，'+status);
+    function vector(x,y,vals,c,emphasis=false){
+      const width=cw*3;
+      put('rect',{x:x-width/2,y:y-17,width,height:34,rx:8,fill:'color-mix(in srgb,'+c+' '+(emphasis?14:8)+'%,'+bg+')',stroke:'color-mix(in srgb,'+c+' '+(emphasis?74:50)+'%,'+bg+')','stroke-width':emphasis?1.5:1});
+      for(const sign of [-1,1]){
+        const col=x+sign*cw/2;
+        put('line',{x1:col,y1:y-16,x2:col,y2:y+16,stroke:'color-mix(in srgb,'+c+' 25%,'+bg+')'});
+      }
+      vals.forEach((v,i)=>label(x+(i-1)*cw,y,num(v),fg,font,emphasis?600:500));
+    }
+    const thin=(x,y,z,end,c)=>put('line',{x1:x,y1:y,x2:z,y2:end,stroke:c,'stroke-width':1.9,'stroke-linecap':'round'});
+    function lane(x,c){
+      if(reverse){
+        arrow(m,242,x,186,c);
+        thin(x,140,x,136,c);
+        thin(x,109,x,92,c);
+        thin(x,92,m+Math.sign(x-m)*19,92,c);
+        const s=Math.sign(x-m);
+        thin(m+s*25,87.5,m+s*19,92,c);
+        thin(m+s*25,96.5,m+s*19,92,c);
+      }else{
+        arrow(m,86,x,138,c);
+        thin(x,184,x,190,c);
+        thin(x,216,x,232,c);
+        const s=Math.sign(x-m);
+        thin(x,232,m+s*19,232,c);
+        thin(m+s*25,227.5,m+s*19,232,c);
+        thin(m+s*25,236.5,m+s*19,232,c);
+      }
+    }
+    const split=reverse?242:86, sum=reverse?92:232;
+    if(reverse){arrow(m,74,m,62,ink);thin(m,242,m,263,ink)}
+    else{thin(m,61,m,86,ink);arrow(m,250,m,264,ink)}
+    lane(l,blue);
+    if(on) lane(r,gold);
+    put('circle',{cx:m,cy:split,r:3.8,fill:ink});
+    put('circle',{cx:m,cy:sum,r:14,fill:bg,stroke:ink,'stroke-width':1.6});
+    if(on){thin(m-6,sum,m+6,sum,ink);thin(m,sum-6,m,sum+6,ink)}
+    else label(m,sum,'直通',fg,11);
+    label(m,12,reverse?'输入梯度 ∂L/∂x':'输入 x',fg,14,500);
+    vector(m,41,reverse?out:input,ink,reverse);
+    vector(l,161,part,blue);
+    if(on) vector(r,161,input,gold);
+    else {
+      put('rect',{x:r-cw*1.5,y:144,width:cw*3,height:34,rx:8,fill:'none',stroke:'var(--muted-foreground)','stroke-dasharray':'4 4'});
+      label(r,161,'已断开','var(--muted-foreground)',13);
+    }
+    const ly=reverse?122:203;
+    label(l,ly,reverse?'变换梯度 ×'+num(a):'变换 F(x)',blue,cw<40?12:14,500);
+    label(r,ly,on?(reverse?'捷径梯度 ×1':'捷径 x'):'捷径关闭',on?gold:'var(--muted-foreground)',cw<40?12:14,500);
+    vector(m,284,reverse?input:out,ink,!reverse);
+    label(m,314,reverse?'传入梯度 ∂L/∂y':'输出 y',fg,14,500);
+  }
+  function restore(state){
+    const s=state?.modelContent;
+    reverse=s?.backward===true;
+    sw.checked=s?.shortcut!==false;
+    slider.value=[-1,-.5,0,.5,1].includes(s?.coefficient)?s.coefficient:0;
+    draw();
+  }
+  function commit(){
+    draw();
+    window.openai?.setWidgetState?.({modelContent:{backward:reverse,shortcut:sw.checked,coefficient:Number(slider.value)},privateContent:null}).catch(()=>{});
+  }
+  fwd.addEventListener('click',()=>{reverse=false;commit()});
+  back.addEventListener('click',()=>{reverse=true;commit()});
+  slider.addEventListener('input',draw);
+  slider.addEventListener('change',commit);
+  sw.addEventListener('change',commit);
+  window.addEventListener('openai:set_globals',e=>{const g=e.detail?.globals;if(g&&'widgetState' in g) restore(g.widgetState)});
+  restore(window.openai?.widgetState);
+  new ResizeObserver(draw).observe(svg);
+})();
+</script>

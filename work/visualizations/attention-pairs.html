@@ -1,0 +1,53 @@
+<div id="pairs-97" lang="zh-CN" role="region" aria-label="完整自注意力中 Query 和 Key 的配对数">
+<style>
+#pairs-97{display:grid;gap:12px;--old:color-mix(in srgb,var(--viz-series-1) 70%,var(--foreground));--new:color-mix(in srgb,var(--viz-series-2) 72%,var(--foreground))}
+#pairs-97 .pm-grid{display:grid;grid-template-columns:42px repeat(6,minmax(0,1fr));gap:4px;max-width:460px;width:100%;margin:auto;font-size:13px}
+#pairs-97 .pm-grid span{display:grid;place-items:center;min-height:30px;border-radius:4px}
+#pairs-97 .pm-grid .score{background:color-mix(in srgb,var(--tone) 15%,var(--background));color:var(--tone);font-size:17px}
+#pairs-97 .pm-grid .empty{background:color-mix(in srgb,var(--foreground) 4%,var(--background))}
+#pairs-97 .pm-foot{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap;font-weight:500}
+#pairs-97 .pm-old{color:var(--old)}
+#pairs-97 .pm-new{color:var(--new)}
+</style>
+<div style="padding-right:90px"><h3>一个格子，一个点积</h3><div class="text-small">行是 Query，列是 Key · 单头无遮罩</div></div>
+<div class="viz-row" role="group" aria-label="句子长度">
+<button type="button" class="btn" aria-pressed="true">3 个 token</button>
+<button type="button" class="btn" aria-pressed="false">6 个 token</button>
+</div>
+<div class="pm-grid" role="img"></div>
+<div class="pm-foot tabular-nums" role="status" aria-live="polite"><span class="pm-old">● 原有 9 格</span><span class="pm-new"></span><strong></strong></div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('pairs-97'),grid=root.querySelector('.pm-grid'),buttons=root.querySelectorAll('button');
+ const words=['I','love','cats','and','dogs','too'];
+ function draw(n){
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===3*(i+1))));
+   grid.replaceChildren();
+   function cell(text,cls='',tone=''){
+     const el=document.createElement('span');el.textContent=text;el.className=cls;
+     if(tone)el.style.setProperty('--tone',tone);grid.appendChild(el);
+   }
+   cell('Q / K','text-small');
+   words.forEach((w,i)=>cell(i<n?w:''));
+   words.forEach((w,i)=>{
+     cell(i<n?w:'');
+     words.forEach((k,j)=>{
+       const old=i<3&&j<3;
+       if(i>=n||j>=n)cell('','empty');
+       else cell(old?'●':'＋','score',old?'var(--old)':'var(--new)');
+     });
+   });
+   grid.setAttribute('aria-label',words.slice(0,n).join(' ')+'，共 '+n+' 行，每行 '+n+' 个分数');
+   root.querySelector('.pm-new').textContent='＋ 新增 '+(n*n-9)+' 格';
+   root.querySelector('strong').textContent='共 '+n*n+' 个分数';
+ }
+ function restore(s){draw(s?.modelContent?.tokens===6?6:3)}
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+   const tokens=3*(i+1);draw(tokens);
+   window.openai?.setWidgetState?.({modelContent:{tokens},privateContent:null}).catch(()=>{});
+ }));
+ window.addEventListener('openai:set_globals',e=>{const g=e.detail?.globals;if(g&&'widgetState' in g)restore(g.widgetState)});
+ restore(window.openai?.widgetState);
+})();
+</script>

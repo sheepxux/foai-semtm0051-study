@@ -1,0 +1,1275 @@
+{
+  "schema_version": "1.0",
+  "profile": "full",
+  "topic": "SEMTM0051 Foundations of AI",
+  "created": "2026-12-05",
+  "updated": "2026-12-11",
+  "settings": {
+    "leitner_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "review_batch_size": 8,
+    "interleaving": "auto",
+    "teach_pace": "step"
+  },
+  "knowledge_points": [
+    {
+      "id": "kp01",
+      "title": "矩阵乘法、转置与2x2求逆",
+      "importance": "core",
+      "knowledge_type": "procedural",
+      "status": "active",
+      "mastery": "solid",
+      "leitner_box": 2,
+      "next_review": "2026-12-14",
+      "attempts": [
+        {
+          "at": "2026-12-05",
+          "phase": "diagnostic",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Compute xW for row vector (3,-1) and 2x2 matrix [[2,0],[1,4]]",
+          "interaction": "plain_qa",
+          "source": "file",
+          "id": "kp01-1"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "retest",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "careless",
+          "question": "Unit Exam 1 Q1: Compute xW for row vector (2,-3) and write W^T",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Q1(a) numbers (8,8) right but wrote as column vector (2x1) instead of row vector (1x2); Q1(b) W^T exact.",
+          "id": "kp01-2"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 3,
+          "error_type": "misconception",
+          "question": "Exam 2 Q1, Q2, Q21b: Row*matrix, 2x2 matrix inverse",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Q1a c=3 slip (3*0=3 -> 7); Q2 swapped b,c instead of negating in place; Q21b c=3 forgot 1/(ad-bc)=1/8.",
+          "id": "kp01-3"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "correct",
+          "hint_level": 0,
+          "confidence": 3,
+          "source": "file",
+          "note": "Capsule Exam Q8a: 2x2 matrix inverse 100% fixed!",
+          "id": "kp01-4"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-08",
+          "error_type": "careless",
+          "high_confidence": false,
+          "remedy": "Named once; no re-teaching needed.",
+          "resolved": true,
+          "question": "Unit Exam 1 Q1: Compute xW for row vector (2,-3) and write W^T"
+        },
+        {
+          "at": "2026-12-09",
+          "error_type": "misconception",
+          "high_confidence": false,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": true,
+          "question": "Exam 2 Q1, Q2, Q21b: Row*matrix, 2x2 matrix inverse"
+        }
+      ],
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "id": "kp02",
+      "title": "偏导数、链式法则与下标记号",
+      "importance": "core",
+      "knowledge_type": "procedural",
+      "status": "active",
+      "mastery": "solid",
+      "leitner_box": 2,
+      "next_review": "2026-12-14",
+      "attempts": [
+        {
+          "at": "2026-12-05",
+          "phase": "diagnostic",
+          "result": "dont_know",
+          "hint_level": 0,
+          "question": "Compute partial derivative dL/dw for L(w,b)=(2w+b-5)^2",
+          "interaction": "plain_qa",
+          "source": "file",
+          "id": "kp02-1"
+        },
+        {
+          "at": "2026-12-05",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "question": "Compute partial derivative dF/db for F(w,b)=4w^2+2wb+b^3-6w",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got 3b+2w; held w constant correctly, dropped exponent on b^3 (should be 3b^2)",
+          "id": "kp02-2"
+        },
+        {
+          "at": "2026-12-05",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Compute partial derivative dG/dx for G(x,y)=x^4-5x^2y+3y^2+8",
+          "interaction": "plain_qa",
+          "source": "file",
+          "id": "kp02-3"
+        },
+        {
+          "at": "2026-12-05",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Using chain rule compute dL/db for L(w,b)=(4w-3b+1)^2",
+          "interaction": "plain_qa",
+          "source": "file",
+          "id": "kp02-4"
+        },
+        {
+          "at": "2026-12-05",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "question": "Compute dg2/dw2 and state object type (scalar/vector/matrix)",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got 3 right, omitted second part (scalar)",
+          "id": "kp02-5"
+        },
+        {
+          "at": "2026-12-06",
+          "phase": "retest",
+          "result": "correct",
+          "hint_level": 0,
+          "confidence": 3,
+          "question": "Compute partial derivative dL/dw for L(w,b)=(5w+2b-3)^2",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "id": "kp02-6"
+        },
+        {
+          "at": "2026-12-07",
+          "phase": "review",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Compute dg3/dw2 and state object type for X=[[-3,6],[2,5],[0,-1]]",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "id": "kp02-7"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "careless",
+          "question": "Unit Exam 1 Q2 & Q8: Chain rule partial derivatives and dg2/dw3 + object type",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Q2 chain rule 2/2 exact; Q8 derived 4w2-3w3 right and identified scalar (spelled scaler) but dropped minus sign (wrote 3 instead of -3).",
+          "id": "kp02-8"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 3,
+          "error_type": "careless",
+          "question": "Exam 2 Q3, Q11: Chain rule and index partial derivatives",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Q11 2/2 fixed minus signs!; Q3 c=3 careless slip keeping exponent ^2 after differentiating u^2.",
+          "id": "kp02-9"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "correct",
+          "hint_level": 0,
+          "confidence": 3,
+          "source": "file",
+          "note": "Capsule Exam Q8b: chain rule exponent drop 100% fixed!",
+          "id": "kp02-10"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-08",
+          "error_type": "careless",
+          "high_confidence": false,
+          "remedy": "Named once; no re-teaching needed.",
+          "resolved": true,
+          "question": "Unit Exam 1 Q2 & Q8: Chain rule partial derivatives and dg2/dw3 + object type"
+        },
+        {
+          "at": "2026-12-09",
+          "error_type": "careless",
+          "high_confidence": false,
+          "remedy": "Named once; no re-teaching needed.",
+          "resolved": true,
+          "question": "Exam 2 Q3, Q11: Chain rule and index partial derivatives"
+        }
+      ],
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "id": "kp03",
+      "title": "最小二乘损失与常数/直线回归",
+      "importance": "core",
+      "knowledge_type": "conceptual",
+      "status": "active",
+      "mastery": "fuzzy",
+      "leitner_box": 1,
+      "next_review": "2026-12-10",
+      "attempts": [
+        {
+          "at": "2026-12-05",
+          "phase": "diagnostic",
+          "result": "partial",
+          "hint_level": 0,
+          "question": "Constant model squared-error minimiser b* and summary statistic for y=1,5,6,8",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got b*=5 right; did not know English term mean",
+          "id": "kp03-1"
+        },
+        {
+          "at": "2026-12-05",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Line through origin optimal slope a* and residual r2 on (1,3),(2,4),(2,8)",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got a*=3; initially typed r2=0 then self-corrected to r2=2",
+          "id": "kp03-2"
+        },
+        {
+          "at": "2026-12-06",
+          "phase": "retest",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "misconception",
+          "question": "Constant model b* minimiser, statistic name, and residual r4 for y=3,3,6,12",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got b*=6 right; omitted English term 'mean'; computed r4=60 (6*12-12) confusing constant model f(x)=b with multiplying by input/target",
+          "id": "kp03-3"
+        },
+        {
+          "at": "2026-12-07",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "memory_lapse",
+          "question": "Constant model b*, statistic name, and residual r3 for y=2,2,5,7",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Fixed misconception! Got b*=4 and r3=-1 completely right; memory_lapse on English word 'mean'",
+          "id": "kp03-4"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "memory_lapse",
+          "question": "Unit Exam 1 Q3 & Q9: Constant model mean/residual and squared vs absolute loss outliers",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Q3 2/2 fixed old misconception and recalled mean + r1=6; Q9 got squared-error b*=2 right, omitted absolute loss median=0 and outlier explanation.",
+          "id": "kp03-5"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 3,
+          "error_type": "careless",
+          "question": "Exam 2 Q4, Q12: Constant model mean/median and outlier sensitivity",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Concepts solid; Q4 c=3 addition slip (35/5 wrote 5); Q12 wrote Chinese median and named y5=20 instead of squared-error loss.",
+          "id": "kp03-6"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-06",
+          "error_type": "misconception",
+          "high_confidence": false,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": false,
+          "question": "Constant model b* minimiser, statistic name, and residual r4 for y=3,3,6,12"
+        },
+        {
+          "at": "2026-12-07",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false,
+          "question": "Constant model b*, statistic name, and residual r3 for y=2,2,5,7"
+        },
+        {
+          "at": "2026-12-08",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false,
+          "question": "Unit Exam 1 Q3 & Q9: Constant model mean/residual and squared vs absolute loss outliers"
+        },
+        {
+          "at": "2026-12-09",
+          "error_type": "careless",
+          "high_confidence": false,
+          "remedy": "Named once; no re-teaching needed.",
+          "resolved": false,
+          "question": "Exam 2 Q4, Q12: Constant model mean/median and outlier sensitivity"
+        }
+      ],
+      "secondary_types": [
+        "procedural"
+      ],
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "kp04",
+      "title": "设计矩阵、正规方程与非线性基函数",
+      "importance": "core",
+      "knowledge_type": "procedural",
+      "status": "active",
+      "mastery": "weak",
+      "leitner_box": 1,
+      "next_review": "2026-12-12",
+      "attempts": [
+        {
+          "at": "2026-12-07",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Build design matrix X, compute X^T X, X^T y and solve normal equations for (-1,0),(0,5),(1,4)",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Handwritten photo: X, X^T X, X^T y, b*=3, a*=2 all completely correct",
+          "id": "kp04-1"
+        },
+        {
+          "at": "2026-12-07",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "confidence": 3,
+          "question": "Identify which model (w1*x+w2*x^2 vs w1*exp(w2*x)) fits linear regression and write Phi for x=1,2,-1",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Correct Model A and exact Phi [[1,1],[2,4],[-1,1]]; refined English exam phrasing to emphasize 'linear in the parameters'",
+          "id": "kp04-2"
+        },
+        {
+          "at": "2026-12-07",
+          "phase": "retest",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "memory_lapse",
+          "question": "Explain how y=w0+w1*x+w2*e^x fits linear regression and write Phi for x=0,1",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Caught 'linear in parameters' but called e^x 'non-linear regression'; forgot how to construct Phi from model (memory_lapse)",
+          "id": "kp04-3"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "misconception",
+          "question": "Unit Exam 1 Q4 & Q10: Linear in parameters explanation and design matrix Phi",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Both Phi matrices exact (Q4b and Q10)! Misconception in Q4a & Q10 reason: wrote 'ln x is linear regression' and 'x^2, sqrt(x) are linear regression, cos(x) is not'.",
+          "id": "kp04-4"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 1,
+          "question": "Unit Exam 1 Q14(a)-(b): Normal equations & 2x2 inverse for (-1,2),(0,2),(1,8)",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "7/7 full marks on Q14 after 3-step English prompt scaffold; X, X^T X, X^T y, inverse, and theta*=(4,3)^T all exact.",
+          "id": "kp04-5"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 3,
+          "error_type": "misconception",
+          "question": "Exam 2 Q5, Q13, Q14, Q21a/d: Linear in parameters and design matrix Phi",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "All 4 Phi matrices 100% exact and Q14b good; Q5b & Q13 c=3 still wrote 'e^x / x^3 is linear regression in parameter'.",
+          "id": "kp04-6"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "incorrect",
+          "hint_level": 0,
+          "confidence": 3,
+          "error_type": "misconception",
+          "source": "file",
+          "note": "Capsule Exam Q9a cold: repeated 'sin(x) and e^x are linear regression in parameter'",
+          "id": "kp04-7"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-07",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false,
+          "question": "Explain how y=w0+w1*x+w2*e^x fits linear regression and write Phi for x=0,1"
+        },
+        {
+          "at": "2026-12-08",
+          "error_type": "misconception",
+          "high_confidence": false,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": false,
+          "question": "Unit Exam 1 Q4 & Q10: Linear in parameters explanation and design matrix Phi"
+        },
+        {
+          "at": "2026-12-09",
+          "error_type": "misconception",
+          "high_confidence": false,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": false,
+          "question": "Exam 2 Q5, Q13, Q14, Q21a/d: Linear in parameters and design matrix Phi"
+        },
+        {
+          "at": "2026-12-11",
+          "error_type": "misconception",
+          "high_confidence": true,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": false
+        }
+      ],
+      "secondary_types": [
+        "conceptual"
+      ],
+      "last_reviewed": "2026-12-11",
+      "priority_flag": true
+    },
+    {
+      "id": "kp05",
+      "title": "梯度下降更新与学习率影响",
+      "importance": "core",
+      "knowledge_type": "conceptual",
+      "status": "active",
+      "mastery": "solid",
+      "leitner_box": 2,
+      "next_review": "2026-12-12",
+      "attempts": [
+        {
+          "at": "2026-12-07",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "question": "Compute a(1), a(2) for L(a)=5a^2, a(0)=1, eta=0.3 and explain too-large/too-small eta",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got a(1)=-2, a(2)=4 completely right; had not been explicitly taught the verbal rules for too large vs too small yet",
+          "id": "kp05-1"
+        },
+        {
+          "at": "2026-12-07",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "question": "Compute r(0), grad=2X^T r(0), and theta(1) for (0,2),(1,5), theta(0)=(0,0), eta=0.1",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got r(0)=(-2,-5)^T, grad_1=-14, and final update theta(1)=(1.4, 1)^T right; slipped on grad_2 (wrote 20 instead of -10)",
+          "id": "kp05-2"
+        },
+        {
+          "at": "2026-12-07",
+          "phase": "retest",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "misread",
+          "question": "What goes wrong in GD if learning rate eta is too small vs too large?",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Swapped 1 and 2; wrote 'learning rate is not stable' instead of 'updates overshoot / loss diverges'; answered diagnostic cue rather than effect",
+          "id": "kp05-3"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "review",
+          "result": "incorrect",
+          "hint_level": 0,
+          "error_type": "misconception",
+          "question": "Unit Exam 1 Q11: What goes wrong in GD if learning rate eta is too small vs too large",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Left blanks and inverted cause/effect ('if ___ is stable, it is too small') instead of stating slow convergence vs overshoot/oscillate/diverge.",
+          "id": "kp05-4"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 1,
+          "question": "Unit Exam 1 Q14(c): Residual, gradient 2X^T r(0), and one GD step theta(1)",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "r(0)=(-2,-2,-8)^T, grad=(-24,-12)^T, theta(1)=(2.4,1.2)^T all completely exact with zero sign slips.",
+          "id": "kp05-5"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "review",
+          "result": "correct",
+          "hint_level": 0,
+          "confidence": 3,
+          "question": "Exam 2 Q6, Q15, Q21c: 1D GD, learning rate effects, 4-point matrix GD",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "8/8 FULL MARKS across Q6 (2/2), Q15 (2/2), and Q21c (4/4)!",
+          "id": "kp05-6"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-07",
+          "error_type": "misread",
+          "high_confidence": false,
+          "remedy": "Re-ask with the key word marked; look for that cue next time.",
+          "resolved": true,
+          "question": "What goes wrong in GD if learning rate eta is too small vs too large?"
+        },
+        {
+          "at": "2026-12-08",
+          "error_type": "misconception",
+          "high_confidence": false,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": true,
+          "question": "Unit Exam 1 Q11: What goes wrong in GD if learning rate eta is too small vs too large"
+        }
+      ],
+      "secondary_types": [
+        "procedural"
+      ],
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "kp06",
+      "title": "二分类、Sigmoid与逻辑回归梯度下降",
+      "importance": "core",
+      "knowledge_type": "conceptual",
+      "status": "active",
+      "mastery": "weak",
+      "leitner_box": 1,
+      "next_review": "2026-12-12",
+      "attempts": [
+        {
+          "at": "2026-12-07",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "question": "Compute sigma(1.2) to 3 s.f., predicted class, and why pass logit through sigmoid",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Calculator decimal 0.7685 correct (needs rounding to 3 s.f. = 0.769 and class = 1); Q2 deferred until cross-entropy formula is taught",
+          "id": "kp06-1"
+        },
+        {
+          "at": "2026-12-07",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Compute binary cross-entropy for p=0.7 when y=1 and y=0 to 3 s.f.",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got 0.3567 and 1.204 right on calculator; clarified 3 s.f. counting (0.357 and 1.20)",
+          "id": "kp06-2"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "retest",
+          "result": "dont_know",
+          "hint_level": 0,
+          "error_type": "memory_lapse",
+          "question": "Unit Exam 1 Q5, Q6, Q12: Sigmoid sketch/eval, binary cross-entropy, tie-breaking",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Q5, Q6, Q12 all left blank (did not recall sigmoid sketch or plug into Formula Sheet equations).",
+          "id": "kp06-3"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Quick Check kp06: Total logistic loss L_log, mistakes E (with tie p=0.5), and gradient X^T(p-y)",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Handwritten photo 100% exact: L_log=0.916, E=1 (caught tie p=0.5 -> class 0), grad=(-0.3,-1)^T.",
+          "id": "kp06-4"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 2,
+          "error_type": "memory_lapse",
+          "question": "Exam 2 Q7, Q8, Q16, Q22: Sigmoid, binary CE, logistic regression GD",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Huge jump: Q7 2/2, Q8 formula exact (1.386->1.39 3sf slip), Q22 7/10! Gaps: Q16a why-sigmoid, tie p=0.5->0 flipped to 1 in Q22b, omitted final theta(1) step in Q22d.",
+          "id": "kp06-5"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "dont_know",
+          "hint_level": 0,
+          "confidence": 1,
+          "error_type": "memory_lapse",
+          "source": "file",
+          "note": "Capsule Exam Q9b & Q10b cold: blank on sigmoid/0-1 loss & mistake bound",
+          "id": "kp06-6"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-08",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false,
+          "question": "Unit Exam 1 Q5, Q6, Q12: Sigmoid sketch/eval, binary cross-entropy, tie-breaking"
+        },
+        {
+          "at": "2026-12-09",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false,
+          "question": "Exam 2 Q7, Q8, Q16, Q22: Sigmoid, binary CE, logistic regression GD"
+        },
+        {
+          "at": "2026-12-11",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false
+        }
+      ],
+      "secondary_types": [
+        "procedural"
+      ],
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "id": "kp07",
+      "title": "Softmax、交叉熵手算与错分率上界",
+      "importance": "core",
+      "knowledge_type": "procedural",
+      "status": "active",
+      "mastery": "fuzzy",
+      "leitner_box": 1,
+      "next_review": "2026-12-12",
+      "attempts": [
+        {
+          "at": "2026-12-07",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "question": "Softmax probabilities for (0,2,2), tie-breaking predicted class, and cross-entropy for c=1",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got p2=p3=0.468 right; p1=0.064 (rounded to 2 s.f. or subtracted from 1 instead of 0.0634); skipped Q2 tie-breaking and Q3 -ln(p1)",
+          "id": "kp07-1"
+        },
+        {
+          "at": "2026-12-08",
+          "phase": "retest",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "misconception",
+          "question": "Unit Exam 1 Q7 & Q13: Softmax 3 s.f., tie-breaking, multi-class CE, mistake bound",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Softmax structure right, but systematic 3 s.f. misconception (0.09 vs 0.0900; 0.064 vs 0.0634 forcing sum=1) and left Q7(b) CE, Q13(a) tie-breaking class 2, Q13(b) mistake bound blank.",
+          "id": "kp07-2"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 2,
+          "error_type": "misconception",
+          "question": "Exam 2 Q9, Q17, Q18: Softmax 3 s.f., multi-class CE, 0-1 loss & mistake bound",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Softmax structure & tie-breaking class 1 right; persistent 3 s.f. bug (0.042 vs 0.0420, 0.024 vs 0.0243), Q9b/Q17b CE errors, Q18 & Q22c mistake bound dont_know.",
+          "id": "kp07-3"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 1,
+          "error_type": "careless",
+          "source": "file",
+          "note": "Capsule Exam Q10a cold: tie-break right, but 0.024 (2 s.f.) forcing sum=1 & forgot CE",
+          "id": "kp07-4"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-08",
+          "error_type": "misconception",
+          "high_confidence": false,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": false,
+          "question": "Unit Exam 1 Q7 & Q13: Softmax 3 s.f., tie-breaking, multi-class CE, mistake bound"
+        },
+        {
+          "at": "2026-12-09",
+          "error_type": "misconception",
+          "high_confidence": false,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": false,
+          "question": "Exam 2 Q9, Q17, Q18: Softmax 3 s.f., multi-class CE, 0-1 loss & mistake bound"
+        },
+        {
+          "at": "2026-12-11",
+          "error_type": "careless",
+          "high_confidence": false,
+          "remedy": "Named once; no re-teaching needed.",
+          "resolved": false
+        }
+      ],
+      "secondary_types": [
+        "conceptual"
+      ],
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "id": "kp08",
+      "title": "神经网络前向、非线性激活与参数量",
+      "importance": "core",
+      "knowledge_type": "conceptual",
+      "status": "active",
+      "mastery": "fuzzy",
+      "leitner_box": 1,
+      "next_review": "2026-12-12",
+      "attempts": [
+        {
+          "at": "2026-12-09",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "careless",
+          "question": "kp08 Chunk 1: Forward pass a1=xW1+b1, phi1=ReLU(a1), s=phi1W2+b2 and why nonlinear activation is needed",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Kept row-vector format and applied ReLU + layer-2 consistently, but multiplied x by the ROWS of W1 instead of COLUMNS (got (3,4) instead of (-1,2)); omitted Q2 English sentence. Late-night fatigue at 01:47.",
+          "id": "kp08-1"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "confidence": 3,
+          "question": "Exam 2 Q10, Q19, Q20: ReLU, row*col NN forward pass, affine collapse",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Q19 2/2 nailed Row*Col forward pass and negative s; Q10a ReLU sketch and Q20b W1W2/b1W2+b2 exact; write Q20a in English and assemble row vector on Q10b.",
+          "id": "kp08-2"
+        },
+        {
+          "at": "2026-12-09",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Week 4 kp08 Chunks 2-3: Depth L, shapes, parameter count, shifted ReLU piecewise function, deep layers expressivity",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Got L=2, total params=47 (minor W1 order 6x5 fix), self-corrected ReLU(3x+6) breakpoint x=-2, nailed deep layers hierarchical nonlinear features.",
+          "id": "kp08-3"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 1,
+          "error_type": "memory_lapse",
+          "source": "file",
+          "note": "Capsule Exam Q1 (2/2), Q2 (1.5/2), Q3 (0/2) cold",
+          "id": "kp08-4"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-11",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false
+        }
+      ],
+      "secondary_types": [
+        "procedural"
+      ],
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "id": "kp09",
+      "title": "训练机制与泛化（Epoch/欠过拟合/早停/L2/划分）",
+      "importance": "core",
+      "knowledge_type": "conceptual",
+      "status": "active",
+      "mastery": "fuzzy",
+      "leitner_box": 1,
+      "next_review": "2026-12-12",
+      "attempts": [
+        {
+          "at": "2026-12-09",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "memory_lapse",
+          "question": "Week 4 kp09 Chunks 4-5: Epoch/minibatch updates, non-convex local minima, underfitting/overfitting curves, validation vs test bias",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Nailed epoch definition & 24000/200=120; underfitting/overfitting needed explicit 'both high' vs 'low train / rising val'; test set answer needed explicit 'validation loss biased downwards (selection bias)'.",
+          "id": "kp09-1"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 1,
+          "error_type": "memory_lapse",
+          "source": "file",
+          "note": "Capsule Exam Q4 (1/2), Q5 (1/2) cold: under/overfitting curves right, test-set/L2/ES blank",
+          "id": "kp09-2"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-11",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false
+        }
+      ],
+      "secondary_types": [
+        "judgment"
+      ],
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "id": "kp10",
+      "title": "反向传播逐层手算与Dead ReLU",
+      "importance": "core",
+      "knowledge_type": "procedural",
+      "status": "active",
+      "mastery": "fuzzy",
+      "leitner_box": 1,
+      "next_review": "2026-12-12",
+      "attempts": [
+        {
+          "at": "2026-12-11",
+          "phase": "teach_check",
+          "result": "partial",
+          "hint_level": 0,
+          "error_type": "misconception",
+          "question": "Week 5 kp10 Chunks 1-3: Scalar & 2x2 matrix backprop, Dead ReLU column vs zero-input row, O(P) complexity",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Nailed 2x2 forward pass, delta_2, dL/dphi1, and outer product structure; caught 2 substitution bugs (used W2 instead of phi1^T for grad_W2; used phi1 instead of ReLU'(a1) for delta_1) and copied example index col 2 instead of col 1 on Dead ReLU check.",
+          "id": "kp10-1"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "partial",
+          "hint_level": 0,
+          "confidence": 2,
+          "error_type": "misconception",
+          "source": "file",
+          "note": "Capsule Exam Q6 (0/2), Q11 (6/10) cold: forward+W2 5/5 perfect! Bugs: ReLU'(a1) used phi1 & x^T*delta1 outer product",
+          "id": "kp10-2"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "retest",
+          "result": "correct",
+          "hint_level": 0,
+          "confidence": 3,
+          "source": "file",
+          "note": "Fixed BOTH backprop bugs: ReLU'(a1)=(1,0) 0/1 gate AND 2x2 outer product x^T*delta1=[[3,0],[12,0]] + Column 2 dead ReLU!",
+          "id": "kp10-3"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-11",
+          "error_type": "misconception",
+          "high_confidence": false,
+          "remedy": "Contrast case that breaks the wrong model; ask why-not; retest in a new form.",
+          "resolved": false
+        }
+      ],
+      "secondary_types": [
+        "conceptual"
+      ],
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "id": "kp11",
+      "title": "Momentum与Adam优化器",
+      "importance": "important",
+      "knowledge_type": "conceptual",
+      "status": "active",
+      "mastery": "weak",
+      "leitner_box": 1,
+      "next_review": "2026-12-12",
+      "attempts": [
+        {
+          "at": "2026-12-11",
+          "phase": "teach_check",
+          "result": "correct",
+          "hint_level": 0,
+          "question": "Week 5 kp11 Chunk 4: Roles of m, sqrt(s), epsilon in Adam and one step of Momentum",
+          "method": "retrieval",
+          "interaction": "plain_qa",
+          "source": "file",
+          "note": "Exact roles of m, sqrt(s), epsilon in Adam and exact Momentum update v1=2.8, w1=4.72.",
+          "id": "kp11-1"
+        },
+        {
+          "at": "2026-12-11",
+          "phase": "review",
+          "result": "dont_know",
+          "hint_level": 0,
+          "confidence": 1,
+          "error_type": "memory_lapse",
+          "source": "file",
+          "note": "Capsule Exam Q7 (0/2) cold: skipped Momentum/Adam even though on Formula Sheet",
+          "id": "kp11-2"
+        }
+      ],
+      "errors": [
+        {
+          "at": "2026-12-11",
+          "error_type": "memory_lapse",
+          "high_confidence": false,
+          "remedy": "Retrieve again later in the session; add a memory hook if factual.",
+          "resolved": false
+        }
+      ],
+      "secondary_types": [
+        "procedural"
+      ],
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "id": "kp12",
+      "title": "PCA特征值分解、降维与ICA直觉",
+      "importance": "important",
+      "knowledge_type": "conceptual",
+      "status": "planned",
+      "mastery": "not_assessed",
+      "leitner_box": 0,
+      "next_review": null,
+      "attempts": [],
+      "errors": [],
+      "secondary_types": [
+        "procedural"
+      ]
+    },
+    {
+      "id": "kp13",
+      "title": "Python基础考点（可变性/索引/作用域）",
+      "importance": "minor",
+      "knowledge_type": "procedural",
+      "status": "planned",
+      "mastery": "not_assessed",
+      "leitner_box": 0,
+      "next_review": null,
+      "attempts": [],
+      "errors": []
+    },
+    {
+      "id": "kp14",
+      "title": "普通AE与VAE（ELBO/KL/重参数化/采样）",
+      "importance": "core",
+      "knowledge_type": "conceptual",
+      "status": "planned",
+      "mastery": "not_assessed",
+      "leitner_box": 0,
+      "next_review": null,
+      "attempts": [],
+      "errors": [],
+      "secondary_types": [
+        "procedural"
+      ]
+    },
+    {
+      "id": "kp15",
+      "title": "稀疏自编码器SAE与特征可解释性",
+      "importance": "core",
+      "knowledge_type": "conceptual",
+      "status": "planned",
+      "mastery": "not_assessed",
+      "leitner_box": 0,
+      "next_review": null,
+      "attempts": [],
+      "errors": []
+    },
+    {
+      "id": "kp16",
+      "title": "CNN 2D卷积、尺寸参数量与权值共享",
+      "importance": "core",
+      "knowledge_type": "procedural",
+      "status": "planned",
+      "mastery": "not_assessed",
+      "leitner_box": 0,
+      "next_review": null,
+      "attempts": [],
+      "errors": [],
+      "secondary_types": [
+        "conceptual"
+      ]
+    },
+    {
+      "id": "kp17",
+      "title": "RNN四大问题、梯度裁剪与LSTM直觉",
+      "importance": "important",
+      "knowledge_type": "conceptual",
+      "status": "planned",
+      "mastery": "not_assessed",
+      "leitner_box": 0,
+      "next_review": null,
+      "attempts": [],
+      "errors": []
+    },
+    {
+      "id": "kp18",
+      "title": "Transformer注意力机制与因果自注意力手算",
+      "importance": "core",
+      "knowledge_type": "procedural",
+      "status": "planned",
+      "mastery": "not_assessed",
+      "leitner_box": 0,
+      "next_review": null,
+      "attempts": [],
+      "errors": [],
+      "secondary_types": [
+        "conceptual"
+      ]
+    },
+    {
+      "id": "kp19",
+      "title": "LVM与LLM核心架构概念速览",
+      "importance": "minor",
+      "knowledge_type": "factual",
+      "status": "planned",
+      "mastery": "not_assessed",
+      "leitner_box": 0,
+      "next_review": null,
+      "attempts": [],
+      "errors": [],
+      "secondary_types": [
+        "conceptual"
+      ]
+    }
+  ],
+  "weak_points": [
+    {
+      "kp_id": "kp03",
+      "note": "Misconception: confused constant model f(x)=b with multiplying by input/target (computed 6*12-12=60); still needs to recall English term 'mean'."
+    },
+    {
+      "kp_id": "kp04",
+      "note": "Explain how y=w0+w1*x+w2*e^x fits linear regression and write Phi for x=0,1"
+    },
+    {
+      "kp_id": "kp06",
+      "note": "Unit Exam 1 Q5, Q6, Q12: Sigmoid sketch/eval, binary cross-entropy, tie-breaking"
+    },
+    {
+      "kp_id": "kp07",
+      "note": "Unit Exam 1 Q7 & Q13: Softmax 3 s.f., tie-breaking, multi-class CE, mistake bound"
+    },
+    {
+      "kp_id": "kp08",
+      "note": "memory_lapse"
+    },
+    {
+      "kp_id": "kp09",
+      "note": "memory_lapse"
+    },
+    {
+      "kp_id": "kp10",
+      "note": "misconception"
+    },
+    {
+      "kp_id": "kp11",
+      "note": "memory_lapse"
+    }
+  ],
+  "language": "zh-CN",
+  "exam": {
+    "date": "2026-12-15",
+    "format": "25x2 short + best 2 of 3x10 long, formula sheet, non-programmable calculator",
+    "syllabus_points_total": 19
+  },
+  "user_overrides": [
+    {
+      "at": "2026-12-05",
+      "scope": "flow",
+      "requested": "All questions and technical terms in English; explanations and intuition in Chinese. Study cadence: 40+10 blocks, up to 5/day."
+    },
+    {
+      "at": "2026-12-07",
+      "scope": "flow",
+      "requested": "Daily all-English unit workbook exam paper after finishing each day's week(s), modeled on Chinese Zhongkao/Gaokao tiered unit drills (~12-15 Qs: Foundation -> Trap/Variant -> Comprehensive Long Q, ~3 progressive variants per core formula), placed in evening Block 5+6 without crowding daytime new-learning blocks."
+    }
+  ],
+  "sessions": [
+    {
+      "date": "2026-12-05",
+      "mode": "exam",
+      "entry_path": "B",
+      "minutes_planned": 180,
+      "minutes_actual": 45,
+      "platform_level": 2,
+      "kp_ids": [
+        "kp01",
+        "kp02",
+        "kp03",
+        "kp04"
+      ],
+      "notes": "Diagnosed kp01 (row*matrix ok; explained transpose), taught kp02 (partial derivative, chain rule, index notation) and kp03 (constant mean & line through origin), introduced kp04 Chunk 1 (design matrix & normal equations). Ended at midnight before kp04 Check 1 and scored retests."
+    },
+    {
+      "date": "2026-12-06",
+      "mode": "exam",
+      "entry_path": "B",
+      "minutes_planned": 200,
+      "minutes_actual": 55,
+      "platform_level": 2,
+      "kp_ids": [
+        "kp02",
+        "kp03",
+        "kp04"
+      ],
+      "notes": "Retested kp02 (correct, c=3 -> solid, box 1), retested kp03 (partial, misconception confusing constant model f(x)=b with multiplying by input/target; forgot 'mean'), taught kp04 Chunk 1 (handwritten photo completely correct!) and explained kp04 Chunk 2 (nonlinear basis functions). Stopped at 00:40 due to sleepiness before kp04 Check 2."
+    },
+    {
+      "date": "2026-12-08",
+      "mode": "exam",
+      "entry_path": "B",
+      "minutes_planned": 120,
+      "minutes_actual": 90,
+      "platform_level": 2,
+      "kp_ids": [
+        "kp01",
+        "kp02",
+        "kp03",
+        "kp04",
+        "kp05",
+        "kp06",
+        "kp07",
+        "kp08"
+      ],
+      "notes": "Unit Exam 1 Parts 1-2: 10/26 (38%). Unlocked Q14 (7/7 full marks) and kp06 Quick Check (100%). Introduced kp08 Chunk 1 (affine collapse, ReLU, row-vector forward pass)."
+    },
+    {
+      "date": "2026-12-09",
+      "mode": "exam",
+      "entry_path": "B",
+      "minutes_planned": 180,
+      "minutes_actual": 95,
+      "platform_level": 2,
+      "kp_ids": [
+        "kp01",
+        "kp02",
+        "kp03",
+        "kp04",
+        "kp05",
+        "kp06",
+        "kp07",
+        "kp08"
+      ],
+      "notes": "Cumulative Unit Exam 2 (Weeks 1-3 + W4 Chunk 1, Q1-Q22 attempted): 37/60 (62%) strict [Part 1: 10/20, Part 2: 12/20, Q21: 8/10, Q22: 7/10; Q23 skipped]. Excluding 11 marks of careless/3sf/Chinese slips: ~48/60 (80%). kp05 upgraded to solid (8/8)."
+    }
+  ]
+}

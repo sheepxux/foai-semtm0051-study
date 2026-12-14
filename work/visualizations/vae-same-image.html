@@ -1,0 +1,125 @@
+<div id="vae-pair-21" lang="zh-CN" role="region" aria-label="同一张训练图片反复编码，比较普通 AE 和 VAE 的解码器输入">
+  <style>
+    #vae-pair-21{display:grid;gap:12px;--c1:color-mix(in srgb,var(--viz-series-1) 65%,var(--foreground));--c2:color-mix(in srgb,var(--viz-series-2) 63%,var(--foreground))}
+    #vae-pair-21 .va-head{padding-right:84px}
+    #vae-pair-21 .va-scene{width:100%;height:auto;display:block}
+    #vae-pair-21 .va-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px;align-items:center}
+    #vae-pair-21 .va-scene text{font-family:inherit;font-variant-numeric:tabular-nums;dominant-baseline:central}
+    #vae-pair-21 .va-dot{transition:cx .17s ease-out}
+    @media(prefers-reduced-motion:reduce){#vae-pair-21 .va-dot{transition:none}}
+  </style>
+  <div class="va-head">
+    <div class="text-small text-muted">Week 8 · 2.1　固定模型参数</div>
+    <h3>同一张 7，反复编码</h3>
+  </div>
+  <svg class="va-scene" role="img" aria-label="每次的输入图和目标图都是同一张 7，中间是进入解码器的潜在坐标"></svg>
+  <div class="va-actions">
+    <div class="viz-controls">
+      <button type="button" class="btn btn-primary" id="va21-once">再编码一次</button>
+      <button type="button" class="btn" id="va21-many">连续 20 次</button>
+    </div>
+    <span class="text-small text-muted tabular-nums" id="va21-count"></span>
+  </div>
+  <span id="va21-alt" class="sr-only" role="status" aria-live="polite"></span>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('vae-pair-21');
+  const svg=root.querySelector('svg');
+  const ink='var(--foreground)',a='var(--c1)',b='var(--c2)';
+  const tint=(c,n)=>'color-mix(in srgb,'+c+' '+n+'%,var(--background))';
+  const subtle=tint(ink,69),line=tint(ink,27);
+  const ns='http://www.w3.org/2000/svg';
+  let samples=[],total=0,layout=null;
+  function make(parent,name,attr){
+    const el=document.createElementNS(ns,name);
+    for(const [k,v] of Object.entries(attr))el.setAttribute(k,v);
+    parent.append(el);return el;
+  }
+  function text(x,y,s,color=ink,sz=13,anchor='middle',weight=400){
+    const el=make(svg,'text',{x,y,fill:color,'font-size':sz,'font-weight':weight,'text-anchor':anchor});
+    el.textContent=s;return el;
+  }
+  function digit(x,mid,r){
+    const bits='1111100001000100010001000';
+    const g=make(svg,'g',{transform:'translate('+(x-r/2)+' '+(mid-r/2)+') scale('+(r/50)+')'});
+    Array.from(bits,(v,i)=>make(g,'rect',{x:i%5*10+.55,y:Math.floor(i/5)*10+.55,width:8.9,height:8.9,rx:1.4,fill:v==='1'?ink:tint(ink,9)}));
+  }
+  function arrow(x1,x2,y){
+    if(x2-x1<9)return;
+    make(svg,'path',{d:'M'+x1+' '+y+'H'+x2+'m-5 -4l5 4 -5 4',fill:'none',stroke:subtle,'stroke-width':1.25,'stroke-linejoin':'round','stroke-linecap':'round'});
+  }
+  function render(){
+    const w=root.getBoundingClientRect().width;
+    if(w<1)return;
+    const compact=w<460,r=compact?39:52,c=compact?28:48;
+    const left=c+r/2+(compact?26:45),right=w-left,mid=w/2;
+    const radius=Math.max(1,Math.ceil(Math.max(...samples.map(z=>Math.abs(z-2)))*2)/2);
+    const current=samples[samples.length-1];
+    const pos=z=>mid+(z-2)*(right-left)/(2*radius);
+    if(!layout||layout.w!==w||layout.radius!==radius){
+      svg.replaceChildren();
+      svg.setAttribute('viewBox','0 0 '+w+' 245');
+      text(c,13,compact?'原图':'训练原图',subtle,12);
+      text(mid,13,'解码器输入 z',subtle,13);
+      text(w-c,13,compact?'目标':'重构目标',subtle,12);
+      const hist=[],live=[],dots=[];
+      for(let i=0;i<2;i++){
+        const cy=78+i*101,tone=i?b:a;
+        digit(c,cy,r);digit(w-c,cy,r);
+        arrow(c+r/2+4,left-7,cy);
+        arrow(right+7,w-c-r/2-4,cy);
+        text(left,cy-32,i?'VAE':'普通 AE',tone,compact?13:14,'start',500);
+        live.push(text(right,cy-32,'',tone,compact?13:14,'end',500));
+        if(w>=520)text(mid,cy-32,i?'同一分布中采样':'固定坐标',subtle,12);
+        make(svg,'line',{x1:left,x2:right,y1:cy,y2:cy,stroke:line,'stroke-width':1.5});
+        for(const p of [2-radius,2,2+radius]){
+          const x=pos(p);
+          make(svg,'line',{x1:x,x2:x,y1:cy-5,y2:cy+5,stroke:line,'stroke-width':1});
+          text(x,cy+20,p.toFixed(1),subtle,12);
+        }
+        hist.push(make(svg,'g',{}));
+        dots.push(make(svg,'circle',{class:'va-dot',cx:pos(i?current:2),cy,r:6,fill:tone,stroke:'var(--background)','stroke-width':1.5}));
+      }
+      text(mid,231,'实心点为本次坐标，浅色点为此前坐标',subtle,12);
+      layout={w,radius,live,hist,dots};
+    }
+    for(let i=0;i<2;i++){
+      const val=i?current:2;
+      layout.hist[i].replaceChildren();
+      for(const z of samples.slice(0,-1)){
+        make(layout.hist[i],'circle',{cx:pos(i?z:2),cy:78+101*i,r:4.2,fill:i?b:a,opacity:.32});
+      }
+      layout.dots[i].setAttribute('cx',pos(val));
+      layout.live[i].textContent='z = '+val.toFixed(2);
+    }
+    root.querySelector('#va21-count').textContent='已编码 '+total+' 次'+(total>100?' · 显示最近 100 次':'');
+    root.querySelector('#va21-alt').textContent='第 '+total+' 次，普通 AE 的坐标为 2，VAE 的坐标为 '+current.toFixed(2)+'，目标都是同一张数字 7。';
+  }
+  function sample(){
+    const noise=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+    return 2+0.3*noise;
+  }
+  function draw(count){
+    for(let k=0;k<count;k++)samples.push(sample());
+    samples=samples.slice(-100);total+=count;
+    render();
+    if(typeof window.openai?.setWidgetState==='function')window.openai.setWidgetState({modelContent:{demo:'vae21-same-image',total,latest:samples[samples.length-1]},privateContent:{samples}}).catch(()=>{});
+  }
+  function load(s){
+    const values=s?.privateContent?.samples, n=s?.modelContent?.total;
+    const ok=s?.modelContent?.demo==='vae21-same-image'&&Array.isArray(values)&&values.length>0&&values.length<=100&&values.every(z=>Number.isFinite(z)&&Math.abs(z)<10)&&Number.isSafeInteger(n)&&n>=values.length;
+    samples=ok?values.slice():Array.from({length:8},sample);
+    total=ok?n:samples.length;
+    render();
+  }
+  root.querySelector('#va21-once').addEventListener('click',()=>draw(1));
+  root.querySelector('#va21-many').addEventListener('click',()=>draw(20));
+  window.addEventListener('openai:set_globals',e=>{
+    const g=e.detail?.globals;
+    if(g&&Object.prototype.hasOwnProperty.call(g,'widgetState'))load(g.widgetState);
+  });
+  load(window.openai?.widgetState);
+  new ResizeObserver(()=>{if(!layout||layout.w!==root.getBoundingClientRect().width)render()}).observe(root);
+})();
+</script>

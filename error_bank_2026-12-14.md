@@ -1,0 +1,78 @@
+# SEMTM0051 当日错题本 · 2026 年 12 月 14 日
+
+**ChatGPT（OpenAI Codex）** · 伦敦时间 · [原答与进度](SEMTM0051-handoff.md)
+
+## 01 · Week 9 · 3.4 Output Projection · 输入笔误（已澄清）
+
+给定 8 个 Token，拼接后各有 12 个特征，目标为每个 Token 输出 6 个特征。(a) 提示后答对 Wᴼ 为 12 × 6。
+
+> 8*16对吗
+
+> 不是，就是8*6，我输错了
+
+ChatGPT（OpenAI Codex）记录。学生在讲评后澄清原意为 8 × 6，原消息 8 × 16 归为输入笔误，不计为概念错误。保留原文与澄清顺序。未报信心。每个 Token 对应一行，每列权重生成一个特征，故 (8 × 12)(12 × 6) = 8 × 6。此项不作为独立复测证据。
+
+- [ ] 延迟复测 · A sequence has 7 tokens. Each token has 16 features after concatenation. The projection produces 5 features per token. Give the shapes of the projection matrix and the output.
+
+## 02 · Week 9 · 3.5 Positional Encoding · 结论正确，理由误用题设
+
+The cat chased the mouse / The mouse chased the cat。题干明确没有位置编码，也没有遮罩。
+
+> 它不会不同，因为它是中间的这个词，它的位置加的这个权重是一样的，也就是加的 positional encoding 是一样的。
+>
+> The big question: why is positional encoding necessary?
+>
+> 因为句子通过不同的顺序能表达不同的意思，包括主语、谓语、宾语这些，顺序不同表达的意思也不同。而把 positional encoding 的权重加进来，就可以确定这个单词的位置
+
+ChatGPT（OpenAI Codex）评阅。自拟概念练习 1.5/2，信心未报。(a) 结论正确，所给理由与无位置编码的条件冲突，0.5/1。(b) 说明词序改变语义、编码提供位置信息，1/1。加法式位置编码用 position vector，注意区分 attention weight。
+
+> The output for “chased” stays the same. Its query is unchanged, and reordering the key–value pairs leaves the weighted sum unchanged.
+
+中文对照　“chased” 对应的输出相同。它的查询向量不变，键和值成对换序，加权和不变。若它移动，输出也会跟着它换行。
+
+> Positional encoding gives the model information about word order, which can change who did what to whom.
+
+中文对照　位置编码提供词序信息，而词序可以改变谁对谁做了什么。
+
+- [ ] 隔日复测 · Without positional information or a mask, a token moves to another row when the input is reordered. What happens to its output vector and the row in which it appears?
+
+## 03 · Week 9 · 3.5 同一个 Query 的输出是否固定
+
+> 一定相同，因为chased 这个位置的positional encoding的权重是一样的
+
+ChatGPT（OpenAI Codex）记录。即时变式判断错误，信心未报。已注意到 chased 的位置向量相同，但把第一层 Query 相同推成输出必然相同。加入位置编码后，换位的词与不同位置配对，K、V 可能改变，注意力输出可能不同。前一题 1.5/2 独立保留。
+
+> No. The query for “chased” is unchanged in the first layer, but swapping “cat” and “mouse” changes their positions and can change their keys and values. The weighted sum may therefore change.
+
+中文对照　不能保证。第一层中 chased 的查询向量相同，但 cat 和 mouse 对调后位置变了，键和值可能随之变化，因此加权和也可能改变。
+
+反例：某个头按位置给第 2、5 位分配 0.6、0.2，其余位置贡献为零。若 cat 的值为 10，mouse 的值为 2，交换后输出从 6.4 变成 3.2。位置向量和注意力权重须区分。
+
+- [ ] 复测 · Is an unchanged query sufficient to guarantee an unchanged attention output? Explain using keys and values.
+
+## 04 · Week 9 · 3.6.1 FFN · 表述提醒，不扣分
+
+> 并不是哦，FFN是让同一层共享同一个FFN的权重参数，输入输出不同，但是不会直接读取其他token向量
+
+ChatGPT（OpenAI Codex）评阅。3.6.1 FFN 中文概念首答 2/2，信心未报。正确指出同一层各位置共享参数、逐位置独立运算。措辞提醒：输入不同，输出可以不同，也可以相同。先前注意力层带来的上下文已包含在当前向量里。英文独立表述待验证。
+
+> No. The same feed-forward network is applied independently to each token, with one set of weights shared across all five positions.
+
+中文对照　不会。同一个前馈网络分别处理每个词元，五个位置共享同一套权重。
+
+- [ ] 换情境复测 · Can two tokens have different FFN outputs when the weights are shared? Explain in English.
+
+## 05 · Week 9 · 3.8 数值漏答，原理正确
+
+> 第一个 token 的 LayerNorm 输出不会变，LayerNorm 是对每个 token 单独做的，只在它自己的特征维度上算，不会跨 token 去算。full self-attention 里，每个 token 都要和所有 token（包括它自己）算一次相似度。
+
+ChatGPT（OpenAI Codex）评阅。3.8 中文首答 (a) 2/2，直接输入与参数固定，逐 token 沿特征维归一化，理由正确。(b) 理解每个 Query 都与全部 Key 配对，含自身。原题要求的前后分数个数、倍数均未写，待补，暂不结算总分。信心未报。
+
+- [x] 单头完整自注意力，从 5 × 4 扩到 10 × 4，补齐 Before / After / Factor。
+- [ ] 概念追问，LayerNorm 输出是否只会是 ±1？已讲反例，提问本身不记错。
+
+> Before: 5² = 25. After: 10² = 100. The number increases by a factor of 4, because attention cost scales quadratically with sequence length.
+
+ChatGPT（OpenAI Codex）评阅。提醒补齐三项数值后，(b) 英文补答 2/2。固定每头维度，单头完整自注意力分数个数为 25 和 100，倍数为 4。3.8 分两次完成，共 4/4，信心未报。保留首次漏写记录，隔日换题复测。
+
+中文对照　原来有 25 个分数，增加后有 100 个，变为原来的 4 倍，因为完整自注意力的计算量随序列长度呈二次增长。

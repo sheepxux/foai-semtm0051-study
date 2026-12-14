@@ -1,0 +1,249 @@
+<div id="foai-ae15" lang="zh-CN" role="region" aria-label="自编码器潜在空间实验，两个训练样本与两个解码器">
+  <style>
+    #foai-ae15 {
+      --ae-ink:var(--foreground);
+      --ae-line:color-mix(in srgb,var(--foreground) 46%,var(--background));
+      --ae-a:color-mix(in srgb,var(--viz-series-1) 71%,var(--foreground));
+      --ae-b:color-mix(in srgb,var(--viz-series-2) 68%,var(--foreground));
+      --ae-gutter:16%;
+      font-variant-numeric:tabular-nums;
+    }
+    #foai-ae15 .ae-title {padding-right:88px;margin-bottom:12px}
+    #foai-ae15 .ae-figure {display:block;width:100%;height:auto;overflow:visible}
+    #foai-ae15 .ae-figure text {font-family:inherit;text-anchor:middle;dominant-baseline:central}
+    #foai-ae15 .ae-axis {margin-inline:calc(var(--ae-gutter) - 10px)}
+    #foai-ae15 .ae-scale {display:flex;align-items:center;justify-content:space-between;padding-inline:1px}
+    #foai-ae15 .ae-answer {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    #foai-ae15 .ae-test {display:grid;gap:9px;padding-top:6px}
+    #foai-ae15 .ae-question {font-weight:500}
+    #foai-ae15 .ae-result {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+    #foai-ae15 .ae-result[hidden],#foai-ae15 [hidden]{display:none}
+    #foai-ae15 .ae-mark {font-weight:500}
+    #foai-ae15 .ae-ba {color:var(--ae-a)}
+    #foai-ae15 .ae-bb {color:var(--ae-b)}
+  </style>
+  <div class="ae-title">
+    <div class="text-small text-muted">Week 8 · 1.5　AE 一维示例</div>
+    <h3>潜在空间里的空洞</h3>
+  </div>
+  <svg id="ae15-enc" class="ae-figure" role="img" aria-label="两张训练图片经过同一个编码器，手写 1 对应负 2，手写 7 对应正 2。"></svg>
+  <div class="ae-axis">
+    <div class="ae-scale">
+      <span aria-hidden="true">−2</span>
+      <label class="form-label" for="ae15-range">潜在坐标 <output id="ae15-z" for="ae15-range">z = 0</output></label>
+      <span aria-hidden="true">+2</span>
+    </div>
+    <input class="form-range" id="ae15-range" type="range" min="-2" max="2" value="0" step="0.1">
+  </div>
+  <svg class="ae-figure" id="ae15-dec" role="img" aria-label="两个解码器对同一坐标的输出"></svg>
+  <div class="sr-only" role="status" aria-live="polite" id="ae15-audio"></div>
+  <hr>
+  <div class="ae-test">
+    <div class="ae-question" id="ae15-question">两张训练图上，谁的重构损失更小？</div>
+    <div class="ae-answer">
+      <div class="viz-controls" role="group" aria-labelledby="ae15-question">
+        <button class="btn" type="button" data-pick="A" aria-pressed="false">A 更小</button>
+        <button class="btn" type="button" data-pick="B" aria-pressed="false">B 更小</button>
+        <button class="btn" type="button" data-pick="C" aria-pressed="false">两者相同</button>
+      </div>
+      <button class="btn btn-primary" id="ae15-check" type="button" disabled>验证预测</button>
+      <button class="btn" id="ae15-discuss" type="button" hidden>发到对话讨论</button>
+    </div>
+    <div class="ae-result" id="ae15-result" role="status" aria-live="polite" hidden>
+      <span class="ae-mark" id="ae15-feedback"></span>
+      <span class="text-small">训练损失（只计 −2 和 +2）</span>
+      <span class="ae-ba" id="ae15-la"></span><span class="ae-bb" id="ae15-lb"></span>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('foai-ae15');
+  const el = name => root.querySelector('#ae15-' + name);
+  const slider = el('range'), enc = el('enc'), dec = el('dec');
+  const buttons = Array.from(root.querySelectorAll('[data-pick]'));
+  const names = {A:'Decoder A 更小', B:'Decoder B 更小', C:'两者相同'};
+  const ns = 'http://www.w3.org/2000/svg';
+  const ink = 'var(--ae-ink)', muted = 'var(--muted-foreground)', line = 'var(--ae-line)';
+  const accents = ['var(--ae-a)','var(--ae-b)'];
+  const mix = (c,n) => 'color-mix(in srgb,'+c+' '+n+'%,var(--background))';
+  const clip = n => Math.max(0, Math.min(1,n));
+  const size = 22;
+  const pixels = fn => Array.from({length:size*size},(_,i) => fn(i%size+0.5,Math.floor(i/size)+0.5));
+  function glyph(paths) {
+    return pixels((x,y) => {
+      let v=0;
+      for (const [x0,y0,x1,y1,r] of paths) {
+        const dx=x1-x0,dy=y1-y0;
+        const t=clip(((x-x0)*dx+(y-y0)*dy)/(dx*dx+dy*dy));
+        const d=Math.hypot(x-x0-dx*t,y-y0-dy*t);
+        v=Math.max(v,clip((r+0.73-d)/1.18));
+      }
+      return v;
+    });
+  }
+  const one=glyph([[6.4,8.1,11,4.3,1.12],[11,4.3,12.6,3.6,1.17],[12.5,3.9,11.8,9,1.34],[11.8,9,9.7,18.4,1.41]]);
+  const seven=glyph([[4.3,5.3,10.6,4.5,1.25],[10.6,4.5,17.9,4.2,1.13],[17.9,4.3,12.4,11.3,1.29],[12.4,11.3,8.8,18.5,1.32],[8.5,11.1,15.3,10.8,0.78]]);
+  const four=glyph([[8.3,3.7,4.3,11.7,1.19],[4.3,11.7,10,11.8,1.08],[10,11.8,17.3,10.9,1.1],[15.4,4.2,14,10.7,1.2],[14,10.7,12,18.9,1.32]]);
+  const blur=pixels((x,y)=>{
+    const g=(a,b,r,t)=>Math.exp(-(((x-a)/r)**2+((y-b)/t)**2)/2);
+    return clip(.79*g(8.4,9,2.4,3.5)+.77*g(13,13,2.1,3.2)+.4*g(14.8,6.6,2.3,1.3)+.49*g(6,15.7,1.9,1.1)+.22*g(16,11,2.9,1.1)+.16*g(12,9,3.3,3.8)*Math.sin(8*x+3*y));
+  });
+  function decode(z,mid) {
+    const end=z<0?one:seven, w=Math.abs(z)/2;
+    return mid.map((v,i)=>v*(1-w)+end[i]*w);
+  }
+  function error(mid) {
+    let sum=0;
+    for (const [z,input] of [[-2,one],[2,seven]]) {
+      const reconstructed=decode(z,mid);
+      for (let i=0;i<input.length;i++) sum+=(reconstructed[i]-input[i])**2;
+    }
+    return sum/(2*size*size);
+  }
+  function node(host,tag,attrs) {
+    const item=document.createElementNS(ns,tag);
+    for (const key in attrs) item.setAttribute(key,attrs[key]);
+    host.append(item);
+    return item;
+  }
+  function label(svg,x,y,str,fs=13,fill=ink,weight=400) {
+    const n=node(svg,'text',{x,y,fill,'font-size':fs,'font-weight':weight});
+    n.textContent=str;
+    return n;
+  }
+  function plate(svg,x,top,d,tone) {
+    const y=top, left=x-d/2;
+    node(svg,'rect',{x:left,y,width:d,height:d,rx:11,fill:mix(tone,5),stroke:mix(tone,26),'stroke-width':1});
+    const group=node(svg,'g',{transform:'translate('+(left+3)+' '+(y+3)+') scale('+((d-6)/size)+')'});
+    for(let i=1;i<size;i++){
+      node(group,'path',{d:'M'+i+' 0V'+size+' M0 '+i+'H'+size,fill:'none',stroke:mix(tone,10),'stroke-width':.105});
+    }
+    const bands=Array.from({length:24},(_,i)=>node(group,'path',{fill:ink,opacity:(i+1)/24}));
+    return values=>{
+      const paths=Array(24).fill('');
+      values.forEach((v,k)=>{
+        const index=Math.round(v*24)-1;
+        if(index>=0) paths[index]+='M'+(k%size)+' '+Math.floor(k/size)+'h1v1h-1Z';
+      });
+      paths.forEach((d,i)=>bands[i].setAttribute('d',d));
+    };
+  }
+  function net(svg,cx,top,dy,spread,tone,down) {
+    const rows=(down?[1,3,5]:[5,3,1]).map((n,k)=>Array.from({length:n},(_,i)=>[cx+(i-(n-1)/2)*spread/4, top+k*dy]));
+    for(let n=0;n<2;n++) for(const a of rows[n]) for(const b of rows[n+1]) {
+      node(svg,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:mix(tone,48),'stroke-width':1});
+    }
+    for(const row of rows) for(const [x,y] of row) node(svg,'circle',{cx:x,cy:y,r:row.length===1?4:2.85,fill:tone});
+  }
+  let state={z:0,choice:'',checked:false}, width=0;
+  let outputs=[],branches=[],targets=[],axis=0,positionLabel,modeLabel;
+  const fmt=x=>x===0?'0':(x>0?'+':'−')+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:1});
+  function draw() {
+    width=root.getBoundingClientRect().width;
+    if(width<1) return;
+    const w=width,c=w/2,small=w<440, compact=w<350;
+    const s=small?62:76, out=small?76:90;
+    axis=Math.min(w*.27, Math.max(44,w*.157));
+    const dest=Math.max(axis, w*(compact ? .205 : .239));
+    root.style.setProperty('--ae-gutter',axis+'px');
+    const hTop=s+69,hBottom=out+111;
+    enc.setAttribute('viewBox','0 0 '+w+' '+hTop);
+    dec.setAttribute('viewBox','0 0 '+w+' '+hBottom);
+    enc.replaceChildren();dec.replaceChildren();
+    const start=[axis,w-axis];
+    targets=[dest,w-dest];
+    for(let i=0;i<2;i++){
+      const x=start[i];
+      plate(enc,x,2,s,ink)(i?seven:one);
+      net(enc,x,s+15,20,s*.81,line,false);
+      node(enc,'path',{d:'M'+(x-3.8)+' '+(s+62)+'l3.8 4 3.8-4',stroke:line,'stroke-width':1.4,fill:'none','stroke-linecap':'round'});
+    }
+    label(enc,c,s*.39,'训练图片 x',14,ink,500);
+    label(enc,c,s*.39+20,'手写数字 1 和 7',12,muted);
+    label(enc,c,s+31,small?'Encoder':'Encoder · 编码器',13,ink,500);
+    if(small)label(enc,c,s+49,'编码器',12,muted);
+    branches=accents.map(t=>node(dec,'path',{fill:'none',stroke:t,'stroke-width':1.65,'stroke-linecap':'round'}));
+    outputs=targets.map((x,i)=>{
+      net(dec,x,34,17,small?60:72,accents[i],true);
+      const result=plate(dec,x,80,out,accents[i]);
+      label(dec,x,80+out+17,'Decoder '+(i?'B':'A'),14,accents[i],500);
+      return result;
+    });
+    positionLabel=label(dec,c,53,'',small?12:13,ink,500);
+    modeLabel=label(dec,c,80+out/2,'',small?12:14,muted);
+    updateImages();
+  }
+  function updateImages() {
+    if(!outputs.length)return;
+    const z=state.z, point=axis+(width-2*axis)*(z+2)/4, exact=Math.abs(z)===2;
+    slider.value=String(z);
+    el('z').textContent='z = '+fmt(z);
+    const which=exact?'训练点':z===0?'中点':'训练点之间';
+    slider.setAttribute('aria-valuetext',fmt(z)+'，'+which);
+    for(let i=0;i<2;i++){
+      branches[i].setAttribute('d','M'+point+' 0 C'+point+' 13 '+targets[i]+' 14 '+targets[i]+' 34');
+      outputs[i](decode(z,i?blur:four));
+    }
+    positionLabel.textContent=which;
+    modeLabel.textContent=exact?'重构图像':(width<335?'输出':'解码结果');
+    const alt=exact?'两个解码器都还原出数字 '+(z<0?'1':'7'):z===0?'解码器 A 输出数字 4，解码器 B 输出模糊的墨团':'两个解码器在训练点之间得到不同的图像';
+    dec.setAttribute('aria-label','z = '+fmt(z)+'，'+alt);
+  }
+  const losses=[error(four),error(blur)];
+  function updateQuiz(){
+    for(const b of buttons){
+      b.setAttribute('aria-pressed',String(b.dataset.pick===state.choice));
+      b.disabled=state.checked && b.dataset.pick!==state.choice;
+    }
+    el('check').disabled=!state.choice;
+    el('check').hidden=state.checked;
+    el('result').hidden=!state.checked;
+    el('discuss').hidden=!state.checked || typeof window.openai?.sendFollowUpMessage!=='function';
+    if(state.checked){
+      const answer=losses[0]===losses[1]?'C':losses[0]<losses[1]?'A':'B';
+      el('feedback').textContent=state.choice===answer?'预测正确':'正确选择为「'+names[answer]+'」';
+      el('la').textContent='A = '+losses[0];
+      el('lb').textContent='B = '+losses[1];
+    }
+  }
+  function save(){
+    if(typeof window.openai?.setWidgetState!=='function') return;
+    window.openai.setWidgetState({
+      modelContent:{lesson:'Week 8 · 1.5',z:state.z,trainingLossPrediction:state.checked?names[state.choice]:null,verified:state.checked},
+      privateContent:{version:1,choice:state.choice}
+    }).catch(()=>{});
+  }
+  function restore(s){
+    const a=s?.modelContent,b=s?.privateContent;
+    const valid=a?.lesson==='Week 8 · 1.5'&&b?.version===1;
+    const choice=valid&&['A','B','C'].includes(b.choice)?b.choice:'';
+    const z=valid&&Number.isFinite(a.z)&&Math.abs(a.z)<=2?Math.round(a.z*10)/10:0;
+    state={z,choice,checked:!!choice&&a?.verified===true};
+    updateImages();updateQuiz();
+  }
+  slider.addEventListener('input',()=>{state.z=Number(slider.value);updateImages()});
+  slider.addEventListener('change',()=>{el('audio').textContent=dec.getAttribute('aria-label');save()});
+  for(const b of buttons)b.addEventListener('click',()=>{
+    if(state.checked)return;
+    state.choice=b.dataset.pick;updateQuiz();save();
+  });
+  el('check').addEventListener('click',()=>{
+    if(!state.choice||state.checked)return;
+    state.checked=true;updateQuiz();save();
+  });
+  el('discuss').addEventListener('click',async()=>{
+    const send=el('discuss');send.disabled=true;
+    try{
+      await window.openai.sendFollowUpMessage({title:'讨论我的训练损失预测',prompt:'Week 8 · 1.5 的普通 AE 实验里，我在验证前选择了「'+names[state.choice]+'」，现在 z = '+fmt(state.z)+'。请结合两个训练点和中间的空洞，帮我理解验证结果，再出一道不同的英文闭卷题。'});
+    }catch{send.hidden=true;el('feedback').textContent+=' · 未发送，可直接在聊天里讨论'}
+    finally{send.disabled=false}
+  });
+  window.addEventListener('openai:set_globals',e=>{
+    const g=e.detail?.globals;
+    if(g&&Object.prototype.hasOwnProperty.call(g,'widgetState'))restore(g.widgetState);
+  });
+  restore(window.openai?.widgetState);draw();
+  new ResizeObserver(()=>{if(Math.abs(root.getBoundingClientRect().width-width)>.2)draw()}).observe(root);
+})();
+</script>

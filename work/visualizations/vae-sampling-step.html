@@ -1,0 +1,99 @@
+<div id="reparam23" lang="zh-CN" role="region" aria-label="固定均值负一、标准差零点六，观察标准正态噪声如何改变采样坐标">
+  <style>
+    #reparam23{display:grid;gap:10px;--rp-m:color-mix(in srgb,var(--viz-series-1) 64%,var(--foreground));--rp-z:color-mix(in srgb,var(--viz-series-2) 66%,var(--foreground))}
+    #reparam23 .rp-top{padding-right:82px}
+    #reparam23 .rp-scale{width:100%;display:block;height:auto}
+    #reparam23 .rp-scale text{font-family:inherit;font-variant-numeric:tabular-nums;dominant-baseline:central;text-anchor:middle}
+    #reparam23 .rp-values{display:flex;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+    #reparam23 .rp-hot{color:var(--rp-z);font-weight:500}
+    #reparam23 .rp-cool{color:var(--rp-m);font-weight:500}
+  </style>
+  <div class="rp-top">
+    <div class="text-small text-muted">Week 8 · 2.3　重参数化</div>
+    <h3>从均值出发，采样一次</h3>
+  </div>
+  <div class="rp-values"><span class="rp-cool">均值 μ = −1</span><span>标准差 σ = 0.6</span></div>
+  <svg class="rp-scale" role="img" aria-label="潜在坐标数轴"></svg>
+  <div class="rp-values" role="status" aria-live="polite">
+    <span id="rp23-noise"></span><span id="rp23-shift"></span><span class="rp-hot" id="rp23-result"></span>
+  </div>
+  <div class="viz-controls" role="group" aria-label="指定噪声或从标准正态分布采样">
+    <button type="button" class="btn" data-e="-1">ε = −1</button>
+    <button type="button" class="btn" data-e="0">ε = 0</button>
+    <button type="button" class="btn" data-e="1">ε = +1</button>
+    <button type="button" class="btn btn-primary" id="rp23-roll">随机抽取 ε</button>
+  </div>
+</div>
+<script>
+(()=>{
+  const box=document.getElementById('reparam23');
+  const svg=box.querySelector('svg');
+  const presets=Array.from(box.querySelectorAll('[data-e]'));
+  const ns='http://www.w3.org/2000/svg';
+  const mu=-1,sigma=.6;
+  let eps=1,fromRandom=false;
+  const ink='var(--foreground)',base='var(--rp-m)',hot='var(--rp-z)',edge='color-mix(in srgb,var(--foreground) 44%,var(--background))';
+  const f=(x,d=2,sign=false)=>{
+    const value=Number(x.toFixed(d));
+    return (value<0?'−':sign&&value>0?'+':'')+Math.abs(value).toFixed(d);
+  };
+  const item=(tag,attrs)=>{
+    const el=document.createElementNS(ns,tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+    svg.append(el);return el;
+  };
+  function label(x,y,s,color,fs=13){
+    item('text',{x,y,fill:color,'font-size':fs}).textContent=s;
+  }
+  function render(){
+    const width=box.getBoundingClientRect().width;
+    if(!width)return;
+    const mid=width/2,shift=sigma*eps,z=mu+shift;
+    const interval=Math.min((width-62)/4,(width-100)/(2*Math.max(1,Math.abs(eps))));
+    const point=mid+eps*interval;
+    svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+width+' 159');
+    item('rect',{x:mid-interval,y:49,width:2*interval,height:49,rx:6,fill:base,opacity:.10});
+    item('line',{x1:12,y1:84,x2:width-12,y2:84,stroke:edge,'stroke-width':1.4});
+    for(let i=-Math.floor((mid-23)/interval);i<=Math.floor((mid-23)/interval);i++){
+      const x=mid+i*interval;
+      if(Math.abs(i)>1 && (interval<41 || Math.abs(i)>2))continue;
+      item('line',{x1:x,x2:x,y1:78,y2:91,stroke:i===0?base:edge,'stroke-width':1.4});
+      if(interval>=38||i===0)label(x,111,f(mu+i*sigma,1),i===0?base:ink,12);
+    }
+    item('line',{x1:mid,x2:mid,y1:40,y2:94,stroke:base,'stroke-dasharray':'3 3','stroke-width':1.6});
+    item('circle',{cx:mid,cy:84,r:7,fill:'var(--background)',stroke:base,'stroke-width':2.2});
+    if(Math.abs(point-mid)>12){
+      const dir=Math.sign(eps);
+      item('path',{d:'M'+mid+' 55H'+point+'m'+(-dir*6)+' -5l'+(dir*6)+' 5 '+(-dir*6)+' 5',stroke:hot,fill:'none','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'});
+    }
+    item('line',{x1:point,x2:point,y1:31,y2:84,stroke:hot,'stroke-width':1.4});
+    item('circle',{cx:point,cy:84,r:5,fill:hot});
+    label(point,15,'z = '+f(z),hot,15);
+    label(mid,141,'蓝色区间   [−1.6, −0.4]   ·   约 68%',base,12);
+    const vals=[['noise','噪声 ε = '+f(eps,2,true)],['shift','偏移量 '+f(shift,2,true)],['result','z = '+f(z)]];
+    for(const [key,val] of vals)box.querySelector('#rp23-'+key).textContent=val;
+    svg.setAttribute('aria-label','从 −1 出发，'+vals.map(a=>a[1]).join('，'));
+    for(const btn of presets)btn.setAttribute('aria-pressed',String(!fromRandom&&Number(btn.dataset.e)===eps));
+  }
+  function choose(e,random){
+    eps=e;fromRandom=random;render();
+    if(typeof window.openai?.setWidgetState==='function')window.openai.setWidgetState({modelContent:{demo:'vae23',epsilon:eps,z:mu+sigma*eps},privateContent:{random:fromRandom}}).catch(()=>{});
+  }
+  for(const btn of presets)btn.addEventListener('click',()=>choose(Number(btn.dataset.e),false));
+  box.querySelector('#rp23-roll').addEventListener('click',()=>{
+    const e=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+    choose(Math.round(e*100)/100,true);
+  });
+  function load(s){
+    const a=s?.modelContent;
+    const ok=a?.demo==='vae23'&&Number.isFinite(a.epsilon)&&Math.abs(a.epsilon)<10;
+    eps=ok?a.epsilon:1;fromRandom=ok&&s?.privateContent?.random===true;render();
+  }
+  window.addEventListener('openai:set_globals',e=>{
+    const g=e.detail?.globals;
+    if(g&&Object.prototype.hasOwnProperty.call(g,'widgetState'))load(g.widgetState);
+  });
+  load(window.openai?.widgetState);
+  new ResizeObserver(render).observe(box);
+})();
+</script>

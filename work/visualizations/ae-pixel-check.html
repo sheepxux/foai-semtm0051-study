@@ -1,0 +1,93 @@
+<div id="ae8-pixel-check" lang="zh-CN" role="region" aria-label="比较不同原图和假设输出，观察逐像素重构误差">
+  <style>
+    #ae8-pixel-check {display:grid;gap:13px;--faint:color-mix(in srgb,var(--foreground) 8%,var(--background));--err:color-mix(in srgb,var(--viz-series-2) 82%,var(--foreground));--ink:color-mix(in srgb,var(--viz-series-1) 62%,var(--foreground))}
+    #ae8-pixel-check .px-intro {padding-right:80px}
+    #ae8-pixel-check .px-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 0}
+    #ae8-pixel-check .px-cell {display:grid;justify-items:center;gap:8px;font-weight:500}
+    #ae8-pixel-check .px-swatch {width:min(100%,116px);aspect-ratio:1;display:grid;place-items:center}
+    #ae8-pixel-check .px-swatch svg {width:100%;height:auto;display:block}
+    #ae8-pixel-check .px-blank {display:grid;place-items:center;width:100%;height:100%;border-radius:6px;border:1px dashed var(--border)}
+    #ae8-pixel-check .px-result {text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
+    #ae8-pixel-check .px-key {display:inline-block;width:10px;height:10px;background:var(--err);border-radius:2px;margin-right:4px}
+  </style>
+  <div class="px-intro"><div class="text-small text-muted">普通 AE · 黑白像素</div><h3>重构误差看哪两张图？</h3></div>
+  <div class="viz-row">
+    <span id="px-inlabel">起点</span>
+    <div class="viz-controls" role="group" aria-labelledby="px-inlabel">
+      <button class="btn" type="button" data-x="one">训练图 1</button>
+      <button class="btn" type="button" data-x="seven">训练图 7</button>
+      <button class="btn" type="button" data-x="free">只给 z</button>
+    </div>
+  </div>
+  <div class="viz-row">
+    <span id="px-outlabel">假设输出</span>
+    <div class="viz-controls" role="group" aria-labelledby="px-outlabel">
+      <button class="btn" type="button" data-y="one">1</button>
+      <button class="btn" type="button" data-y="other">另一种 1</button>
+      <button class="btn" type="button" data-y="seven">7</button>
+      <button class="btn" type="button" data-y="four">4</button>
+    </div>
+  </div>
+  <div class="px-grid">
+    <div class="px-cell"><span>原图 x</span><div class="px-swatch" id="px-source"></div></div>
+    <div class="px-cell"><span>输出 x̂</span><div class="px-swatch" id="px-decoded"></div></div>
+    <div class="px-cell"><span><span class="px-key"></span>不同的格</span><div class="px-swatch" id="px-diff"></div></div>
+  </div>
+  <div class="px-result" id="px-summary" role="status" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('ae8-pixel-check');
+  const get=id=>root.querySelector('#px-'+id);
+  const imgs={one:'0010001100001000010001110',other:'0010001100001000010000100',seven:'1111100001000100010001000',four:'1001010010111110001000010'};
+  const names={one:'数字 1',other:'另一种写法的 1',seven:'数字 7',four:'数字 4'};
+  const controls=Array.from(root.querySelectorAll('button'));
+  let x='one',y='seven';
+  function paint(dest,bits,alt,hot=false){
+    dest.replaceChildren();
+    if(!bits){
+      const blank=document.createElement('span');
+      blank.className='px-blank text-small';blank.textContent=alt;dest.append(blank);
+      return;
+    }
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 100 100');
+    svg.setAttribute('role','img');svg.setAttribute('aria-label',alt);
+    Array.from(bits,(bit,k)=>{
+      const cell=document.createElementNS(ns,'rect');
+      const fill=bit==='0'?'var(--faint)':hot?'var(--err)':'var(--ink)';
+      for(const [key,value] of Object.entries({x:20*(k%5)+1,y:20*Math.floor(k/5)+1,width:18,height:18,rx:2.5,fill}))cell.setAttribute(key,value);
+      svg.append(cell);
+    });
+    dest.append(svg);
+  }
+  function show(){
+    controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.x===x||b.dataset.y===y)));
+    const active=x!=='free';
+    const diff=active?Array.from(imgs[x],(bit,i)=>bit===imgs[y][i]?'0':'1').join(''):null;
+    const n=diff?diff.split('1').length-1:0;
+    paint(get('source'),imgs[x],active?names[x]:'无原图');
+    paint(get('decoded'),imgs[y],names[y]);
+    paint(get('diff'),diff,active?n+' 格不同':'无法比较',true);
+    get('summary').textContent=active?'本张图的重构损失为 '+n+'（共 25 格）':'只解码，没有对应的训练损失项';
+  }
+  function restore(s){
+    const data=s?.modelContent;
+    x=['one','seven','free'].includes(data?.input)?data.input:'one';
+    y=Object.keys(imgs).includes(data?.output)?data.output:'seven';
+    show();
+  }
+  controls.forEach(btn=>btn.addEventListener('click',()=>{
+    if(btn.dataset.x)x=btn.dataset.x;
+    if(btn.dataset.y)y=btn.dataset.y;
+    show();
+    if(typeof window.openai?.setWidgetState==='function')window.openai.setWidgetState({modelContent:{lesson:'AE reconstruction error',input:x,output:y},privateContent:null}).catch(()=>{});
+  }));
+  window.addEventListener('openai:set_globals',e=>{
+    const g=e.detail?.globals;
+    if(g&&Object.prototype.hasOwnProperty.call(g,'widgetState'))restore(g.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>
