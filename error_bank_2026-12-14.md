@@ -110,3 +110,9 @@ ChatGPT（OpenAI Codex）评阅。正确判断负号，已意识到 8 对总和�
 > The weights have the same magnitude but opposite signs. In each row, the negative contribution (−8) outweighs the positive contribution (+2), so the output is negative.
 
 中文对照　权重的绝对值相同，符号相反。每行负贡献 −8 的绝对值大于正贡献 +2，所以输出为负。
+
+### CNN 1.1 · 权重绝对值不同的变式
+
+> 不可以了，因为绝对值是5更大
+
+ChatGPT（OpenAI Codex）记录。每行输入 [2, 8]、权重 [+5, −1]，共两行。正确指出不能仅凭较大像素对应负权重判负，注意到 |+5| > |−1|。尚未写出加权贡献与总和，未报信心。下一步补算原题，保留首答与列式提示后的答案。
