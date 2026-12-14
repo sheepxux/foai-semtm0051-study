@@ -407,3 +407,13 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 > next half sentence:and the model can't copy or look the next token during training
 
 两句合看可得 2/2。copy 说明模型在训练时可能照抄目标词。建议用 so 连接前后两句，直接写 so the model cannot simply copy the correct next token during training。若保留 look，需用 look at。信心未报。
+
+## 21 · 多头注意力
+
+12 月 14 日 20:24 · ChatGPT（OpenAI Codex）整理。A 卷 Q25 原卷空白，仍计 0/2。信心未报。用 Tom gave Mary a book 举例，问一个头能否为同一查询同时生成多套独立注意力权重，学生答「no」，判断正确。展示范句并提示并行、独立投影和不同关系后，学生英文补答如下。
+
+> Multi-head attention uses the multiple attention heads in parallel. And each has its own Q, K and V matrices, allowing the model can capture different relationship
+
+按官方样卷答案第 5 页估 2/2。写出多个头并行计算且各有自己的投影矩阵，解释了可以同时捕捉不同关系。完整描述还可补充各头输出拼接后再投影。语法上用 multiple attention heads，不加 the。用 allowing the model to capture different relationships，或用 so the model can capture different relationships。
+
+- [ ] 稍后无提示复测 Q22–25。接续 A 卷 Section B Q2(a)，先练点积，再填原始得分矩阵。
