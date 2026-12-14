@@ -1,8 +1,20 @@
 # SEMTM0051 · 2026 年 12 月 12–15 日复习交接
 
-> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 14 日凌晨修订（伦敦时间）
+> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 14 日 12:34 修订（伦敦时间）
 
-**跨设备续学**　[私有学习仓库](https://github.com/sheepxux/foai-semtm0051-study) · [知识来源与同步步骤](README.md) · [教学约定](AGENTS.md)。2026 年 12 月 14 日由 ChatGPT（OpenAI Codex）整理。当前节点看“最新安排”和文末实答记录。
+## 续学位置
+
+**12 月 14 日 12:34 · 笔记本交接 · Week 9 CNN 1.4 权重共享**　刚用单通道 1 × 1 卷积重讲，学生尚未回答下面的题。先用中文听学生的理解，无需从 CNN 开头重讲。需要演示时可用[单个权重交互示例](work/visualizations/cnn-one-weight.html)。
+
+> 已知同一个 1 × 1 卷积核在每个位置执行 y = 3x + 1。输入增加到 [2, 4, 6, 8]，步幅 1，无填充。现在需要计算几次？共有几个可学习参数，分别是什么？
+
+- 先等学生作答，再给反馈。原题保留到理解后再做，单通道 28 × 28 输入、三个 3 × 3 卷积核，每核含一个偏置。求参数量并解释图片变为 56 × 56 后有何变化。两题均未评分，信心未报。
+- 卷积、步幅与池化已经讲过。池化变式首答 3.5/4，分子 3、边长 2 已澄清。保留[当日错题 06–08](error_bank_2026-12-14.md)供独立复测。
+- 接着学多通道参数量和感受野，再学 RNN、LSTM，补 Week 7、10、11 及 Python。先补课再模考。两场均未开始，原定 16:40 和 20:55 是暂定时间，按[今日计划](SEMTM0051-2026-12-14.md)和实际进度再确认开卷。
+
+## 资料与历史进度
+
+**跨设备续学**　[私有学习仓库](https://github.com/sheepxux/foai-semtm0051-study) · [知识来源与同步步骤](README.md) · [教学约定](AGENTS.md)。2026 年 12 月 14 日由 ChatGPT（OpenAI Codex）整理。续学先看顶部“续学位置”，再核对文末实答记录。
 
 **课程依据**　以 [SEMTM0051 官方仓库 2026_27](https://github.com/semtm0051/2026_27) 各周 Notes、Slides、Workshop、Coursework 及根目录[数学 Notes](https://github.com/semtm0051/2026_27/tree/main/Notes) 为主。[官方样卷 A](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051.pdf) 第 6 页含该卷公式表。交卷后查[官方参考答案与评分细则](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051_ans.pdf)。练习 B、C 为自编，正式要求以最新学校公告为准。
 
@@ -992,3 +1004,7 @@ ChatGPT（OpenAI Codex）教学。Week 9 Notes 第 6–8 页。交互演示 work
 > 没太懂这节内容
 
 ChatGPT（OpenAI Codex）记录。学生请求重讲，未作答，未记错。原题保留。用 work/visualizations/cnn-one-weight.html 演示一个 1 × 1 卷积核共享一组 w、b，输入像素为 2、4、6。先检查增加第 4 个像素后，参数量与使用次数各是多少。听完理由再回到 2 × 2、3 × 3 和多个卷积核。
+
+### 12 月 14 日 12:34 · 切换到笔记本
+
+ChatGPT（OpenAI Codex）交接。学生准备换设备，未提交新答案。下一步见[续学位置](#续学位置)中的四像素小题。先听中文理由，继续一次一题。保留两场闭卷的安排，尚无模考成绩。
