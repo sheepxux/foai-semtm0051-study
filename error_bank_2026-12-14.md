@@ -392,3 +392,13 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 > In the self-attention, the Q K V from the same sequence. In the cross-attention, the Q from a sequence, but the K and V from the another sequence
 
 修正后两项概念均正确，讲解后补答 2/2，信心未报。英文表达用 Q, K and V come from，单独的 Q 用 comes from。another sequence 前省去 the。
+
+## 20 · 因果掩码
+
+12 月 14 日 20:19 · ChatGPT（OpenAI Codex）整理。A 卷 Q24 原卷 0/2 不变，信心未报。用 I love eating apples 说明下一个词预测，问提前看到 eating 会怎样，学生答「作弊」。展示遮罩表及参考答案后，学生英文补答如下。
+
+> the causal mask can prevent the model from seeing the next tokens
+
+按官方样卷答案第 5 页，单看英文补答估 1/2。写出了阻止关注后续位置，建议用 future tokens 表示所有未来位置。中文已说出「作弊」，英文还缺原因。若训练时能看到目标词，模型就可以照抄，而实际生成时目标词尚未出现。
+
+- [ ] 用一句英文补充原因，再进入 Q25。稍后无提示复测。
