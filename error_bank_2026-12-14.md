@@ -480,3 +480,7 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 知道长序列的计算量会增大，但未说出增幅或时间与内存代价。结合前答，保守估 1/2。已讲解长度翻倍后，矩阵的行数和列数都翻倍，(2n)² = 4n²。建议用 attention scores 指明要算的对象，用 long sequences require more time and memory 说明影响。信心未报。
 
 - [ ] 换成长度变为 3 倍，检查能否推算分数个数的变化并用英文解释代价。
+
+### 20:50 · Q2(d) 英文表述
+
+ChatGPT（OpenAI Codex）记录。讲解后学生询问复杂度的适用范围，并提出「the computational cost is O(n2), need more time and memory.」。已提到平方增长、时间和内存。建议写成 “The computational cost is O(n²), so long sequences require more time and memory.” 本题讨论固定向量维度下的标准自注意力得分计算。换成三倍长度的练习未答，保留待测。按学生要求继续下一题。
