@@ -1,0 +1,61 @@
+<section id="foai-rnn-can" lang="zh-CN" aria-label="循环神经网络读两个词，依据隐藏状态预测下一个词">
+  <style>
+    #foai-rnn-can{--unit:var(--font-size-base);container-type:inline-size}
+    #foai-rnn-can .network{display:grid;grid-template-columns:1fr min(8cqw,3em) 1fr min(8cqw,3em) 1fr;align-items:center;justify-items:center;gap:calc(var(--unit)*.4) 0;margin-top:var(--unit)}
+    #foai-rnn-can .arrow{color:var(--muted-foreground);display:grid;place-items:center}
+    #foai-rnn-can .node{background:color-mix(in srgb,var(--viz-series-1) 12%,transparent);border-radius:8px;min-width:0;width:100%;display:grid;justify-items:center;align-content:center;padding-block:calc(var(--unit)*.65);gap:calc(var(--unit)*.25)}
+    #foai-rnn-can .value{font-weight:500}
+    #foai-rnn-can .prediction{display:grid;gap:calc(var(--unit)*.25);justify-items:center}
+    #foai-rnn-can .sentence{text-align:center;margin-top:var(--unit)}
+    #foai-rnn-can .word{font-weight:500;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--viz-series-1)}
+  </style>
+  <div class="viz-controls" role="group" aria-label="选择第一个词">
+    <span>第一个词</span>
+    <button class="btn" type="button" data-start="Birds" aria-pressed="true">Birds</button>
+    <button class="btn" type="button" data-start="Fish" aria-pressed="false">Fish</button>
+  </div>
+  <div class="network tabular-nums" role="img">
+    <span class="text-muted text-small">第 1 步</span><span></span>
+    <span class="text-muted text-small">第 2 步</span><span></span><span></span>
+    <span class="value" data-first>Birds</span><span></span><span class="value">can</span><span></span><span></span>
+    <span class="arrow"><i data-lucide="arrow-down" aria-hidden="true"></i></span><span></span>
+    <span class="arrow"><i data-lucide="arrow-down" aria-hidden="true"></i></span><span></span><span></span>
+    <div class="node"><span>状态 h₁</span><span data-one class="value"></span></div>
+    <span class="arrow"><i data-lucide="arrow-right" aria-hidden="true"></i></span>
+    <div class="node"><span>状态 h₂</span><span data-two class="value"></span></div>
+    <span class="arrow"><i data-lucide="arrow-right" aria-hidden="true"></i></span>
+    <div class="prediction"><span class="text-small text-muted">预测下一个词</span><span class="value" data-next></span></div>
+  </div>
+  <div class="sentence" aria-live="polite" aria-atomic="true"><span data-prefix></span> can <span class="word" data-end></span>.</div>
+  <script>
+    (()=>{
+      const root=document.getElementById('foai-rnn-can');
+      const buttons=Array.from(root.querySelectorAll('[data-start]'));
+      const get=name=>root.querySelector('[data-'+name+']');
+      const emb={Birds:1,Fish:-1,can:0.1};
+      const update=(previous,token)=>Math.tanh(0.9*previous+emb[token]);
+      function show(input){
+        const word=input==='Fish'?'Fish':'Birds';
+        const h1=update(0,word),h2=update(h1,'can');
+        const scores={fly:h2,swim:-h2};
+        const next=scores.fly>scores.swim?'fly':'swim';
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.start===word)));
+        get('prefix').textContent=get('first').textContent=word;
+        get('one').textContent=h1.toFixed(2);
+        get('two').textContent=h2.toFixed(2);
+        get('next').textContent=get('end').textContent=next;
+        root.querySelector('.network').setAttribute('aria-label','读到 '+word+'，状态为 '+h1.toFixed(2)+'。结合这个状态和 can，得到新的状态 '+h2.toFixed(2)+'，预测 '+next+'。');
+      }
+      for(const b of buttons)b.addEventListener('click',()=>{
+        const word=b.dataset.start;
+        show(word);
+        window.openai?.setWidgetState?.({modelContent:null,privateContent:{word}})?.catch(()=>{});
+      });
+      show(window.openai?.widgetState?.privateContent?.word);
+      window.addEventListener('openai:set_globals',e=>{
+        const g=e.detail?.globals;
+        if(g&&'widgetState' in g)show(g.widgetState?.privateContent?.word);
+      });
+    })();
+  </script>
+</section>

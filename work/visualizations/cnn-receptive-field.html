@@ -1,0 +1,65 @@
+<section id="foai-rfield" lang="zh-CN" aria-label="追踪两层卷积的中心输出在原图中的感受野">
+  <style>
+    #foai-rfield{container-type:inline-size;--rf-space:var(--font-size-base);--rf-tone:var(--viz-series-1)}
+    #foai-rfield .rf-views{display:grid;grid-template-columns:7fr 5.5fr 4.5fr;align-items:start;gap:2.5cqw;margin-block:var(--rf-space)}
+    #foai-rfield .rf-stage{display:grid;gap:calc(var(--rf-space)*.45);text-align:center;justify-items:center}
+    #foai-rfield .rf-slot{display:grid;place-items:center;width:100%;height:min(38cqw,calc(var(--rf-space)*14))}
+    #foai-rfield .rf-grid{position:relative;display:grid;width:calc(var(--n)*min(5.35cqw,var(--rf-space)*2));aspect-ratio:1;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr)}
+    #foai-rfield .rf-unit{margin:1px;background:color-mix(in srgb,var(--foreground) 9%,transparent);border-radius:3px}
+    #foai-rfield .rf-zone{position:absolute;inset:0;margin:auto;width:calc(100% * var(--size) / var(--n));aspect-ratio:1;background:color-mix(in srgb,var(--rf-tone) 24%,transparent);box-sizing:border-box;border:2px solid var(--rf-tone);border-radius:5px;pointer-events:none}
+    #foai-rfield .rf-picked{background:var(--rf-tone);border-radius:50%;transform:scale(.84)}
+    #foai-rfield .rf-inactive{opacity:0;transform:scale(.1)}
+    #foai-rfield .rf-readout{text-align:center;font-weight:500}
+    @media(prefers-reduced-motion:no-preference){#foai-rfield .rf-change{transition:width .22s ease,transform .22s ease,border-radius .22s ease,background-color .22s ease}}
+  </style>
+  <div class="viz-controls" role="group" aria-label="选择要观察的中心输出">
+    <span>观察中心点</span>
+    <button class="btn" type="button" data-layer="1" aria-pressed="true">第 1 层</button>
+    <button class="btn" type="button" data-layer="2" aria-pressed="false">第 2 层</button>
+  </div>
+  <div class="rf-views tabular-nums" role="img">
+    <div class="rf-stage"><span>原图</span><div class="rf-slot"><div class="rf-grid" style="--n:7"></div></div><span class="text-small text-muted">7 × 7</span></div>
+    <div class="rf-stage"><span>第 1 层</span><div class="rf-slot"><div class="rf-grid" style="--n:5"></div></div><span class="text-small text-muted">5 × 5</span></div>
+    <div class="rf-stage"><span>第 2 层</span><div class="rf-slot"><div class="rf-grid" style="--n:3"></div></div><span class="text-small text-muted">3 × 3</span></div>
+  </div>
+  <div class="rf-readout tabular-nums" aria-live="polite"></div>
+  <script>
+    (()=>{
+      const root=document.getElementById('foai-rfield');
+      const buttons=Array.from(root.querySelectorAll('[data-layer]'));
+      const zones=Array.from(root.querySelectorAll('.rf-grid'),(grid,k)=>{
+        const n=[7,5,3][k];
+        for(let i=0;i<n*n;i++){
+          const square=document.createElement('span');
+          square.className='rf-unit';
+          grid.append(square);
+        }
+        const zone=document.createElement('span');
+        grid.append(zone);
+        return zone;
+      });
+      function show(value,motion=false){
+        const layer=value===2?2:1;
+        buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k+1===layer)));
+        zones.forEach((zone,k)=>{
+          const size=1+2*Math.max(0,layer-k);
+          zone.style.setProperty('--size',String(size));
+          zone.className='rf-zone'+(k===layer?' rf-picked':k>layer?' rf-inactive':'')+(motion?' rf-change':'');
+        });
+        root.querySelector('.rf-views').setAttribute('aria-label',layer===1?'第一层中心点覆盖原图中央的三行三列。':'第二层中心点覆盖第一层中央的三行三列，合起来覆盖原图中央的五行五列。');
+        const field=2*layer+1;
+        root.querySelector('.rf-readout').textContent='第 '+layer+' 层中心点在原图中的感受野　'+field+' × '+field;
+      }
+      buttons.forEach(b=>b.addEventListener('click',()=>{
+        const layer=Number(b.dataset.layer);
+        show(layer,true);
+        window.openai?.setWidgetState?.({modelContent:null,privateContent:{layer}})?.catch(()=>{});
+      }));
+      show(window.openai?.widgetState?.privateContent?.layer);
+      window.addEventListener('openai:set_globals',e=>{
+        const g=e.detail?.globals;
+        if(g&&'widgetState' in g)show(g.widgetState?.privateContent?.layer);
+      });
+    })();
+  </script>
+</section>

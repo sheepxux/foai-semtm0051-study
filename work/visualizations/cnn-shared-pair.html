@@ -1,0 +1,71 @@
+<section id="foai-cnn-pair" lang="zh-CN" aria-label="同一组权重和偏置在四个输入位置上的计算">
+  <style>
+    #foai-cnn-pair .pair {display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size-base)*1.5);margin-bottom:var(--font-size-base)}
+    #foai-cnn-pair .label-row {display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--font-size-base)*.4)}
+    #foai-cnn-pair .digits {display:grid;grid-template-columns:5.5em repeat(4,1fr);align-items:stretch;gap:calc(var(--font-size-base)*.35)}
+    #foai-cnn-pair .digits > span {display:grid;place-items:center;min-height:calc(var(--font-size-base)*2.5);border-radius:5px;background:var(--muted);color:var(--foreground)}
+    #foai-cnn-pair .digits > .result {background:color-mix(in srgb,var(--viz-series-1) 15%,transparent);font-weight:500}
+    #foai-cnn-pair .desc {align-self:center}
+    #foai-cnn-pair .digits > .mid {background:transparent}
+    #foai-cnn-pair .digits > span.changed {background:color-mix(in srgb,var(--viz-series-1) 28%,transparent)}
+    @media(prefers-reduced-motion:no-preference){#foai-cnn-pair .digits > span {transition:background-color .15s}}
+  </style>
+  <div class="pair tabular-nums">
+    <div>
+      <label class="form-label" for="fc-weight"><span class="label-row"><span>权重 w</span><output id="fc-w" for="fc-weight">3</output></span></label>
+      <input class="form-range" id="fc-weight" type="range" min="0" max="6" step="1" value="3">
+    </div>
+    <div>
+      <label class="form-label" for="fc-bias"><span class="label-row"><span>偏置 b</span><output id="fc-b" for="fc-bias">1</output></span></label>
+      <input class="form-range" id="fc-bias" type="range" min="0" max="6" step="1" value="1">
+    </div>
+  </div>
+  <div class="digits tabular-nums" aria-hidden="true">
+    <div class="desc">输入 x</div><span>2</span><span>4</span><span>6</span><span>8</span>
+    <div class="desc" id="fc-times">乘以 3</div><span class="mid">6</span><span class="mid">12</span><span class="mid">18</span><span class="mid">24</span>
+    <div class="desc" id="fc-add">再加 1</div><span class="result">7</span><span class="result">13</span><span class="result">19</span><span class="result">25</span>
+  </div>
+  <div class="sr-only" id="fc-speech" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    (()=>{
+      const root=document.getElementById('foai-cnn-pair');
+      const find=id=>root.querySelector('#fc-'+id);
+      const weight=find('weight'),bias=find('bias');
+      const mid=root.querySelectorAll('.mid'),result=root.querySelectorAll('.result');
+      const inputs=[2,4,6,8];
+      let timer;
+      function paint(changed){
+        const w=Number(weight.value),b=Number(bias.value);
+        find('w').textContent=String(w);
+        find('b').textContent=String(b);
+        find('times').textContent='乘以 '+w;
+        find('add').textContent='再加 '+b;
+        const outputs=inputs.map(x=>x*w+b);
+        clearTimeout(timer);
+        inputs.forEach((x,i)=>{
+          mid[i].textContent=String(x*w);
+          result[i].textContent=String(outputs[i]);
+          mid[i].classList.toggle('changed',changed===weight);
+          result[i].classList.toggle('changed',Boolean(changed));
+        });
+        if(changed)timer=setTimeout(()=>[...mid,...result].forEach(el=>el.classList.remove('changed')),360);
+        find('speech').textContent='输入 2、4、6、8，共用权重 '+w+'，偏置 '+b+'，依次输出 '+outputs.join('、');
+      }
+      function restore(state){
+        const valid=(v,d)=>Number.isInteger(v)&&v>=0&&v<=6?v:d;
+        weight.value=String(valid(state?.privateContent?.w,3));
+        bias.value=String(valid(state?.privateContent?.b,1));
+        paint();
+      }
+      for(const slider of [weight,bias]){
+        slider.addEventListener('input',()=>paint(slider));
+        slider.addEventListener('change',()=>window.openai?.setWidgetState?.({modelContent:null,privateContent:{w:Number(weight.value),b:Number(bias.value)}})?.catch(()=>{}));
+      }
+      restore(window.openai?.widgetState);
+      window.addEventListener('openai:set_globals',e=>{
+        const g=e.detail?.globals;
+        if(g&&'widgetState' in g)restore(g.widgetState);
+      });
+    })();
+  </script>
+</section>

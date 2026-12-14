@@ -1,0 +1,80 @@
+<section id="foai-count-w" lang="zh-CN" aria-label="RGB 输入下，逐个数出卷积核中的权重和偏置">
+  <style>
+    #foai-count-w {container-type:inline-size;--s:var(--font-size-base)}
+    #foai-count-w .cw-line {display:grid;grid-template-columns:1.1fr repeat(3,1fr) .85fr;align-items:center;justify-items:center;text-align:center;gap:1cqw}
+    #foai-count-w .cw-head {margin-top:var(--s);margin-bottom:calc(var(--s)*.45)}
+    #foai-count-w .cw-line > :last-child {justify-self:stretch;display:grid;justify-items:center;align-content:center;height:100%;border-left:1px solid var(--border)}
+    #foai-count-w .cw-block {padding-block:calc(var(--s)*.44)}
+    #foai-count-w .cw-block + .cw-block {border-top:1px solid var(--border)}
+    #foai-count-w .cw-name {display:grid;gap:calc(var(--s)*.12)}
+    #foai-count-w .cw-nine {display:grid;grid-template-columns:repeat(3,1fr);width:min(calc(var(--s)*3.9),16cqw);gap:calc(var(--s)*.17)}
+    #foai-count-w .cw-nine span {aspect-ratio:1;background:color-mix(in srgb,var(--pigment) 72%,var(--background));border-radius:2px}
+    #foai-count-w .cw-red {--pigment:var(--red)}
+    #foai-count-w .cw-green {--pigment:var(--green)}
+    #foai-count-w .cw-blue {--pigment:var(--blue)}
+    #foai-count-w .cw-b {display:grid;place-items:center;border-radius:50%;width:calc(var(--s)*1.85);aspect-ratio:1;background:var(--muted);color:var(--foreground)}
+    #foai-count-w .cw-totals {display:flex;justify-content:center;flex-wrap:wrap;gap:calc(var(--s)*1.2);margin-top:calc(var(--s)*.72);font-weight:500}
+  </style>
+  <div class="viz-controls" role="group" aria-label="卷积核数量">
+    <span>卷积核数量</span>
+    <button class="btn" type="button" aria-pressed="false" data-count="1">1</button>
+    <button class="btn" type="button" aria-pressed="false" data-count="2">2</button>
+    <button class="btn" type="button" aria-pressed="false" data-count="3">3</button>
+    <button class="btn" type="button" aria-pressed="true" data-count="4">4</button>
+  </div>
+  <div class="cw-line cw-head" aria-hidden="true">
+    <span class="text-muted text-small">每格 1 个 w</span>
+    <span>R · 红</span><span>G · 绿</span><span>B · 蓝</span><span>偏置</span>
+  </div>
+  <div data-matrices role="img"></div>
+  <div class="cw-totals tabular-nums" aria-live="polite" aria-atomic="true">
+    <span data-w></span><span data-b></span><span data-total></span>
+  </div>
+  <script>
+  (()=>{
+    const root=document.getElementById('foai-count-w');
+    const board=root.querySelector('[data-matrices]');
+    const buttons=Array.from(root.querySelectorAll('[data-count]'));
+    function make(tag,cls,content=''){
+      const el=document.createElement(tag);
+      el.className=cls;
+      el.textContent=content;
+      return el;
+    }
+    const groups=buttons.map((button,i)=>{
+      const line=make('div','cw-line cw-block');
+      const name=make('div','cw-name');
+      name.append(make('span','','核 '+(i+1)),make('span','text-muted text-small','27 个 w'));
+      line.append(name);
+      for(const col of ['red','green','blue']){
+        const grid=make('div','cw-nine cw-'+col);
+        for(let j=0;j<9;j++)grid.append(make('span',''));
+        line.append(grid);
+      }
+      const bias=make('div','');
+      bias.append(make('span','cw-b','b'));
+      line.append(bias);
+      return line;
+    });
+    function paint(count){
+      const n=Number.isInteger(count)&&count>=1&&count<=4?count:4;
+      buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i+1===n)));
+      board.replaceChildren(...groups.slice(0,n));
+      board.setAttribute('aria-label',n+' 个卷积核，每个核在红、绿、蓝三个通道各有九个权重，总计二十七个权重，另有一个偏置。');
+      root.querySelector('[data-w]').textContent=27*n+' 个权重';
+      root.querySelector('[data-b]').textContent=n+' 个偏置';
+      root.querySelector('[data-total]').textContent='共 '+28*n+' 个参数';
+    }
+    buttons.forEach(btn=>btn.addEventListener('click',()=>{
+      const count=Number(btn.dataset.count);
+      paint(count);
+      window.openai?.setWidgetState?.({modelContent:null,privateContent:{count}})?.catch(()=>{});
+    }));
+    paint(window.openai?.widgetState?.privateContent?.count);
+    window.addEventListener('openai:set_globals',event=>{
+      const g=event.detail?.globals;
+      if(g&&'widgetState' in g)paint(g.widgetState?.privateContent?.count);
+    });
+  })();
+  </script>
+</section>

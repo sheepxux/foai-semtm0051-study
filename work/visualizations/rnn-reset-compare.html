@@ -1,0 +1,63 @@
+<section id="foai-rnn-reset" lang="zh-CN" aria-label="对比保留和清零隐藏状态时两句话的预测">
+  <style>
+    #foai-rnn-reset {--s:var(--font-size-base);container-type:inline-size}
+    #foai-rnn-reset table {width:100%;table-layout:fixed;margin-block:var(--s) 0}
+    #foai-rnn-reset .data {text-align:center;vertical-align:middle;padding-inline:0}
+    #foai-rnn-reset .phrase {width:24%;text-align:left;padding-inline:0}
+    #foai-rnn-reset .step {display:block;font-weight:400}
+    #foai-rnn-reset .prior {font-weight:500;color:var(--foreground);background:color-mix(in srgb,var(--viz-series-1) 12%,transparent)}
+    #foai-rnn-reset .result {margin-top:var(--s);font-weight:500;text-align:center}
+    @container (max-width:405px){#foai-rnn-reset .tok{display:block}}
+  </style>
+  <label class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" checked data-switch>
+    <span class="form-check-label">读 can 前，将两句的 h₁ 都清零</span>
+  </label>
+  <table class="table table-sm tabular-nums" aria-label="简化模型的两次状态与候选词概率">
+    <thead>
+      <tr>
+        <th class="phrase" scope="col">输入</th>
+        <th class="data" scope="col"><span class="step text-small">读前</span>h₁</th>
+        <th class="data" scope="col"><span class="step text-small">读后</span>h₂</th>
+        <th class="data" scope="col"><span class="step text-small">概率</span>fly</th>
+        <th class="data" scope="col"><span class="step text-small">概率</span>swim</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th class="phrase" scope="row">Birds <span class="tok">can</span></th><td class="data prior" data-value></td><td class="data" data-value></td><td class="data" data-value></td><td class="data" data-value></td></tr>
+      <tr><th class="phrase" scope="row">Fish <span class="tok">can</span></th><td class="data prior" data-value></td><td class="data" data-value></td><td class="data" data-value></td><td class="data" data-value></td></tr>
+    </tbody>
+  </table>
+  <div class="result" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    (()=>{
+      const root=document.getElementById('foai-rnn-reset');
+      const toggle=root.querySelector('[data-switch]');
+      const cells=root.querySelectorAll('[data-value]');
+      const result=root.querySelector('.result');
+      const fmt=x=>x.toFixed(2).replace('-','−');
+      function render(reset){
+        toggle.checked=reset!==false;
+        const probs=[1,-1].map((input,i)=>{
+          const h1=toggle.checked?0:Math.tanh(input);
+          const h2=Math.tanh(0.9*h1+0.1);
+          const p=1/(1+Math.exp(-2*h2));
+          const pct=Math.round(100*p);
+          [fmt(h1),fmt(h2),pct+'%',(100-pct)+'%'].forEach((v,j)=>{cells[4*i+j].textContent=v});
+          return p;
+        });
+        result.textContent=probs[0]===probs[1]?'两句话的预测分布相同':'两句话的预测分布不同';
+      }
+      toggle.addEventListener('change',()=>{
+        const reset=toggle.checked;
+        render(reset);
+        window.openai?.setWidgetState?.({modelContent:null,privateContent:{reset}})?.catch(()=>{});
+      });
+      render(window.openai?.widgetState?.privateContent?.reset);
+      window.addEventListener('openai:set_globals',ev=>{
+        const g=ev.detail?.globals;
+        if(g&&'widgetState' in g)render(g.widgetState?.privateContent?.reset);
+      });
+    })();
+  </script>
+</section>

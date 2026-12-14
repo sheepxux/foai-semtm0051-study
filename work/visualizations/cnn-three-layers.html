@@ -1,0 +1,68 @@
+<section id="foai-rfield-three" lang="zh-CN" aria-label="追踪三层卷积的中心输出在原图中的感受野">
+  <style>
+    #foai-rfield-three{container-type:inline-size;--rf-space:var(--font-size-base);--rf-tone:var(--viz-series-1)}
+    #foai-rfield-three .rf-views{display:grid;grid-template-columns:7fr 5.3fr 3.9fr 3.2fr;align-items:start;gap:1.8cqw;margin-block:var(--rf-space)}
+    #foai-rfield-three .rf-stage{display:grid;gap:calc(var(--rf-space)*.45);text-align:center;justify-items:center}
+    #foai-rfield-three .rf-slot{display:grid;place-items:center;width:100%;height:min(33cqw,calc(var(--rf-space)*14))}
+    #foai-rfield-three .rf-grid{position:relative;display:grid;width:calc(var(--n)*min(4.75cqw,var(--rf-space)*2));aspect-ratio:1;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr)}
+    #foai-rfield-three .rf-unit{margin:1px;background:color-mix(in srgb,var(--foreground) 9%,transparent);border-radius:3px}
+    #foai-rfield-three .rf-zone{position:absolute;inset:0;margin:auto;width:calc(100% * var(--size) / var(--n));aspect-ratio:1;background:color-mix(in srgb,var(--rf-tone) 24%,transparent);box-sizing:border-box;border:2px solid var(--rf-tone);border-radius:5px;pointer-events:none}
+    #foai-rfield-three .rf-picked{background:var(--rf-tone);border-radius:50%;transform:scale(.84)}
+    #foai-rfield-three .rf-inactive{opacity:0;transform:scale(.1)}
+    #foai-rfield-three .rf-readout{text-align:center;font-weight:500}
+    @media(prefers-reduced-motion:no-preference){#foai-rfield-three .rf-change{transition:width .22s ease,transform .22s ease,border-radius .22s ease,background-color .22s ease}}
+  </style>
+  <div class="viz-controls" role="group" aria-label="选择要观察的中心输出">
+    <span>看哪一层</span>
+    <button class="btn" type="button" data-layer="1" aria-pressed="false">第 1 层</button>
+    <button class="btn" type="button" data-layer="2" aria-pressed="false">第 2 层</button>
+    <button class="btn" type="button" data-layer="3" aria-pressed="true">第 3 层</button>
+  </div>
+  <div class="rf-views tabular-nums" role="img">
+    <div class="rf-stage"><span>原图</span><div class="rf-slot"><div class="rf-grid" style="--n:7"></div></div><span class="text-small text-muted">7 × 7</span></div>
+    <div class="rf-stage"><span>第 1 层</span><div class="rf-slot"><div class="rf-grid" style="--n:5"></div></div><span class="text-small text-muted">5 × 5</span></div>
+    <div class="rf-stage"><span>第 2 层</span><div class="rf-slot"><div class="rf-grid" style="--n:3"></div></div><span class="text-small text-muted">3 × 3</span></div>
+    <div class="rf-stage"><span>第 3 层</span><div class="rf-slot"><div class="rf-grid" style="--n:1"></div></div><span class="text-small text-muted">1 × 1</span></div>
+  </div>
+  <div class="rf-readout tabular-nums" aria-live="polite"></div>
+  <script>
+    (()=>{
+      const root=document.getElementById('foai-rfield-three');
+      const buttons=Array.from(root.querySelectorAll('[data-layer]'));
+      const zones=Array.from(root.querySelectorAll('.rf-grid'),(grid,k)=>{
+        const n=[7,5,3,1][k];
+        for(let i=0;i<n*n;i++){
+          const square=document.createElement('span');
+          square.className='rf-unit';
+          grid.append(square);
+        }
+        const zone=document.createElement('span');
+        grid.append(zone);
+        return zone;
+      });
+      function show(value,motion=false){
+        const layer=[1,2,3].includes(value)?value:3;
+        buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k+1===layer)));
+        zones.forEach((zone,k)=>{
+          const size=1+2*Math.max(0,layer-k);
+          zone.style.setProperty('--size',String(size));
+          zone.className='rf-zone'+(k===layer?' rf-picked':k>layer?' rf-inactive':'')+(motion?' rf-change':'');
+        });
+        const field=2*layer+1;
+        const side=7-2*layer;
+        root.querySelector('.rf-views').setAttribute('aria-label','第 '+layer+' 层中心的一个点向前追溯，每到前一层，覆盖范围的边长增加两格。在原图里覆盖 '+field+' 行、'+field+' 列。');
+        root.querySelector('.rf-readout').textContent='输出尺寸 '+side+' × '+side+'　·　感受野 '+field+' × '+field;
+      }
+      buttons.forEach(b=>b.addEventListener('click',()=>{
+        const layer=Number(b.dataset.layer);
+        show(layer,true);
+        window.openai?.setWidgetState?.({modelContent:null,privateContent:{layer}})?.catch(()=>{});
+      }));
+      show(window.openai?.widgetState?.privateContent?.layer);
+      window.addEventListener('openai:set_globals',e=>{
+        const g=e.detail?.globals;
+        if(g&&'widgetState' in g)show(g.widgetState?.privateContent?.layer);
+      });
+    })();
+  </script>
+</section>
