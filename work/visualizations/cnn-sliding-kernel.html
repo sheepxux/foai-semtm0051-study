@@ -1,0 +1,69 @@
+<div id="cnn-window-91" lang="zh-CN" role="region" aria-label="卷积核在图像上的六个位置">
+<style>
+#cnn-window-91{display:grid;gap:16px;container-type:inline-size;--c1:color-mix(in srgb,var(--viz-series-1) 76%,var(--foreground));--c2:color-mix(in srgb,var(--viz-series-2) 74%,var(--foreground))}
+#cnn-window-91 .cw-matrices{display:flex;align-items:center;justify-content:space-evenly;gap:12px;flex-wrap:wrap}
+#cnn-window-91 .cw-block{display:grid;justify-items:center;gap:9px}
+#cnn-window-91 .cw-title{font-weight:500}
+#cnn-window-91 .cw-grid{--side:clamp(33px,7cqw,48px);display:grid;grid-template-columns:repeat(var(--cols),var(--side));grid-auto-rows:var(--side);position:relative;gap:4px}
+#cnn-window-91 .cw-cell{display:grid;place-items:center;border-radius:6px;background:color-mix(in srgb,var(--foreground) 6%,var(--background));font-weight:500}
+#cnn-window-91 .cw-kernel .cw-cell{background:color-mix(in srgb,var(--viz-series-1) 13%,var(--background))}
+#cnn-window-91 .cw-result .cw-cell.cw-filled{background:color-mix(in srgb,var(--viz-series-2) 14%,var(--background))}
+#cnn-window-91 .cw-result .cw-cell.cw-current{background:color-mix(in srgb,var(--viz-series-2) 27%,var(--background));outline:2px solid var(--c2)}
+#cnn-window-91 .cw-window{position:absolute;width:calc(2 * var(--side) + 8px);height:calc(2 * var(--side) + 8px);border:2px solid var(--c1);border-radius:8px;box-sizing:border-box;background:color-mix(in srgb,var(--viz-series-1) 9%,transparent);pointer-events:none}
+#cnn-window-91 .cw-math{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 12px;font-size:16px}
+#cnn-window-91 .cw-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px}
+#cnn-window-91 .cw-number{color:var(--c2);font-weight:600}
+#cnn-window-91 .cw-sign{color:var(--c1);font-weight:500}
+@container (max-width:440px){#cnn-window-91 .cw-output{width:100%}#cnn-window-91 .cw-grid{--side:clamp(32px,11cqw,42px)}}
+@media(prefers-reduced-motion:no-preference){#cnn-window-91 .cw-window{transition:transform 230ms ease}}
+</style>
+<div style="padding-right:90px"><h3>一个卷积核，六个位置</h3><div class="text-small text-muted">步幅 1 · 无填充 · 无偏置 · 激活前</div></div>
+<div class="cw-matrices tabular-nums">
+  <div class="cw-block"><span class="cw-title">输入图像</span><div class="cw-grid cw-image" style="--cols:4" role="img" aria-label="三行四列，前两行都是 1、1、4、4，最后一行是 1、1、2、2"></div></div>
+  <div class="cw-block"><span class="cw-title cw-sign">卷积核</span><div class="cw-grid cw-kernel" style="--cols:2" role="img" aria-label="两行权重均为负一、正一"></div></div>
+  <div class="cw-block cw-output"><span class="cw-title cw-number">输出特征图</span><div class="cw-grid cw-result" style="--cols:3" role="img" aria-label="输出特征图"></div></div>
+</div>
+<div class="cw-math tabular-nums" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="cw-nav">
+  <button type="button" class="btn" id="cw-prev">上一步</button>
+  <span class="tabular-nums" id="cw-index">1 / 6</span>
+  <button type="button" class="btn btn-primary" id="cw-next">下一步</button>
+</div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('cnn-window-91'),get=s=>root.querySelector(s);
+ const img=[1,1,4,4,1,1,4,4,1,1,2,2],weights=[-1,1,-1,1];
+ let pos=0;
+ function add(parent,cl,txt){const e=document.createElement('span');e.className=cl;e.textContent=txt;parent.appendChild(e);return e}
+ const pic=get('.cw-image'),result=get('.cw-result'),line=get('.cw-math');
+ img.forEach(v=>{const e=add(pic,'cw-cell',v);e.style.background='color-mix(in srgb,var(--foreground) '+(4+6*v)+'%,var(--background))'});
+ const box=add(pic,'cw-window','');
+ weights.forEach(v=>add(get('.cw-kernel'),'cw-cell',v<0?'−1':'+1'));
+ const patches=Array.from({length:6},(_,p)=>[0,1,4,5].map(k=>img[Math.floor(p/3)*4+p%3+k]));
+ const totals=patches.map(row=>row.reduce((s,v,i)=>s+v*weights[i],0));
+ function draw(){
+   box.style.transform='translate(calc('+pos%3+' * (var(--side) + 4px) - 2px),calc('+Math.floor(pos/3)+' * (var(--side) + 4px) - 2px))';
+   result.replaceChildren();
+   totals.forEach((v,j)=>add(result,'cw-cell'+(j<=pos?' cw-filled':'')+(j===pos?' cw-current':''),j<=pos?v:'·'));
+   result.setAttribute('aria-label','已算出的格子依次为 '+totals.slice(0,pos+1).join('、'));
+   const a=patches[pos];
+   line.replaceChildren();
+   add(line,'sr-only','第 '+(Math.floor(pos/3)+1)+' 行，第 '+(pos%3+1)+' 列。');
+   for(let i=0;i<4;i+=2)add(line,'',(i?'＋ ':'')+'(−'+a[i]+' + '+a[i+1]+')');
+   add(line,'cw-number','= '+totals[pos]);
+   get('#cw-index').textContent=(pos+1)+' / 6';
+   get('#cw-prev').disabled=pos===0;
+   get('#cw-next').disabled=pos===5;
+ }
+ function move(step){
+   pos=Math.min(5,Math.max(0,pos+step));draw();
+   window.openai?.setWidgetState?.({modelContent:{lesson:'CNN convolution',position:pos+1},privateContent:null}).catch(()=>{});
+ }
+ function restore(s){const v=s?.modelContent?.position;pos=Number.isInteger(v)&&v>=1&&v<=6?v-1:0;draw()}
+ get('#cw-prev').addEventListener('click',()=>move(-1));
+ get('#cw-next').addEventListener('click',()=>move(1));
+ window.addEventListener('openai:set_globals',e=>{const g=e.detail?.globals;if(g&&'widgetState' in g)restore(g.widgetState)});
+ restore(window.openai?.widgetState);
+})();
+</script>
