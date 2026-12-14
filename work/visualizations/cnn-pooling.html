@@ -1,0 +1,65 @@
+<div id="pool93" lang="zh-CN" role="region" aria-label="比较最大池化与平均池化，并移动左上角区域内的最大值">
+<style>
+#pool93{display:grid;gap:14px;container-type:inline-size}
+#pool93 .poolstage{display:flex;justify-content:space-evenly;align-items:center;gap:10px;--unit:clamp(34px,7cqw,46px)}
+#pool93 .poolpanel{display:grid;gap:10px;justify-items:center}
+#pool93 .poolmap{display:grid;grid-template-columns:repeat(2,auto);gap:6px}
+#pool93 .poolgroup{display:grid;grid-template-columns:repeat(2,var(--unit));gap:2px;background:color-mix(in srgb,var(--tone) 13%,var(--background));border-radius:8px;padding:3px}
+#pool93 .poolcell{display:grid;place-items:center;height:var(--unit);font-variant-numeric:tabular-nums;border-radius:6px}
+#pool93 .poolmax{background:color-mix(in srgb,var(--tone) 35%,var(--background));font-weight:600;outline:1.5px solid color-mix(in srgb,var(--tone) 72%,var(--foreground));outline-offset:-1.5px}
+#pool93 .poolresult{background:color-mix(in srgb,var(--tone) 23%,var(--background));width:calc(var(--unit) + 8px);height:calc(var(--unit) + 8px);font-weight:500;font-size:16px}
+#pool93 .poolcontrols{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;justify-content:space-between}
+#pool93 .poolstatus{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px}
+@container (max-width:350px){#pool93 .poolstage{--unit:clamp(28px,10cqw,34px);gap:4px}#pool93 .poolresult{font-size:14px}#pool93 .poolmap{gap:4px}}
+</style>
+<div style="padding-right:90px"><h3>每块留下一个数</h3><div class="text-small">2 × 2 窗口 · 步幅 2 · 无填充</div></div>
+<div class="poolcontrols">
+  <div class="viz-row" role="group" aria-label="池化方式">
+    <button type="button" class="btn" aria-pressed="true">最大池化</button>
+    <button type="button" class="btn" aria-pressed="false">平均池化</button>
+  </div>
+  <label class="form-check form-switch"><input type="checkbox" class="form-check-input"><span class="form-check-label">交换左上块的 9 和 1</span></label>
+</div>
+<div class="poolstage">
+  <div class="poolpanel"><span>输入 4 × 4</span><div class="poolmap" id="p93src" role="img"></div></div>
+  <div class="poolpanel"><span>输出 2 × 2</span><div class="poolmap" id="p93dst" role="img"></div></div>
+</div>
+<div class="poolstatus tabular-nums" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('pool93'),get=s=>root.querySelector(s);
+ const buttons=root.querySelectorAll('button'),swap=get('input'),src=get('#p93src'),dst=get('#p93dst'),status=get('.poolstatus');
+ let avg=false;
+ function add(target,cls,value,i){
+   const e=document.createElement('span');e.className=cls;e.textContent=value;
+   if(i!==undefined)e.style.setProperty('--tone','var(--viz-series-'+(i+1)+')');
+   target.appendChild(e);return e;
+ }
+ function draw(){
+   const blocks=[swap.checked?[9,1,2,4]:[1,9,2,4],[8,2,4,6],[3,7,1,1],[2,4,4,6]];
+   const names=['左上','右上','左下','右下'];
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(avg))));
+   src.replaceChildren();dst.replaceChildren();status.replaceChildren();
+   const values=blocks.map((a,i)=>{
+     const f=add(src,'poolgroup','',i),peak=Math.max(...a);
+     a.forEach(v=>add(f,'poolcell'+(!avg&&v===peak?' poolmax':''),v));
+     const result=avg?a.reduce((s,v)=>s+v,0)/4:peak;
+     add(dst,'poolcell poolresult',result,i);return result;
+   });
+   src.setAttribute('aria-label',blocks.map((a,i)=>names[i]+'块 '+a.join('、')).join('。'));
+   dst.setAttribute('aria-label',values.map((v,i)=>names[i]+' '+v).join('。'));
+   add(status,'','左上块　'+blocks[0].join('、'));
+   add(status,'',(avg?'平均值 ':'最大值 ')+values[0]);
+ }
+ function save(){
+   draw();
+   window.openai?.setWidgetState?.({modelContent:{poolMode:avg?'average':'max',swapped:swap.checked},privateContent:null}).catch(()=>{});
+ }
+ function restore(state){const v=state?.modelContent;avg=v?.poolMode==='average';swap.checked=v?.swapped===true;draw()}
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{avg=i===1;save()}));
+ swap.addEventListener('change',save);
+ window.addEventListener('openai:set_globals',e=>{const g=e.detail?.globals;if(g&&'widgetState' in g)restore(g.widgetState)});
+ restore(window.openai?.widgetState);
+})();
+</script>

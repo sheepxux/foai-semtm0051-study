@@ -8,7 +8,7 @@
 
 **12 月 14 日晨读**　[EPUB 电子书](SEMTM0051-考前晨读.epub) · [互动版](SEMTM0051-考前晨读.html) · [打印版](SEMTM0051-考前晨读.pdf)。第 1 页速览，第 14 页中英口述。ChatGPT（OpenAI Codex）整理。Week 9 · 3.4 输出投影已讲解每列权重的意义，(a) 提示后正确，(b) 已澄清为输入笔误，原意 8 × 6，见[14 日错题本](error_bank_2026-12-14.md)。
 
-**12 月 14 日执行入口 · 10:59 修订**　[先补课再模考的最新计划](SEMTM0051-2026-12-14.md) · ChatGPT（OpenAI Codex）。原晨间提醒已结束。优先按此计划和文末实答记录续学，旧版 PDF、凌晨时段仅供回查。当前 CNN 1.2 已解释括号与向下取整，等学生补写输出尺寸。先补课再进行两次模考，A 整卷及 B + C 短模考均未开考。
+**12 月 14 日执行入口 · 10:59 修订**　[先补课再模考的最新计划](SEMTM0051-2026-12-14.md) · ChatGPT（OpenAI Codex）。原晨间提醒已结束。优先按此计划和文末实答记录续学，旧版 PDF、凌晨时段仅供回查。当前 CNN 1.2 提示后边长答对，进入 1.3 池化。先补课再进行两次模考，A 整卷及 B + C 短模考均未开考。
 
 **最新安排**　Week 8 专项 6 题已交并批改。按最早首答 13.5/20，按手写卷 14.5/20。详见[12 月 13 日评分与复测](error_bank_2026-12-13.md)。Week 9 单 Query 无遮罩计算 9.5/10，Self/Cross 首答 1/2。重讲后 D10 首答 0/2，D10b 当场 2/2，3.2 遮罩结果正确，解释待复测，遮罩后 Softmax 2/2，信心 3，3.3 逐行 Softmax 首答 3/4，第二行遮罩变式解释正确，多行 AV 结果正确，未展示步骤。3.4 拼接首答 1/2，信心 2，变式 1/2，再测按向量维度计 3/3，已提醒行形状写全，输出投影 (b) 原意 8 × 6，输入笔误已澄清。3.5 首答 1.5/2，加入位置编码后仍答“一定相同”，已讲反例，追问跳过，待隔日验证。3.6.1 FFN 中文首答 2/2，3.6.2 梯度理由待测，3.8 (a) 2/2，(b) 提醒补全数值后 2/2，合计 4/4，信心未报。先学 CNN、RNN 与 LSTM，补 Week 7、10、11 和 Python，再做完整模考。[复习与考试安排](SEMTM0051-复习与考试安排.pdf) 已按 13 日 23:54 的进度更新。第 2 页为凌晨建议，第 3 页对照 14 日单日安排，第 5 页为打印计分表。
 
@@ -179,7 +179,7 @@
 - kp13 Python 基础（未测）　预测循环、可变对象与重新绑定后的输出。[Python](https://github.com/semtm0051/2026_27/blob/main/Week_01/Lab/Week_01_intro_to_python.ipynb) Questions 1–2
 - kp14 AE 与 VAE（在学）　空洞、采样、重参数化、KL、ELBO 与生成。[AE](https://github.com/semtm0051/2026_27/blob/main/Week_08/Notes/2026_SEMTM0051_Con03_AE.pdf) 7–17，21–22
 - kp15 稀疏自编码器（在学）　宽度、特征方向、L1、TopK、死特征。[SAE](https://github.com/semtm0051/2026_27/blob/main/Week_09/Workshop/sae_workshop.ipynb) 第 2–6 节
-- kp16 CNN（单窗口补答正确，英文符号解释待复测，步幅与填充在学）　卷积、池化、共享、感受野、尺寸与参数量。[架构](https://github.com/semtm0051/2026_27/blob/main/Week_09/Notes/2026_SEMTM0051_Con04_arch.pdf) 6–12，P1–P4
+- kp16 CNN（单窗口补答正确，英文符号解释待复测，输出边长提示后正确，池化在学）　卷积、池化、共享、感受野、尺寸与参数量。[架构](https://github.com/semtm0051/2026_27/blob/main/Week_09/Notes/2026_SEMTM0051_Con04_arch.pdf) 6–12，P1–P4
 - kp17 RNN 与 LSTM（未测）　梯度消失与爆炸、裁剪、瓶颈与顺序计算。[架构](https://github.com/semtm0051/2026_27/blob/main/Week_09/Notes/2026_SEMTM0051_Con04_arch.pdf) 17–21，P5
 - kp18 Transformer（在学，单 Query 无遮罩计算首答 9.5/10，Self/Cross 首答 1/2，D10 0/2，D10b 当场 2/2，3.2 遮罩后 Softmax 2/2，3.3 逐行 Softmax 首答 3/4，多行 AV 结果全对，3.4 拼接首答 1/2，变式 1/2，再测 3/3，3.5 首答 1.5/2，3.6.1 FFN 中文 2/2，整体待复测）　Q/K/V、遮罩、分行归一化、多头与复杂度。[架构](https://github.com/semtm0051/2026_27/blob/main/Week_09/Notes/2026_SEMTM0051_Con04_arch.pdf) 21–31，P6–P7
 - kp19 视觉与语言模型（未测）　视觉架构、分词、预测任务、编码器与解码器。[LLM](https://github.com/semtm0051/2026_27/blob/main/Week_11/SEMTM0051.Week11.LLMs.pdf) 5–10、25–42
@@ -907,3 +907,14 @@ ChatGPT（OpenAI Codex）教学。Week 9 Notes 第 8 页。work/visualizations/c
 > 感觉不太对吧，这怎么是分数
 
 ChatGPT（OpenAI Codex）记录。CNN 1.2 首答未完成，信心未报。数字代入齐全，横写缺分子括号与向下取整符号，未确认实际按键。已说明 (6+2−3)/2 = 2.5 是可移动距离除以步幅，只能移动 2 个完整步长，另计起始位置。保留首答与提示后结果的区别。
+
+### CNN 1.2 · 提示后补答
+
+> 3
+> 3
+
+ChatGPT（OpenAI Codex）评阅。提示后边长 3 正确，输出 3 × 3。第二个 3 可能是宽度或信心，保留原答，不代填信心。完整列式与取整仍待换题独立验证。
+
+### CNN 1.3 · 池化
+
+ChatGPT（OpenAI Codex）教学。Week 9 Notes 第 8–9 页与 Slides 第 33 页。用 work/visualizations/cnn-pooling.html 比较最大与平均池化、同一区域内移动峰值、逐通道处理与无可学习参数。自编题单通道 [2,5,1,3,9]、[4,1,8,2,9]、[6,2,3,1,9]、[0,4,7,5,9]、[9,9,9,9,9]，窗口 2 × 2，步幅 2，无填充，求最大池化的输出尺寸及矩阵。未答，未计分。
