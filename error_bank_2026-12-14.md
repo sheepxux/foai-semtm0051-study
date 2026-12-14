@@ -90,3 +90,13 @@ ChatGPT（OpenAI Codex）评阅。首答 −6 正确。追问时说出了对应�
 中文对照　左列更亮，权重为负，负贡献的绝对值大于右列的正贡献，所以输出为负。
 
 - [ ] 换图块先判断符号，再用英文解释。区分相乘规则与结果的符号。
+
+### CNN 1.1 · 整块符号变式首答
+
+> I think it's positive because 2 is negative and occupies a smaller weight, while 8 is positive and occupies a larger weight.
+
+ChatGPT（OpenAI Codex）评阅。正号判断正确，理由需修正。两行均为 [2, 8]，两列像素均为正。权重 −1 和 +1 的绝对值相同，每行加权贡献为 −2 和 +8。不能将负贡献说成负像素，也不能把贡献大小归因于权重幅度。信心未报。下一步只反转核的符号，检查能否独立区分像素、权重与贡献。
+
+> The output is positive because each row contributes −2 on the left and +8 on the right. The positive contribution is larger in magnitude.
+
+中文对照　每行左侧贡献 −2，右侧贡献 +8。正贡献的绝对值更大，所以输出为正。
