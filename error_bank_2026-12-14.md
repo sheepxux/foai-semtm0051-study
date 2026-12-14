@@ -76,3 +76,17 @@ ChatGPT（OpenAI Codex）评阅。3.8 中文首答 (a) 2/2，直接输入与参�
 ChatGPT（OpenAI Codex）评阅。提醒补齐三项数值后，(b) 英文补答 2/2。固定每头维度，单头完整自注意力分数个数为 25 和 100，倍数为 4。3.8 分两次完成，共 4/4，信心未报。保留首次漏写记录，隔日换题复测。
 
 中文对照　原来有 25 个分数，增加后有 100 个，变为原来的 4 倍，因为完整自注意力的计算量随序列长度呈二次增长。
+
+## 06 · CNN 1.1 · 计算正确，符号解释不完整
+
+> -4+1+-4+1=-6
+
+> 因为用对应的位置\*Kernel的对应位置
+
+ChatGPT（OpenAI Codex）评阅。首答 −6 正确。追问时说出了对应位置相乘，尚未解释符号。该核每行权重为 [−1, +1]，左列贡献 −8，右列贡献 +2，负项绝对值更大。信心未报。下一步换亮度和方向让学生先判断正负，再说明理由。
+
+> The output is negative because the left column is brighter and has negative weights. Its contribution outweighs the positive contribution from the right column.
+
+中文对照　左列更亮，权重为负，负贡献的绝对值大于右列的正贡献，所以输出为负。
+
+- [ ] 换图块先判断符号，再用英文解释。区分相乘规则与结果的符号。
