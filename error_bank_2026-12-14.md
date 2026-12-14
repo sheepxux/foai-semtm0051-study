@@ -386,4 +386,9 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 
 按官方样卷答案第 5 页，两种机制各 1 分。学生抓住了同源和不同源的区别。仅按英文补答保守估 1/2，第二句缺少分组。先前只提示两个关键词，未强调答题时要写出主语。Self-attention 中 Q、K、V 来自同一个序列。Cross-attention 中 Q 来自一个序列，K 和 V 一起来自另一个序列。
 
-- [ ] 用英文补全 cross-attention 的来源分组，再进入 Q24。稍后无提示复测。
+- [x] 20:15 · 看过英文范句和 AAA、ABB 提示后，补全了两种注意力的来源分组。
+- [ ] 稍后无提示复测。
+
+> In the self-attention, the Q K V from the same sequence. In the cross-attention, the Q from a sequence, but the K and V from the another sequence
+
+修正后两项概念均正确，讲解后补答 2/2，信心未报。英文表达用 Q, K and V come from，单独的 Q 用 comes from。another sequence 前省去 the。
