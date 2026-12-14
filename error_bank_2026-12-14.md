@@ -441,6 +441,14 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 
 > Because the model has information leakage, and need hidden the information during the training phase.
 
-补答提到了信息泄露。要说清因果关系，训练时遮住未来的词，可以防止当前位置提前看到正确答案。英文用 to prevent information leakage 或 needs to hide future tokens。按样卷答案第 7 页，位置和原因各 1 分。尚未提交遮罩位置，补答暂不定总分。
+补答提到了信息泄露。要说清因果关系，训练时遮住未来的词，可以防止当前位置提前看到正确答案。英文用 to prevent information leakage 或 needs to hide future tokens。按样卷答案第 7 页，位置和原因各 1 分。首句仅回答了原因。
 
-- [ ] 沿用上一题的矩阵，让学生用 X 标出位置。之后说明 softmax 前如何处理这些分数。
+- [x] 20:33 · 逐行提示可以看到哪些词后，学生用问号标出了遮罩位置。
+
+```text
+2 ？？
+1 1 ？
+1 01
+```
+
+末行按 1 0 1 理解。S₁₂、S₁₃、S₂₃ 位置全对，位置得 1/1。结合此前防止信息泄露的解释，辅导后合计估 2/2。考试应明确写出防止看到未来词。softmax 前把这三格的分数设为 −∞。S₂₃ 原本是 0 也要遮住，S₃₂ 保留 0。信心未报，待无提示复测。
