@@ -362,3 +362,17 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 > Because the covolutional layer uses local connections and it shares the same weights.
 
 按官方样卷答案第 5 页，局部连接和权重共享各 1 分，讲解后补答 2/2。拼写改为 convolutional，建议明确写出 across spatial positions。待换题独立复测。下一题为 Q22，用查词典的例子区分 Query、Key 和 Value。
+
+## 18 · 注意力中的查词类比
+
+12 月 14 日 20:07 · ChatGPT（OpenAI Codex）整理。A 卷 Q22 原卷 0/2 不变。已用查词典举例并翻译题干，以下为讲解后补答，信心未报。
+
+> The query is the thing that want finding
+>
+> the Key is compare with the word that you want find
+>
+> value is the final result word
+
+按官方样卷答案第 5 页，答对两个角色得 1 分，三个得 2 分。补答保守估 1/2。Q 表达了想查什么，K 提到了与查询比较。V 的「final result word」含义不够明确，容易与预测出的单词混淆。查词时，词条对应的释义就是 V。在注意力中，模型根据 Q 和 K 的匹配程度分配权重，再按权重把各个 V 加起来。
+
+- [ ] 用英文重新解释 Value，再继续 Q23。稍后无提示复测三个角色。
