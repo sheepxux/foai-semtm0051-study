@@ -377,3 +377,13 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 
 - [x] 20:10 · 在提示后用英文重新解释 Value，原答「the information you get」。查词典的语境下，已说清 Value 是获取的信息。结合前两句，修正后可得 2/2，信心未报。保留原卷和首次补答分数。
 - [ ] 稍后无提示复测三个角色。
+
+## 19 · 两种注意力中 Q、K、V 的来源
+
+12 月 14 日 20:12 · ChatGPT（OpenAI Codex）整理。A 卷 Q23 原卷空白，保留 0/2。展示来源表及翻译例子后，问 Q 来自中文序列、K 和 V 来自英文序列时属于哪一种注意力，学生答「cross」，判断正确。提示 same sequence 和 different sequences 后，学生补答如下，信心未报。
+
+> self-attention is from the same sequence, but the cross-attention is different sequences
+
+按官方样卷答案第 5 页，两种机制各 1 分。学生抓住了同源和不同源的区别。仅按英文补答保守估 1/2，第二句缺少分组。先前只提示两个关键词，未强调答题时要写出主语。Self-attention 中 Q、K、V 来自同一个序列。Cross-attention 中 Q 来自一个序列，K 和 V 一起来自另一个序列。
+
+- [ ] 用英文补全 cross-attention 的来源分组，再进入 Q24。稍后无提示复测。
