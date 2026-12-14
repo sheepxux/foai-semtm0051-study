@@ -401,4 +401,9 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 
 按官方样卷答案第 5 页，单看英文补答估 1/2。写出了阻止关注后续位置，建议用 future tokens 表示所有未来位置。中文已说出「作弊」，英文还缺原因。若训练时能看到目标词，模型就可以照抄，而实际生成时目标词尚未出现。
 
-- [ ] 用一句英文补充原因，再进入 Q25。稍后无提示复测。
+- [x] 20:20 · 提示 prevent information leakage 和 during training 后，学生补写了原因。
+- [ ] 稍后无提示复测。
+
+> next half sentence:and the model can't copy or look the next token during training
+
+两句合看可得 2/2。copy 说明模型在训练时可能照抄目标词。建议用 so 连接前后两句，直接写 so the model cannot simply copy the correct next token during training。若保留 look，需用 look at。信心未报。
