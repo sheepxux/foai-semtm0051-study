@@ -21,13 +21,14 @@ University of Bristol · Foundations of Artificial Intelligence · 2026–27
 
 ## 个人复习资料
 
+- [12 月 14 日下午 · Week 9 作答与订正](SEMTM0051-2026-12-14-session.md) · CNN 权重共享至 LSTM。已完成主线讲练，独立复测待做。
 - [当日计划](SEMTM0051-2026-12-14.md) · [复习与考试安排](SEMTM0051-复习与考试安排.pdf) · [晨读 EPUB](SEMTM0051-考前晨读.epub) · [晨读 PDF](SEMTM0051-考前晨读.pdf)
 - 错题本按伦敦日期记录，见 [12 日](error_bank_2026-12-12.md)、[13 日](error_bank_2026-12-13.md)、[14 日](error_bank_2026-12-14.md)。[12 月 11 日历史归档](history/2026-12-11/)含最早一批错题、19 个知识点的数据库快照和旧进度图，后续成绩以交接和新错题本为准。
 - [练习 B](FOAI-2026-12-14-B.md)、[练习 C](FOAI-2026-12-14-C.md)、晨读、[交互示例源文件](work/visualizations/)和个性化讲解均为复习辅助材料。B、C 是自编题。交互示例需要支持相应组件的客户端，GitHub 文件预览只展示源文件。
 
 ## 跨设备同步
 
-这是私有仓库。用有权限的账号登录 GitHub。第一次在新设备上克隆，之后每次开学前在仓库中运行 `git pull --ff-only`，结束后提交本次学习记录并 `git push`。在 Mac mini 上沿用 T7 Shield 的现有学习目录。不要在两台设备同时修改同一份记录。
+同步前先核对仓库可见性，只提交经核对的本课程学习资料。第一次在新设备上克隆，之后每次开学前在仓库中运行 `git pull --ff-only`，结束后提交本次学习记录并 `git push`。在 Mac mini 上沿用 T7 Shield 的现有学习目录。不要在两台设备同时修改同一份记录。
 
 ```sh
 gh repo clone sheepxux/foai-semtm0051-study
