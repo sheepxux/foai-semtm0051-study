@@ -1,0 +1,74 @@
+<div id="pool944" lang="zh-CN" role="region" aria-label="固定五乘五输入和二乘二最大池化窗口，比较两种步幅">
+<style>
+#pool944{display:grid;gap:14px;container-type:inline-size;--win:color-mix(in srgb,var(--viz-series-1) 78%,var(--foreground));--peak:color-mix(in srgb,var(--viz-series-2) 73%,var(--foreground))}
+#pool944 .pw-main{display:flex;align-items:center;justify-content:space-evenly;gap:8px;--cell:clamp(25px,9cqw,46px);--gap:3px}
+#pool944 .pw-side{display:grid;gap:9px;justify-items:center}
+#pool944 .pw-grid{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-auto-rows:var(--cell);gap:var(--gap);position:relative;font-variant-numeric:tabular-nums}
+#pool944 .pw-cell{display:grid;place-items:center;border-radius:5px;background:color-mix(in srgb,var(--foreground) 7%,var(--background));font-size:16px}
+#pool944 .pw-omitted{background:transparent;color:color-mix(in srgb,var(--foreground) 58%,var(--background));text-decoration:line-through}
+#pool944 .pw-in{background:color-mix(in srgb,var(--viz-series-1) 16%,var(--background))}
+#pool944 .pw-known{font-weight:600;background:color-mix(in srgb,var(--viz-series-1) 16%,var(--background))}
+#pool944 .pw-side:last-child{width:calc(4 * var(--cell) + 9px)}
+#pool944 .pw-max{background:color-mix(in srgb,var(--viz-series-2) 31%,var(--background));font-weight:600;outline:1.5px solid var(--peak);outline-offset:-2px}
+#pool944 .pw-box{position:absolute;top:-2px;left:-2px;width:calc(var(--k) * (var(--cell) + var(--gap)) + 1px);aspect-ratio:1;border:2px solid var(--win);box-sizing:border-box;border-radius:8px;transform:translate(calc(var(--x) * (var(--cell) + var(--gap))),calc(var(--y) * (var(--cell) + var(--gap))));pointer-events:none}
+#pool944 .pw-label{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#pool944 .pw-key{display:flex;justify-content:center;gap:5px 18px;flex-wrap:wrap}
+#pool944 .pw-info{color:var(--win);font-weight:500}
+#pool944 .pw-strong{color:var(--peak);font-weight:500}
+@media(prefers-reduced-motion:no-preference){#pool944 .pw-box{transition:width 160ms ease,transform 160ms ease}}
+</style>
+<div style="padding-right:90px"><h3>最大池化 · 只改步幅</h3><div class="text-small">窗口 2 × 2 · 无填充</div></div>
+<div class="viz-row" role="group" aria-label="步幅">
+ <button class="btn" type="button" aria-pressed="true">步幅 1</button>
+ <button class="btn" type="button" aria-pressed="false">步幅 2</button>
+</div>
+<div class="pw-main">
+ <div class="pw-side"><span>输入 5 × 5</span><div class="pw-grid" style="--cols:5" id="pw944-in" role="img" aria-label="输入特征图"></div></div>
+ <div class="pw-side"><span id="pw944-title">输出 4 × 4</span><div class="pw-grid" style="--cols:2" id="pw944-out" role="img" aria-label="输出特征图"></div></div>
+</div>
+<div class="pw-key text-small"><span class="pw-info">蓝框内参与比较</span><span class="pw-strong">橙色为最大值</span><span id="pw944-omit">划线格未被覆盖</span></div>
+<div>
+ <label for="pw944-range" class="pw-label"><span>窗口位置</span><span class="tabular-nums" id="pw944-index"></span></label>
+ <input class="form-range" type="range" min="1" max="4" step="1" value="1" id="pw944-range">
+</div>
+<div role="status" aria-live="polite" class="text-center tabular-nums" id="pw944-status"></div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('pool944'),get=s=>root.querySelector(s);
+ const btns=root.querySelectorAll('button'),slider=get('input'),input=get('#pw944-in'),output=get('#pw944-out');
+ const grid=[[2,5,1,3,9],[4,1,8,2,9],[6,2,3,1,9],[0,4,7,5,9],[9,9,9,9,9]];
+ const k=2;
+ let stride=1;
+ function make(parent,v,cl='pw-cell'){const el=document.createElement('span');el.className=cl;el.textContent=v;parent.appendChild(el);return el}
+ const cells=grid.flat().map(v=>make(input,v)),frame=make(input,'','pw-box');
+ function draw(){
+   const n=Math.floor((5-k)/stride)+1;
+   slider.max=n*n;
+   const i=Number(slider.value)-1,x=i%n*stride,y=Math.floor(i/n)*stride;
+   const windows=Array.from({length:n*n},(_,j)=>{const r=Math.floor(j/n)*stride,c=j%n*stride;return grid.slice(r,r+k).flatMap(row=>row.slice(c,c+k))});
+   const results=windows.map(arr=>Math.max(...arr));
+   btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(stride===j+1)));
+   frame.style.setProperty('--k',k);frame.style.setProperty('--x',x);frame.style.setProperty('--y',y);
+   cells.forEach((el,j)=>{
+     const r=Math.floor(j/5),c=j%5,inside=r>=y&&r<y+k&&c>=x&&c<x+k;
+     el.className='pw-cell'+(inside?(grid[r][c]===results[i]?' pw-max':' pw-in'):stride===2&&(c===4||r===4)?' pw-omitted':'');
+   });
+   input.setAttribute('aria-label','窗口内的数为 '+windows[i].join('、'));
+   output.style.setProperty('--cols',n);
+   get('#pw944-title').textContent='输出 '+n+' × '+n;
+   output.replaceChildren();
+   results.forEach((v,j)=>make(output,v,'pw-cell'+(j===i?' pw-max':stride===1&&j%n<2&&Math.floor(j/n)<2?' pw-known':'')));
+   output.setAttribute('aria-label','输出按行依次为 '+results.join('、'));
+   get('#pw944-omit').textContent=stride===2?'划线格未被覆盖':'输出左上四格为你的答案';
+   get('#pw944-index').textContent=(i+1)+' / '+n*n;
+   get('#pw944-status').textContent='第 '+(y+1)+'–'+(y+k)+' 行，第 '+(x+1)+'–'+(x+k)+' 列 · 最大值 '+results[i];
+ }
+ function save(){window.openai?.setWidgetState?.({modelContent:{stride,position:Number(slider.value)},privateContent:null}).catch(()=>{})}
+ function restore(state){const v=state?.modelContent;stride=v?.stride===2?2:1;slider.max=stride===1?16:4;slider.value=Number.isInteger(v?.position)&&v.position>0&&v.position<=Number(slider.max)?v.position:2;draw()}
+ btns.forEach((b,j)=>b.addEventListener('click',()=>{stride=j+1;slider.value=1;draw();save()}));
+ slider.addEventListener('input',draw);slider.addEventListener('change',save);
+ window.addEventListener('openai:set_globals',e=>{const g=e.detail?.globals;if(g&&'widgetState' in g)restore(g.widgetState)});
+ restore(window.openai?.widgetState);
+})();
+</script>
