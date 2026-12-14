@@ -579,4 +579,25 @@ ChatGPT（OpenAI Codex）记录。讲解后学生询问复杂度的适用范围�
 
 根据正确的第二行，两个未遮罩分数分别是 2 和 1。权重约 (0.73, 0.27, 0)，输出约 0.73(1, 2) + 0.27(0, 1) = (0.73, 1.73)。快速检查：三个权重和为 1，每个 Value 有两维，最终输出也有两维。
 
-- [ ] 先接样卷 A 短题 Q15 自编码器，稍后换数字复测点积、逐行归一化和加权输出，整题交卷后再批改。
+- [ ] 稍后换数字复测点积、逐行归一化和加权输出，整题交卷后再批改。
+
+
+## 32 · 自编码器与变分自编码器
+
+12 月 14 日 23:45 · ChatGPT（OpenAI Codex）整理。样卷 A Q15、Q16 均在讲解和范句后补答，信心未报。原卷两题各 0/2 不变。
+
+**Q15 · 讲解后 2/2**
+
+> An autoencoder is a neural network that uses encoder and decoder to reconstruct the input. It can be used for data compression and denoising.
+
+重构和用途各 1 分。英文用 an encoder and a decoder。可补充通过瓶颈层学习压缩表示。
+
+**Q16 · 讲解后估 1/2**
+
+同一输入重复编码的口头判断答「of course not」。已说明标准确定性 AE 给出固定向量，VAE 重新采样通常得到不同向量。学生随后补答如下。
+
+> AE produces an fixed latent vector, but the VAE produces a probability distribution. And VAE also uses KL divergence.
+
+官方样卷答案第 4 页把均值、方差和采样合计为 1 分，先验或 KL 项 1 分。已提到 KL，未明确均值、方差和采样。先前给的关键词漏掉了这些评分细节。英文改为 a fixed latent vector。VAE 编码器输出均值和方差，解码器接收从该分布中采样的 z。KL 项鼓励这个分布接近先验。
+
+- [ ] 补答 Q16 的采样部分。接续 Q17，区分给定输入时的采样和生成新数据时的采样。稍后无提示复测。
