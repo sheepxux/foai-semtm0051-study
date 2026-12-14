@@ -21,6 +21,7 @@ University of Bristol · Foundations of Artificial Intelligence · 2026–27
 
 ## 个人复习资料
 
+- 12 月 14 日自编英文模拟卷 · [D、E 试卷与空白答题册](SEMTM0051-D-E-Print.pdf)（28 页，双面 14 张） · [仅试卷与草稿页](SEMTM0051-D-E-Papers.pdf)（12 页，双面 6 张）。每套 3 小时、满分 70，每卷第 5 页附样卷范围的公式表。D 卷复测错题，E 卷独立命题。两份 PDF 均不含答案。
 - [12 月 14 日下午 · Week 9 作答与订正](SEMTM0051-2026-12-14-session.md) · CNN 权重共享至 LSTM。已完成主线讲练，独立复测待做。
 - [当日计划](SEMTM0051-2026-12-14.md) · [复习与考试安排](SEMTM0051-复习与考试安排.pdf) · [晨读 EPUB](SEMTM0051-考前晨读.epub) · [晨读 PDF](SEMTM0051-考前晨读.pdf)
 - 错题本按伦敦日期记录，见 [12 日](error_bank_2026-12-12.md)、[13 日](error_bank_2026-12-13.md)、[14 日](error_bank_2026-12-14.md)。[12 月 11 日历史归档](history/2026-12-11/)含最早一批错题、19 个知识点的数据库快照和旧进度图，后续成绩以交接和新错题本为准。
