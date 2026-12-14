@@ -1,0 +1,58 @@
+<div id="one-kernel914" lang="zh-CN" role="region" aria-label="一个一乘一卷积核在三个像素上共用同一权重和偏置">
+<style>
+#one-kernel914{--w:color-mix(in srgb,var(--viz-series-1) 68%,var(--foreground));--b:color-mix(in srgb,var(--viz-series-2) 70%,var(--foreground));display:grid;gap:14px;container-type:inline-size}
+#one-kernel914 .ow-top{display:flex;justify-content:center;gap:14px;align-items:center}
+#one-kernel914 .ow-w{color:var(--w)}
+#one-kernel914 .ow-b{color:var(--b)}
+#one-kernel914 .ow-head{display:grid;gap:4px;text-align:center}
+#one-kernel914 .ow-display{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
+#one-kernel914 .ow-path{display:grid;gap:5px;justify-items:center;width:100%}
+#one-kernel914 .ow-tag{background:color-mix(in srgb,var(--foreground) 6%,var(--background));border-radius:8px;padding:7px 9px;font-variant-numeric:tabular-nums}
+#one-kernel914 .ow-op{background:color-mix(in srgb,var(--w) 11%,var(--background));color:var(--w);font-weight:500;border-radius:7px;width:70%;max-width:100px;padding:6px;text-align:center}
+#one-kernel914 .ow-add{background:color-mix(in srgb,var(--b) 12%,var(--background));color:var(--b)}
+#one-kernel914 .ow-links{width:100%;height:30px;display:block}
+#one-kernel914 .ow-bottom{display:flex;justify-content:center;gap:8px 24px;flex-wrap:wrap}
+#one-kernel914 .ow-arrow{width:14px;height:14px;stroke:var(--muted-foreground);fill:none;stroke-width:1.5}
+#one-kernel914 .ow-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+#one-kernel914 .ow-value{font-size:19px;font-weight:500}
+</style>
+<div style="padding-right:90px"><h3>一个卷积核，三个位置</h3><div class="text-small">单通道 · 1 × 1 卷积核</div></div>
+<div>
+ <label class="ow-label" for="ow914-input"><span class="ow-w">共享权重 w</span><strong class="ow-w tabular-nums" id="ow914-number">3</strong></label>
+ <input class="form-range" type="range" id="ow914-input" min="1" max="5" step="1" value="3">
+</div>
+<div>
+ <div class="ow-top tabular-nums"><span class="ow-w" id="ow914-weight">权重 3</span><span class="ow-b">偏置 1</span></div>
+ <svg class="ow-links" aria-hidden="true" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4">
+  <line x1="50%" y1="3" x2="50%" y2="25"/><line x1="16.667%" y1="11" x2="83.333%" y2="11"/>
+  <line x1="16.667%" y1="11" x2="16.667%" y2="25"/><line x1="83.333%" y1="11" x2="83.333%" y2="25"/>
+  <svg x="16.667%" y="25" overflow="visible"><path d="M-4 -5L0 0 4 -5"/></svg><svg x="50%" y="25" overflow="visible"><path d="M-4 -5L0 0 4 -5"/></svg><svg x="83.333%" y="25" overflow="visible"><path d="M-4 -5L0 0 4 -5"/></svg>
+ </svg>
+ <div class="ow-display tabular-nums" id="ow914-paths"></div>
+</div>
+<div class="ow-bottom" aria-live="polite" role="status"><span>使用次数 <b>3</b></span><span>可学习参数 <b>2 个</b></span><span class="sr-only" id="ow914-live"></span></div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('one-kernel914'),get=s=>root.querySelector(s),slider=get('input');
+ const branches=[2,4,6].map((v,i)=>{
+   const el=document.createElement('div');el.className='ow-path';get('#ow914-paths').appendChild(el);
+   function txt(cls,value){const span=document.createElement('span');span.className=cls;span.textContent=value;el.appendChild(span);return span}
+   function arrow(){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');s.setAttribute('class','ow-arrow');s.setAttribute('aria-hidden','true');p.setAttribute('d','M7 0V12M3 8L7 12 11 8');s.appendChild(p);el.appendChild(s)}
+   txt('ow-tag','像素 '+v);arrow();
+   const op=txt('ow-op','');arrow();txt('ow-op ow-add','加 1');arrow();
+   const out=txt('ow-value','');return {op,out,v};
+ });
+ function draw(){
+   const w=Number(slider.value);
+   get('#ow914-number').textContent=w;get('#ow914-weight').textContent='权重 '+w;
+   branches.forEach(({op,out,v})=>{op.textContent='乘 '+w;out.textContent='输出 '+(v*w+1)});
+   get('#ow914-live').textContent='三个输出依次为 '+[2,4,6].map(v=>v*w+1).join('、');
+ }
+ function restore(state){const w=state?.modelContent?.weight;slider.value=[1,2,3,4,5].includes(w)?w:3;draw()}
+ slider.addEventListener('input',draw);
+ slider.addEventListener('change',()=>window.openai?.setWidgetState?.({modelContent:{weight:Number(slider.value)},privateContent:null}).catch(()=>{}));
+ window.addEventListener('openai:set_globals',e=>{const g=e.detail?.globals;if(g&&'widgetState' in g)restore(g.widgetState)});
+ restore(window.openai?.widgetState);
+})();
+</script>
