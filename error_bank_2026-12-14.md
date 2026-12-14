@@ -433,4 +433,14 @@ ChatGPT（OpenAI Codex）记录。信心均未报。A 卷原题空白，仍计 0
 
 与官方样卷答案第 7 页一致，辅导后补答 3/3。本题 Q 和 K 都等于输入，所以原始得分矩阵对称。一般注意力层的 Q、K 投影可以不同。
 
-- [ ] 接续 Q2(b)，指出遮住的位置并说明原因。之后换数据无提示复测点积和矩阵。
+- [ ] 换数据无提示复测点积和矩阵。
+
+## 23 · 因果掩码的位置和原因
+
+12 月 14 日 20:32 · ChatGPT（OpenAI Codex）整理。A 卷 Section B Q2(b) 原卷空白，保留 0/2。提示只能看到自己和过去，用 X 标出需要遮住的位置。学生先回答了原因，信心未报。
+
+> Because the model has information leakage, and need hidden the information during the training phase.
+
+补答提到了信息泄露。要说清因果关系，训练时遮住未来的词，可以防止当前位置提前看到正确答案。英文用 to prevent information leakage 或 needs to hide future tokens。按样卷答案第 7 页，位置和原因各 1 分。尚未提交遮罩位置，补答暂不定总分。
+
+- [ ] 沿用上一题的矩阵，让学生用 X 标出位置。之后说明 softmax 前如何处理这些分数。
