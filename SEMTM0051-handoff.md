@@ -1,8 +1,10 @@
 # SEMTM0051 · 2026 年 12 月 12–15 日复习交接
 
-> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 14 日 20:10 复测记录（伦敦时间）
+> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 14 日 20:12 复测记录（伦敦时间）
 
 ## 续学位置
+
+**12 月 14 日 20:12 · Q23 注意力**　例子判断正确，英文补答保守估 1/2。先让学生写清 cross-attention 里 Q 和 K、V 分别来自哪里，再讲 Q24 causal mask。见[错题 19](error_bank_2026-12-14.md#19--两种注意力中-qkv-的来源)。
 
 **12 月 14 日 20:10 · Q22 注意力**　提示后补全 Value，合计 2/2。接续 Q23，区分 self-attention 与 cross-attention 中 Q、K、V 的来源。见[错题 18](error_bank_2026-12-14.md#18--注意力中的查词类比)。
 
@@ -1057,3 +1059,7 @@ ChatGPT（OpenAI Codex）记录。讲解后换数，学生正确区分单个卷�
 ChatGPT（OpenAI Codex）记录。查词典类比和题意翻译后，学生答出查询和匹配的作用。Value 写成了「the final result word」。保留原卷 0/2，讲解后补答估 1/2。见[错题 18](error_bank_2026-12-14.md#18--注意力中的查词类比)。
 
 20:10 · 学生在提示后答「the information you get」，结合先前的 Q、K 可得 2/2。未做独立复测。
+
+### 12 月 14 日 20:12 · Q23 讲评
+
+ChatGPT（OpenAI Codex）记录。能识别跨序列注意力，提示后写出了 same sequence 和 different sequences。待补 Q 与 K、V 的来源分组。原卷 0/2 不变。原答见[错题 19](error_bank_2026-12-14.md#19--两种注意力中-qkv-的来源)。
