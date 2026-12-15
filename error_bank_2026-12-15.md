@@ -567,4 +567,17 @@ The loss may decrease slowly. 损失可能下降得很慢。
 
 更短的答法是 Training is slow. 训练进展缓慢。
 
-- [ ] 稍后无提示复述学习率过小的完整后果。
+05:11 · 看过范句后，学生决定两句都用 The loss 开头。信心未报。
+
+> 确实，那就都用the loss
+>
+> 一个是the loss decrease slowly
+>
+> 另一个是the loss may oscillate and diverge
+
+按语意补答估 2/2，保留无提示成绩。选用相同句型便于记忆。没有 may 时主语 loss 搭配 decreases，有 may 时用 decrease。两种可能用 or 连接。
+
+- Too small — The loss may decrease slowly. 损失可能下降缓慢。
+- Too large — The loss may oscillate or diverge. 损失可能振荡或发散。
+
+- [ ] 间隔后再独立复述两句。
