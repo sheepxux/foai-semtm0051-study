@@ -594,4 +594,13 @@ Use the features (1, sin x, cos x). The model is linear in the parameters a, b a
 
 用 1、sin x、cos x 作特征，模型对参数 a、b、c 是线性的。
 
-- [ ] 换为 y = a + bx + cx²，检查能否写出完整的特征向量。
+05:15 · 讲解后换为 y = a + bx + cx²，只问特征向量。学生还给出了参数线性的理由，信心未报。
+
+> The feature vector is (1, x, x2)
+>
+> The model is linear in the parameters a,b,c
+
+按题干将 x2 读作 x²。特征向量和参数线性各对一项，参照样卷 Q3 的两个得分点，变式估 2/2。手写时将 2 写成上标。保留原题复测 1/2。
+
+- [x] 换为二次多项式后写出完整特征向量。
+- [ ] 稍后再独立复测三角函数题。
