@@ -475,3 +475,19 @@ Deep networks combine simple features into complex features. They can use fewer 
 深层网络把简单特征组合成复杂特征。表示同样的规律时，它们可能比只有一个宽隐藏层的网络需要更少的神经元。
 
 - [ ] 下次复测检查能否写清 complex features 和 one wide hidden layer。
+
+## 28 · Q2 学习率过小和过大
+
+04:56 · ChatGPT（OpenAI Codex）记录。官方样卷短题 Q2 无提示复测，信心未报。
+
+> (a)When the learning rate is stable, it is small
+>
+> (b)When the learning rate is diverse and separate, it is too large
+
+本次估 0/2，保留原卷 1/2。题干给出学习率的大小，要求解释对训练的影响。稳定本身不能说明学习率过小。diverse 表示多样的，diverge 表示发散。注意发散的主语是 loss。
+
+(a) Steps are tiny, so training is slow. 步子太小，训练进展缓慢。
+
+(b) Updates may overshoot the minimum, so the loss may oscillate or diverge. 更新可能跨过最低点，导致损失振荡或发散。
+
+- [ ] 学生补答两个后果，再做 Q5 softmax。
