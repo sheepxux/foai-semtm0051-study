@@ -87,3 +87,19 @@ VAE 编码器输出分布的均值和方差。训练时从该分布采样 z 送�
 按样卷 Q10 评分点，权重 30 × 4 = 120 得 1 分，偏置 4 个得 1 分，总计 124 正确。补答 2/2，保留原卷成绩。
 
 - [ ] 间隔几题后换输入和输出数量，无提示独立复测。
+
+## 07 · Q4 Softmax 的定义
+
+00:59 · ChatGPT（OpenAI Codex）记录。官方样卷 Q4 无提示复测，信心未报。
+
+> I forget it
+
+未作答，本轮无提示 0/2。样卷答案将 2 分分给英文定义和公式，各 1 分。联系之前注意力题的两个可见分数 0 和 1，先取指数，再除以指数之和，得到约 0.27 和 0.73。
+
+Softmax converts a vector of real numbers into a probability distribution.
+
+Softmax 把一组实数分数转换成概率分布。
+
+$$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
+
+- [ ] 讲解后补答定义和公式，再间隔复测。
