@@ -647,3 +647,16 @@ Each key is compared with the query to determine its attention weight.
 
 - [x] 已补答 Key 的作用。
 - [ ] 间隔后独立复述 Q、K、V 三者的作用。
+
+## 38 · Q23 自注意力和交叉注意力
+
+05:32 · ChatGPT（OpenAI Codex）记录。间隔复测，题后提醒从 Q、K、V 的来源回答，未给出分组。信心未报。
+
+> 我记得是，Q K V all from the same sequence. In the cross-attention, the Q from the sequence, but the K and V from another sequence.
+
+按样卷估 2/2。自注意力中三者来自同一序列，交叉注意力中 Q 来自一个序列、K 和 V 来自另一个序列，各得 1 分。两种来源均正确，保留原卷 0/2。
+
+In self-attention, Q, K and V all come from the same sequence.
+In cross-attention, Q comes from one sequence, while K and V come from another.
+
+Q 单独作主语用 comes from，并列主语用 come from。
