@@ -133,4 +133,15 @@ $$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
 补答 (b) 估 1/1。能说明候选特征多、只激活少数。可以写成 only a few are active for each input。结合 (a)，订正后 2/2，保留无提示复测 1.5/2。
 
 - [x] 补答 (b)。
-- [ ] 无提示回测 Q16 和 Q10。
+- [x] 无提示回测 Q16，见下方第 9 项。
+- [ ] 换数回测 Q10。
+
+## 09 · Q16 无提示复测
+
+01:10 · ChatGPT（OpenAI Codex）记录。官方样卷 Q16，信心未报。
+
+> AE is fixed latent features. The VAE is mean and variance, and it samling the features, the KL is a probability distribution.
+
+无提示估 1/2。按表达意图给第一点 1 分，已提及固定表示、均值、方差和采样。更准确地说，VAE 编码器给出均值和方差，从相应分布采样 z 交给解码器。第二点 0 分，误把 KL 当作概率分布。KL 散度衡量两个分布的差异。损失中的 KL 项鼓励编码器给出的分布接近先验。与[上次提示后的补答](#05--q16-两次补答对照)分开记录。
+
+- [ ] 用一句英文补答 KL 项的作用。随后换数复测 Q10，间隔后再测完整 Q16。
