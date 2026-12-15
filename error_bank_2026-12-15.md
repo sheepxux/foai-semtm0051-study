@@ -850,3 +850,15 @@ L1 惩罚鼓励大多数隐藏单元的激活值为零。
 宽隐藏层提供大量候选特征。可选的多，每次用的少。每个输入激活的特征和数量都可以不同。
 
 - [ ] 先确认 SAE、L1 和隐藏层宽度各自的作用，再隔题独立复述 Q18。
+
+06:31 · ChatGPT（OpenAI Codex）整理。学生询问样卷中涉及 SAE 的题目和答案。本次为讲解，未评分。
+
+> SAE有题吗，那道题答案是啥
+
+[官方样卷](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051.pdf)第 2 页 Q18 必答，参考上面两句。第 5 页 Section B Q3(d) 是选做 Q3 中的 2 分，考特征和可解释性。[参考答案](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051_ans.pdf)见第 4 和第 8 页。
+
+A feature is a hidden unit of the SAE that activates for only a few inputs. To test interpretability, check whether the texts that activate it most strongly share a common theme.
+
+一个特征对应 SAE 中只对少数输入激活的隐藏单元。查看让它激活最强的文本，检查它们是否有共同主题，例如是否都在讨论足球。
+
+- [ ] 若选做 Q3，独立复述 Q3(d) 的特征定义和一种检查方法。
