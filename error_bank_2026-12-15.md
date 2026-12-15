@@ -191,4 +191,11 @@ Since $W_1W_2$ is a single matrix, the two layers are equivalent to one linear l
 
 按表达意图估 1/2。记住了固定编码、均值、方差和采样，需明确抽取的是 z。第二点没有说明先验，也没说清两个分布的关系。训练时从编码器给出的分布采样 z，KL 项鼓励该分布接近先验。
 
-- [ ] 先补出哪个分布接近哪个分布，之后再无提示复测完整 Q16。
+03:30 · 提供三句短答后，请学生填空 “KL keeps the ___ close to the ___.” 信心未报。
+
+> distribution prior
+
+两空正确。提示后已补出 KL 项的作用，保留本轮独立估分 1/2。这里的 distribution 指编码器给出的分布，prior 指先验分布。
+
+- [x] 补出 KL 句子的两个空。
+- [ ] 间隔后无提示复测完整 Q16。
