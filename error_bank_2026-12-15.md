@@ -581,3 +581,17 @@ The loss may decrease slowly. 损失可能下降得很慢。
 - Too large — The loss may oscillate or diverge. 损失可能振荡或发散。
 
 - [ ] 间隔后再独立复述两句。
+
+## 35 · Q3 线性回归的特征向量
+
+05:13 · ChatGPT（OpenAI Codex）记录。样卷 Q3 无提示复测，信心未报。
+
+> because the sinx and cosx is linear in the paremeters.
+
+按意图估 1/2。想起 linear in the parameters，但主语应为 the model，参数是 a、b、c。未给出完整特征向量。把 a 写成 a × 1，按顺序读出三个参数分别乘的量。
+
+Use the features (1, sin x, cos x). The model is linear in the parameters a, b and c.
+
+用 1、sin x、cos x 作特征，模型对参数 a、b、c 是线性的。
+
+- [ ] 换为 y = a + bx + cx²，检查能否写出完整的特征向量。
