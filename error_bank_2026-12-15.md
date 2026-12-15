@@ -660,3 +660,17 @@ In self-attention, Q, K and V all come from the same sequence.
 In cross-attention, Q comes from one sequence, while K and V come from another.
 
 Q 单独作主语用 comes from，并列主语用 come from。
+
+## 39 · Q24 因果掩码
+
+05:36 · ChatGPT（OpenAI Codex）记录。样卷 Q24 间隔复测，未给提示词，信心未报。
+
+> causal mask can hidden the feature, and causal mask can prevent the model to get the information leakage, and prevent model read next token during training
+
+保守估 1/2。已说明防止训练时读取下一个词造成信息泄露。定义中的 feature 表示特征，需写 future tokens，覆盖当前位置之后的所有词。对每一行，先把未来位置的分数设为负无穷，再做 softmax，这些位置的权重就为零。原卷 0/2 保留。
+
+A causal mask sets attention scores for future tokens to −∞ before softmax. This prevents the model from copying the next token during training.
+
+因果掩码在 softmax 前将未来位置的注意力分数设为负无穷，防止模型训练时直接照抄下一个词。
+
+- [ ] 补答掩码的定义，再复测 Q25。
