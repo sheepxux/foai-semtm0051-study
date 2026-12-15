@@ -673,4 +673,11 @@ A causal mask sets attention scores for future tokens to −∞ before softmax. 
 
 因果掩码在 softmax 前将未来位置的注意力分数设为负无穷，防止模型训练时直接照抄下一个词。
 
-- [ ] 补答掩码的定义，再复测 Q25。
+05:39 · 看过范句后，学生补全 “A causal mask sets the scores of ______ tokens to ______.” 信心未报。
+
+> future -∞
+
+两空正确。结合之前对信息泄露的解释，补答后估 2/2。保留本轮无提示 1/2 和原卷 0/2。未来位置的分数在 softmax 前设为负无穷，转换后的权重为零。
+
+- [x] 提示后补出掩码的定义。
+- [ ] 间隔后独立复述定义和目的。
