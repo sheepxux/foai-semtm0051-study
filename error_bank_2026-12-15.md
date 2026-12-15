@@ -420,4 +420,14 @@ Each layer combines features from the previous layer. A deep network may need fe
 
 每一层组合上一层的特征。深层网络表示同一规律时，可能比单个宽隐藏层需要更少的神经元。
 
-- [ ] 先用英文补答第一句，间隔后再测两点。
+04:24 · 学生希望沿用从简单特征到复杂特征的写法，询问下句是否准确。信心未报。
+
+> deeper neural network convert the sample features to complex simple, and it can require the fewer neurons than single layer
+
+本次为措辞核对，不另计分。neurons 和 single 已拼对。用 combines 表达组合，简单写 simple，样本写 sample。比较数量时用 fewer neurons，比较对象写 a single wide hidden layer。
+
+A deep neural network combines simple features into complex features. It can require fewer neurons than a single wide hidden layer.
+
+深度神经网络把简单特征组合成复杂特征。表示同样的规律时，它可能比只有一个宽隐藏层的网络需要更少的神经元。
+
+- [ ] 间隔后按原句式复测两个得分点。
