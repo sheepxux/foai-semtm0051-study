@@ -551,4 +551,20 @@ The loss may oscillate or diverge.
 
 损失可能振荡或发散。
 
-- [ ] 复测学习率过小的后果。
+- [x] 已复测学习率过小的后果，见第 34 项。
+
+## 34 · Q2 学习率过小
+
+05:10 · ChatGPT（OpenAI Codex）记录。单问学习率过小的后果，信心未报。
+
+> the loss may slowly
+
+> 这里如果用了decent可以吗
+
+想起了速度慢，漏了说明损失如何变化的动词，按原句暂不计分。may 后用动词原形 decrease。decent 是形容词，表示还不错的。gradient descent 里的 descent 是名词。动词 descend 表示下降，描述损失常用 decrease。
+
+The loss may decrease slowly. 损失可能下降得很慢。
+
+更短的答法是 Training is slow. 训练进展缓慢。
+
+- [ ] 稍后无提示复述学习率过小的完整后果。
