@@ -779,3 +779,29 @@ The probability of the negative class is 1 − 0.6 = 0.4, so the loss is −ln(0
 Positive label, −ln(0.75) ≈ 0.288. Negative label, −ln(0.25) ≈ 1.386.
 
 正类损失约为 0.288，负类损失约为 1.386。给真实类别的概率越高，损失越小。
+
+## 42 · Q16 复测与 Q18 主动回顾
+
+06:23 · ChatGPT（OpenAI Codex）记录。Q16 无提示间隔复测，学生主动补充 SAE，信心未报。
+
+> AE uses the fixed latent features
+>
+> VAE samples z by mean and variance
+>
+> KL keep the disctribution close to prior
+>
+> SAE（这个你没说，但我一起说了，一起记）: L1 penalty ,SAE has a wide layer to choose fetures, and it is sparse activations
+
+**Q16 估 2/2。** 已写出固定编码与分布采样的区别，并说明 KL 项的作用。用 from a distribution 写清采样来源，注意 distribution 的拼写和 The KL term keeps 的主谓一致。
+
+An AE gives a fixed latent vector for each input. A VAE samples z from a distribution whose mean and variance the encoder predicts. The KL term keeps this distribution close to the prior.
+
+同一个输入经普通 AE 编码后得到固定的潜在向量。VAE 编码器预测均值和方差，从对应分布中采样 z。KL 项鼓励该分布接近先验。
+
+**Q18 主动回顾，不另计分。** 已记起 L1、宽层和稀疏激活。需把 L1 与隐藏层激活值联系起来，并说明宽层提供的候选特征多。题中的宽度是设计选择。
+
+A wide hidden layer provides many candidate features. The L1 penalty encourages most hidden activations to be zero for each input.
+
+宽隐藏层提供许多候选特征。对每个输入，L1 惩罚鼓励大多数隐藏单元的激活值为零，只有少数特征活跃。
+
+- [ ] 隔题独立复测 Q18，检查能否说明 L1 的作用和宽层的好处。
