@@ -1,8 +1,10 @@
 # SEMTM0051 · 2026 年 12 月 12–15 日复习交接
 
-> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 15 日 06:47 复习记录（伦敦时间）
+> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 15 日 06:48 复习记录（伦敦时间）
 
 ## 续学位置
+
+**12 月 15 日 06:48 · VAE 的 KL 项**　已讲样卷长题 Q3(a) 的 KL 作用和去掉它的后果，未测。CNN 步长题仍待答，稍后回顾 Q17、Q18。见[第 47 项](error_bank_2026-12-15.md#47--q3a-vae-中的-kl-项)。
 
 **12 月 15 日 06:47 · Q7 给定负类概率**　两项概率正确，未写损失，助教补算。接续 CNN 步长变式。稍后复测完整交叉熵，保留 Q17、Q18 待测。见[第 46 项](error_bank_2026-12-15.md#46--q7-给定负类概率)。
 
@@ -1538,3 +1540,5 @@ ChatGPT（OpenAI Codex）整理。以下为自编变式和回答要点，未作�
 [官方样卷第 6 页](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051.pdf#page=6)给出交叉熵、缩放注意力、Momentum、Adam 和高斯 KL 等公式。样卷未直接列出卷积输出边长和卷积参数量公式。正式卷提供哪些条目以当场为准。[Week 9 SAE Workshop](https://github.com/semtm0051/2026_27/blob/main/Week_09/Workshop/sae_workshop.ipynb)讨论稀疏约束。[Week 10 Workshop](https://github.com/semtm0051/2026_27/blob/main/Week_10/Workshop/cnn_transformer_workshop.ipynb)的 Discussion 3、12、15 涉及卷积参数、第三行注意力、缩放和过拟合。
 
 06:47 · 负类概率变式已讲解，接续 CNN 步长变式。
+
+06:48 · 已讲 KL 与先验采样的关系，待复测。
