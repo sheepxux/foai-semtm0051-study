@@ -618,3 +618,21 @@ Use the features (1, sin x, cos x). The model is linear in the parameters a, b a
 Weights are shared across positions, and each output uses only a local patch.
 
 不同位置共享权重，每个输出只用一小块输入。
+
+## 37 · Q22 查字典与注意力
+
+05:25 · ChatGPT（OpenAI Codex）记录。按样卷题干用字典类比，未给提示词，信心未报。
+
+> Q: Search word you look for
+>
+> K: Compare the word you need to find
+>
+> V: The information from the word
+
+按样卷三项全对得 2 分、两项正确得 1 分，保守估 1/2。Q 说明想查什么，V 说明取回的内容。K 提到比较，尚未说明各词条的键与查询匹配，从而决定注意力权重。
+
+Each key is compared with the query to determine attention weights.
+
+把每个键与查询进行比较，用匹配结果计算注意力权重。字典中的词条名相当于键，释义相当于值。
+
+- [ ] 补答 Key 的作用，随后复测 Q23。
