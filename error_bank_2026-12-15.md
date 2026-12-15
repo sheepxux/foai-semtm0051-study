@@ -694,7 +694,15 @@ Several heads run in parallel, each with its own Q, K and V matrices. Their outp
 
 多个注意力头并行计算，每个头有自己的 Q、K、V 投影矩阵。将各头的输出拼接后再投影。不同的头可以同时捕捉不同的关系。
 
-- [ ] 隔几题再用英文独立回答 Q25，回顾 Q24 时一起检查。
+05:55 · ChatGPT（OpenAI Codex）记录。隔题后无提示复测，信心未报。
+
+> 1. multi-head attention runs uses multiple heads parallel
+> 2. multi-head allowed model capture different relationship at the same time
+
+本次练习估 1.5/2，保留 05:41 未答记录。能独立说出并行计算和同时捕捉不同关系。第一问尚缺每个头独立的 Q、K、V 投影矩阵，以及输出拼接后再投影。第二问的理由完整。样卷按两问各 1 分标注，半分为练习估计。英语用 run in parallel 和 allow the model to capture different relationships。
+
+- [x] 隔题后已独立回答 Q25。
+- [ ] 下次复述时补齐各头的投影和输出合并方式。
 
 ## 41 · Q7 变式 二元交叉熵
 
