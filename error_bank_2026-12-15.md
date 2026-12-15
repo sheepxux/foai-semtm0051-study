@@ -818,4 +818,11 @@ Sample z from the prior and pass it through the decoder.
 
 从先验分布中采样 z 得 1 分，将 z 送入解码器生成新数据得 1 分。生成全新样本时没有给定输入，直接从先验取样即可。
 
-- [ ] 先填 prior 和 decoder，再隔题独立复述两步。
+06:27 · ChatGPT（OpenAI Codex）记录。看过范句后补全 “Sample z from the ______ and pass it through the ______.” 信心未报。
+
+> prior decoder
+
+两个空均正确，提示后 2/2 空。保留本轮无提示 0/2 和之前独立复测 2/2。
+
+- [x] 提示后填对 prior 和 decoder。
+- [ ] 隔几题独立复述生成新样本的两个步骤。
