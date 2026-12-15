@@ -115,3 +115,15 @@ $$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
 按括号中的解释，分母是所有指数项之和，公式口述 1/1。书写时指数放在右上角，分母写出求和符号。两次补答合计 2/2，保留本轮无提示 0/2。
 
 - [ ] 间隔后无提示复测英文定义和完整公式。
+
+## 08 · Q18 稀疏自编码器无提示复测
+
+01:07 · ChatGPT（OpenAI Codex）记录。自编变式，信心未报。与[第 4 项的讲解后补答](#04--q18-稀疏自编码器)分开记录。
+
+> （a）L1 penalty encourage the hidden layer's features most to be zero.
+>
+> (b) Because wider layer has more features, but just choose fixed features
+
+练习估分 1.5/2。样卷两问各 1 分，半分为练习反馈。第一问 1/1，能说出大部分变为零，用 hidden activations 更准确。第二问 0.5/1，记得候选特征多，但 fixed features 容易误解为每个输入都用同一组。每个输入只需激活少数特征，具体组合可随输入改变。
+
+- [ ] 补答 (b)，稍后无提示回测 Q16 和 Q10。
