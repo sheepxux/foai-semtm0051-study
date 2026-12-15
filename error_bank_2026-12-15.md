@@ -198,7 +198,7 @@ Since $W_1W_2$ is a single matrix, the two layers are equivalent to one linear l
 两空正确。提示后已补出 KL 项的作用，保留本轮独立估分 1/2。这里的 distribution 指编码器给出的分布，prior 指先验分布。
 
 - [x] 补出 KL 句子的两个空。
-- [ ] 间隔后无提示复测完整 Q16。
+- [x] 间隔后已复测，见第 16 项。
 
 ## 13 · Q6 二分类与 sigmoid
 
@@ -248,3 +248,20 @@ The model is too simple or has not been trained long enough. Training and valida
 
 - [x] 用英文补答两个得分点。
 - [ ] 间隔后无提示复测 Q14。
+
+## 16 · Q16 是否要写 KL
+
+03:44 · ChatGPT（OpenAI Codex）记录。间隔后无关键词提示回测，信心未报。
+
+> AE gives a fixed latent vector.
+> VAE samples Z using mean and variance.
+>
+> 这种是不是不用写KL，还是要写？
+
+现有两句按官方样卷估 1/2。已独立写出固定向量、均值、方差和采样。学生主动问到 KL，尚未写它的作用。另 1 分考查损失项如何使编码器给出的分布接近先验。无需展开 KL 公式。
+
+The KL term encourages the latent distribution to stay close to the prior.
+
+KL 项鼓励编码器给出的潜在分布接近先验。
+
+- [ ] 间隔后检查能否独立写出两个得分点。
