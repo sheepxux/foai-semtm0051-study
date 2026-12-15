@@ -443,3 +443,15 @@ A deep neural network combines simple features into complex features. It can req
 The wide hidden layer provides many candidate features. The L1 penalty encourages most hidden activations to be zero.
 
 宽层提供许多候选特征，L1 惩罚鼓励大多数隐藏层激活值为零。
+
+## 26 · Q19 卷积和最大池化
+
+04:31 · ChatGPT（OpenAI Codex）记录。自编变式，未给公式。输入 32 × 32，卷积核 5 × 5，步长 1，填充 1。随后做 2 × 2 最大池化，步长 2，默认不填充。信心未报。
+
+> (a) After convolution = 30
+>
+> (b) After max pooling = 25
+
+把学生的数值按正方形边长理解，参照样卷 Q19 每问 1 分，估 1/2。卷积后 30 × 30。池化沿宽和高各分成 15 组，每个不重叠的 2 × 2 区块输出一个最大值，所以结果是 15 × 15。答 spatial dimensions 时写完整的高和宽。
+
+- [ ] 换尺寸单独复测池化，之后再测 Q8。
