@@ -367,4 +367,13 @@ Sample z from the prior and pass it through the decoder.
 
 未给出得分点，本次 0/2。与[第 18 项提示后的英文补答](#18--q8-深层网络的特征组合与效率)分开记录。用边缘、五官、人脸提示逐层组合，复用已有特征可以减少表示同样规律所需的神经元。改用两个词填空，分别检查 combine 和 fewer。
 
-- [ ] 先补两个词，间隔后再独立复测 Q8 和 Q17。
+04:11 · 看过两个关键词和填空后，学生先答 combine，随后补出两句。信心未报。
+
+> deep layers combine simple feature into complex features.
+>
+> This can require fewer neurous than a sigle wide layer.
+
+补答估 2/2。能说明逐层组合特征，也能具体比较神经元数量。保留无提示 0/2。修正复数 features 及拼写 neurons、single。
+
+- [x] 已用 combine 和 fewer 补出两句。
+- [ ] 间隔后独立复测 Q8 和 Q17。
