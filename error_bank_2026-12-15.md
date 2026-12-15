@@ -10,7 +10,7 @@
 
 按官方样卷答案第 4 页，先验采样和解码各得 1 分，讲解后 2/2。信心未报。拼写为 decoder，写 a latent vector 更完整。待无提示复测。
 
-- [ ] Q16 的均值、方差和采样仍待复测，Q18 稀疏自编码器待讲。
+- [x] Q16 已独立复测，见第 19 项。Q18 已讲评，见第 4、8 项。
 
 ## 02 · 第四轮注意力复测
 
@@ -269,7 +269,7 @@ KL 项鼓励编码器给出的潜在分布接近先验。
 
 按语意给 KL 项 1/1。结合前两句，补答后估 2/2，保留原先独立作答的 1/2。英文可写 “The KL term keeps the distribution close to the prior.”
 
-- [ ] 间隔后检查能否独立写出两个得分点。
+- [x] 已独立写全两个得分点，见第 19 项。
 
 ## 17 · Q14 欠拟合独立复测
 
@@ -311,3 +311,21 @@ A deep network can use fewer neurons than a single wide hidden layer.
 
 - [x] 已补答两个得分点。
 - [ ] 间隔后无提示复测 Q8。
+
+## 19 · Q16 独立写全两个得分点
+
+04:00 · ChatGPT（OpenAI Codex）记录。无提示复测，信心未报。
+
+> AE gives fixed latent features.
+>
+> VAE sample z using mean and variance.
+>
+> KL keep the distribution close to prior.
+
+按样卷估 2/2。固定编码、均值、方差与采样得 1 分，KL 项使编码分布接近先验得 1 分。首次在一次无提示作答中同时写出两点。保留[第 16 项的分步补答](#16--q16-是否要写-kl)。
+
+An AE gives a fixed latent vector. A VAE samples z from a distribution with a learned mean and variance. The KL term keeps this distribution close to the prior.
+
+AE 给出固定的潜在向量。VAE 从由编码器预测的均值和方差所确定的分布中采样 z。KL 项鼓励该分布接近先验。
+
+- [ ] 接着无提示复测 Q17，稍后再测 Q8。
