@@ -376,7 +376,7 @@ Sample z from the prior and pass it through the decoder.
 补答估 2/2。能说明逐层组合特征，也能具体比较神经元数量。保留无提示 0/2。修正复数 features 及拼写 neurons、single。
 
 - [x] 已用 combine 和 fewer 补出两句。
-- [ ] 间隔后独立复测 Q8。
+- [x] 已复测 Q8，见第 24 项。
 
 ## 22 · Q17 独立复测
 
@@ -407,3 +407,17 @@ Softmax 把一组分数转换成概率分布。
 $$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
 
 - [x] 正确口述公式。
+
+## 24 · Q8 无提示英文复测
+
+04:21 · ChatGPT（OpenAI Codex）记录。样卷 Q8 换问法，信心未报。
+
+> deeper neural network convert the sample features to complex simple, and it can require the fewer neurous than sigle layer
+
+保守估 1/2。第二句已表达相比单层可能需要更少的神经元，考试写清比较对象 a single wide hidden layer。第一句未说清逐层组合特征。simple 表示简单的，sample 表示样本。直接写上一层的特征可以避开这对易混词。
+
+Each layer combines features from the previous layer. A deep network may need fewer neurons than a single wide hidden layer.
+
+每一层组合上一层的特征。深层网络表示同一规律时，可能比单个宽隐藏层需要更少的神经元。
+
+- [ ] 先用英文补答第一句，间隔后再测两点。
