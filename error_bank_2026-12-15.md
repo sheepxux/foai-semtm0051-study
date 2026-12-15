@@ -181,7 +181,7 @@ Since $W_1W_2$ is a single matrix, the two layers are equivalent to one linear l
 本题判断正确。更准确地说，没有非线性激活就可以合并。零偏置时令 $W=W_1W_2W_3$，则 $y=xW$。这次只问能否合并，未重评原题。
 
 - [x] 讲解后判断三层能否合并。
-- [ ] 间隔后用英文独立解释矩阵合并的理由。
+- [x] 已独立用英文说明合并理由，见第 14 项。
 
 ## 12 · Q16 采样和 KL 项
 
@@ -211,3 +211,11 @@ Since $W_1W_2$ is a single matrix, the two layers are equivalent to one linear l
 The loss needs a probability, so sigmoid maps the score into (0, 1).
 
 本题的损失函数需要概率，所以用 sigmoid 把分数映射到 (0, 1)。
+
+## 14 · Q11 英文独立复测
+
+03:33 · ChatGPT（OpenAI Codex）记录。给出原式，询问为什么没有非线性激活的两层等价于一层。无解题提示，信心未报。
+
+> Because W1W2 can be combined into a single matrix W
+
+独立复测估 2/2。已说明两个权重矩阵的乘积是单个矩阵。考场可写 $W=W_1W_2$，所以 $y=xW$。[首次未答和讲解后判断](#11--q11-两个线性层为什么能合并)保留。
