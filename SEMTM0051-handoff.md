@@ -1,8 +1,10 @@
 # SEMTM0051 · 2026 年 12 月 12–15 日复习交接
 
-> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 15 日 07:45 复习记录（伦敦时间）
+> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 15 日 08:37 复习记录（伦敦时间）
 
 ## 续学位置
+
+**12 月 15 日 08:37 · [进场前速查](#进场前速查)**　依据样卷第 6 页和两天错题整理。只供考前复习，无新增测评。
 
 **12 月 15 日 07:45 · Q8 提示回顾**　已复习特征组合与神经元数量的比较，不另计分。见[第 27 项](error_bank_2026-12-15.md#27--q8-按原句式复测)。
 
@@ -1546,3 +1548,29 @@ ChatGPT（OpenAI Codex）整理。以下为自编变式和回答要点，未作�
 06:48 · 已讲 KL 与先验采样的关系，待复测。
 
 07:45 · Q8 两个要点已提示，保留之前独立复测记录。
+
+## 进场前速查
+
+ChatGPT（OpenAI Codex）整理。依据[样卷第 6 页](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051.pdf#page=6)和[错题记录](error_bank_2026-12-15.md)。正式卷以现场题面和公式表为准。
+
+### 最后一步
+
+- **Loss**　先选真实类的概率，再取 −ln。若 P(negative)=0.7，真实标签为正，则 −ln(0.3) ≈ 1.204。
+- **Attention**　看指定行，未来位置先设为 −∞，按行 softmax 后为 0。权重和为 1。问 output 要算 Σⱼ αᵢⱼvⱼ。若题干要求忽略缩放才省略除以 √d。标准全注意力在固定特征维度下计算分数的成本为 O(n²)。
+- **CNN**　下一层接收上一层的输出，重新读 K、P、S。写高 × 宽。问总元素数才再乘通道数。图像变大不会单独增加卷积层的参数量。
+- **ReLU**　若第 j 个预激活为负，导数为 0，该样本对 W₁ 第 j 列的梯度为 0。看预激活的符号，避免背固定列号。
+
+### 样卷公式表没有直接列出
+
+- 普通卷积和默认向下取整池化的单边输出为 ⌊(N+2P−K)/S⌋+1。2×2 池化、S=2、P=0 时简化为 ⌊N/2⌋。
+- 普通方形卷积权重 K² × Cᵢₙ × Cₒᵤₜ，偏置 Cₒᵤₜ。全连接含偏置共 (输入数+1) × 输出数。
+- 常数预测使平方误差最小取均值，绝对误差最小取中位数。普通梯度下降 w ← w−ηg。保留最后不足一批的数据时，每轮更新 ⌈N/B⌉ 次。
+- 样卷行向量约定，f=φ₁W₂，L=(f−y)²。令 g=2(f−y)，则 ∂L/∂W₂=φ₁ᵀg，∂L/∂φ₁=gW₂ᵀ，∂L/∂a₁=(gW₂ᵀ)⊙ReLU′(a₁)。
+- VAE 重参数化 z=μ+σε，ε 服从标准正态分布。生成新数据从先验取样后解码。
+
+### 英文易忘句
+
+- **VAE**　Sample z from the prior and pass it through the decoder. 从先验采样后解码。
+- **SAE**　A wide hidden layer provides many candidate features. L1 encourages most hidden activations to be zero. 候选多，每次激活少。
+- **Depth**　Deep networks combine simple features into complex ones. They can use fewer neurons than a network with one wide hidden layer. 分层组合，可能更省神经元。
+- **Learning rate**　Too small, the loss decreases slowly. Too large, the loss may oscillate or diverge. 写 diverge。
