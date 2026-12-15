@@ -263,5 +263,10 @@ The model is too simple or has not been trained long enough. Training and valida
 The KL term encourages the latent distribution to stay close to the prior.
 
 KL 项鼓励编码器给出的潜在分布接近先验。
+03:45 · 说明评分点并给出范句后，学生补答如下，信心未报。
+
+> KL let the distribution close to prior
+
+按语意给 KL 项 1/1。结合前两句，补答后估 2/2，保留原先独立作答的 1/2。英文可写 “The KL term keeps the distribution close to the prior.”
 
 - [ ] 间隔后检查能否独立写出两个得分点。
