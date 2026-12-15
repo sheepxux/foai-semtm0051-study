@@ -805,3 +805,17 @@ A wide hidden layer provides many candidate features. The L1 penalty encourages 
 宽隐藏层提供许多候选特征。对每个输入，L1 惩罚鼓励大多数隐藏单元的激活值为零，只有少数特征活跃。
 
 - [ ] 隔题独立复测 Q18，检查能否说明 L1 的作用和宽层的好处。
+
+## 43 · Q17 生成新样本的间隔复测
+
+06:25 · ChatGPT（OpenAI Codex）记录。无提示复测，信心未报。
+
+> 这个我忘了
+
+本轮未答，按 0/2 记。保留[第 22 项](#22--q17-独立复测)之前独立答对的 2/2。已给范句，待补答。
+
+Sample z from the prior and pass it through the decoder.
+
+从先验分布中采样 z 得 1 分，将 z 送入解码器生成新数据得 1 分。生成全新样本时没有给定输入，直接从先验取样即可。
+
+- [ ] 先填 prior 和 decoder，再隔题独立复述两步。
