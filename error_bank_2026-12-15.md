@@ -199,3 +199,15 @@ Since $W_1W_2$ is a single matrix, the two layers are equivalent to one linear l
 
 - [x] 补出 KL 句子的两个空。
 - [ ] 间隔后无提示复测完整 Q16。
+
+## 13 · Q6 二分类与 sigmoid
+
+03:31 · ChatGPT（OpenAI Codex）记录。官方样卷 Q6 无提示复测。信心未报。
+
+> Because the sigmoid function can convert the output into a probability between 0 and 1.
+
+按答题语意估 2/2。范围 (0, 1) 明确，可得 1 分。结合题干，理解为把分数转换成损失所需的概率，给第 2 分。原答只暗示了损失对概率的要求，严格评分有丢分风险。保留原卷 1/2。
+
+The loss needs a probability, so sigmoid maps the score into (0, 1).
+
+本题的损失函数需要概率，所以用 sigmoid 把分数映射到 (0, 1)。
