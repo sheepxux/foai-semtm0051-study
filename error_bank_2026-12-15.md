@@ -102,4 +102,10 @@ Softmax 把一组实数分数转换成概率分布。
 
 $$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
 
-- [ ] 讲解后补答定义和公式，再间隔复测。
+01:01 · 看过范例后补答，信心未报。
+
+> softmax converts a vector of real numbers into a probability distribution.
+
+定义正确，得 1/1。公式尚未作答，本次补答暂计 1/2。保留无提示复测成绩。
+
+- [ ] 补写公式，间隔后再无提示复测完整两项。
