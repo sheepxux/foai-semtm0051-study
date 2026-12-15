@@ -284,3 +284,17 @@ KL 项鼓励编码器给出的潜在分布接近先验。
 (a) The model is too simple. 模型太简单。
 
 (b) Training and validation losses are both high and close together. 训练损失和验证损失都高且接近。
+
+## 18 · Q8 深层网络的特征组合与效率
+
+03:53 · ChatGPT（OpenAI Codex）记录。样卷 Q8 无提示口述，信心未报。
+
+> 我感觉可能是更可以处理细节数据？
+
+若只写这句话，按样卷估 0/2。想到细节是起点，还要解释如何逐层组合特征，以及相比单个宽隐藏层可以如何节省神经元。以识别人脸为例，前层提取边缘，后层把边缘组合成眼睛、鼻子等特征，再组合成脸。中间特征可以复用。
+
+Deeper layers combine simple features into complex ones. This can require fewer neurons than a single wide hidden layer.
+
+深层把简单特征组合成复杂特征。表示同样的复杂规律时，所需神经元可能比单个宽隐藏层更少。
+
+- [ ] 英文补答两个得分点，之后回测 Q16。
