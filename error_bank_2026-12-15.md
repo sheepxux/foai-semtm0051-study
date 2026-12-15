@@ -804,7 +804,7 @@ A wide hidden layer provides many candidate features. The L1 penalty encourages 
 
 宽隐藏层提供许多候选特征。对每个输入，L1 惩罚鼓励大多数隐藏单元的激活值为零，只有少数特征活跃。
 
-- [ ] 隔题独立复测 Q18，检查能否说明 L1 的作用和宽层的好处。
+- [x] 已单独复测 Q18，见[第 44 项](#44--q18-稀疏自编码器)。
 
 ## 43 · Q17 生成新样本的间隔复测
 
@@ -826,3 +826,27 @@ Sample z from the prior and pass it through the decoder.
 
 - [x] 提示后填对 prior 和 decoder。
 - [ ] 隔几题独立复述生成新样本的两个步骤。
+
+## 44 · Q18 稀疏自编码器
+
+06:29 · ChatGPT（OpenAI Codex）记录。Q18 分两问复测，信心未报。
+
+> 我忘了诶
+
+本次未答，按 0/2 记。保留第 42 项的主动回顾。举例解释宽度与稀疏性后，学生追问模型与惩罚项的区别。
+
+> L1是惩罚，那SAE是啥
+
+SAE stands for sparse autoencoder. It reconstructs each input using only a few active features.
+
+SAE 是稀疏自编码器。它用少数活跃特征重建每个输入。本题在训练损失中加入针对隐藏层激活值的 L1 惩罚。
+
+(a) The L1 penalty encourages most hidden activations to be zero.
+
+L1 惩罚鼓励大多数隐藏单元的激活值为零。
+
+(b) A wide hidden layer provides many candidate features.
+
+宽隐藏层提供大量候选特征。可选的多，每次用的少。每个输入激活的特征和数量都可以不同。
+
+- [ ] 先确认 SAE、L1 和隐藏层宽度各自的作用，再隔题独立复述 Q18。
