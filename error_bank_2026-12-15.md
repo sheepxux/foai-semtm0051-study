@@ -917,3 +917,20 @@ The spatial dimensions are 38 × 38 after convolution and 19 × 19 after max poo
 题目给出的是负类概率。先找真实标签对应的概率，再取负自然对数。给真实类别的概率越高，损失越小。
 
 - [ ] 隔题再测完整计算，检查是否能从概率算到损失。
+
+## 47 · Q3(a) VAE 中的 KL 项
+
+06:48 · ChatGPT（OpenAI Codex）记录。学生提问，已讲未测，不计分。
+
+> 去掉KL会咋样？KL的作用是啥
+
+[官方样卷参考答案第 7 页](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051_ans.pdf#page=7)的 Section B Q3(a) 共 3 分。以下三点各 1 分。
+
+1. The reconstruction term rewards accurate reconstruction of the input.
+   重建项鼓励解码器还原输入。
+2. The KL term encourages the encoder’s distribution to stay close to the prior.
+   KL 项惩罚编码器给出的分布 q(z|x) 偏离先验 p(z)。
+3. Without KL, gaps may form in the latent space, so samples from the prior may decode poorly.
+   去掉 KL 后，编码器可能使标准差趋近于零，把不同输入的编码分得很远。即便重建良好，从先验采样也可能落到解码器很少见过的区域，导致生成质量下降。
+
+- [ ] 结合 Q17 独立解释为何重建良好仍可能生成很差。
