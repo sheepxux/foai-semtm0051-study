@@ -681,3 +681,17 @@ A causal mask sets attention scores for future tokens to −∞ before softmax. 
 
 - [x] 提示后补出掩码的定义。
 - [ ] 间隔后独立复述定义和目的。
+
+## 40 · Q25 多头注意力
+
+05:41 · ChatGPT（OpenAI Codex）记录。样卷 Q25 间隔复测，信心未报。
+
+> 你说答案吧，我忘了这一题了
+
+本轮未答，独立复测按 0/2 记。已提供范句，尚未独立复述。样卷的两个得分点是多个头如何计算和多个头有什么好处。
+
+Several heads run in parallel, each with its own Q, K and V matrices. Their outputs are concatenated and projected. Different heads can capture different relationships at once.
+
+多个注意力头并行计算，每个头有自己的 Q、K、V 投影矩阵。将各头的输出拼接后再投影。不同的头可以同时捕捉不同的关系。
+
+- [ ] 隔几题再用英文独立回答 Q25，回顾 Q24 时一起检查。
