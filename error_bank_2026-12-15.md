@@ -431,3 +431,15 @@ A deep neural network combines simple features into complex features. It can req
 深度神经网络把简单特征组合成复杂特征。表示同样的规律时，它可能比只有一个宽隐藏层的网络需要更少的神经元。
 
 - [ ] 间隔后按原句式复测两个得分点。
+
+## 25 · Q18 宽度与稀疏性
+
+04:26 · ChatGPT（OpenAI Codex）记录。学生看过 SAE 的解释后概括如下。本次为概念确认，未单独评分，信心未报。
+
+> 那就是两个点，宽隐藏层，且激活值为0
+
+要补充“为什么宽”和“大多数”。题中宽隐藏层提供大量候选特征。对每个输入，L1 惩罚鼓励大多数隐藏单元的激活值为零，只有少数特征活跃。不同输入可用不同的特征组合。
+
+The wide hidden layer provides many candidate features. The L1 penalty encourages most hidden activations to be zero.
+
+宽层提供许多候选特征，L1 惩罚鼓励大多数隐藏层激活值为零。
