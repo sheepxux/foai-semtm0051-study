@@ -39,4 +39,15 @@
 
 第四轮自编题合计 15/15，和样卷 A 原始得分分开记录。下次检查 W₂ 梯度的方向和英文解释中的下标。
 
-- [ ] 接续 A 卷 Q18。稍后回测 Q16 的均值、方差和采样。
+- [x] Q18 已讲评。Q16 的均值、方差和采样仍待无提示复测。
+
+## 04 · Q18 稀疏自编码器
+
+00:45 · ChatGPT（OpenAI Codex）记录。学生在 1000 个神经元的例子中选了 b（仅 10 个活跃），并解释全零将无法区分输入。看过英文范句和重建损失的例子后补答如下，信心未报。
+
+> The L1 penalty encourage the hidden layer's activation to be zero.
+> Because it can get more features, but just activate few features
+
+参照样卷答案第 4 页，两句合看，补答估 2/2。第二句说明只有少数特征活跃，第一句可明确写 most hidden activations。宽层提供大量候选特征，每个输入只用其中少量。英文用 encourages 和 only a few。原卷 0/2 保留。
+
+- [ ] 无提示回测 Q16，稍后换问法检查 Q18 能否独立作答。
