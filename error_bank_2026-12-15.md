@@ -114,7 +114,7 @@ $$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
 
 按括号中的解释，分母是所有指数项之和，公式口述 1/1。书写时指数放在右上角，分母写出求和符号。两次补答合计 2/2，保留本轮无提示 0/2。
 
-- [ ] 间隔后无提示复测英文定义和完整公式。
+- [x] 已复测，见第 23 项。
 
 ## 08 · Q18 稀疏自编码器无提示复测
 
@@ -385,3 +385,17 @@ Sample z from the prior and pass it through the decoder.
 > Sample z from the prior and pass it through the decoder.
 
 按官方样卷估 2/2。从先验采样 z 得 1 分，把 z 送入解码器得 1 分。已在一句英文中独立写出两步。保留[第 20 项的无提示首答和分步补答](#20--q17-从先验生成新样本)。
+
+## 23 · Q4 Softmax 间隔复测
+
+04:17 · ChatGPT（OpenAI Codex）记录。要求给出定义和公式。信心未报。
+
+> Turn off the mics convert the number vector into the distribution. And from zero to one
+
+按上下文理解为 softmax 将一组数转换成概率分布，按意图暂估 1/2。考试明确写 probability distribution。各项在 0 和 1 之间，且总和为 1。按样卷，另 1 分给公式，尚未作答。
+
+Softmax converts a vector of scores into a probability distribution.
+
+Softmax 把一组分数转换成概率分布。
+
+- [ ] 独立补答公式，可口述分子、分母。之后回测 Q8。
