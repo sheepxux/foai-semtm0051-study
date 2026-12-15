@@ -528,3 +528,13 @@ Deep networks combine simple features into complex features. They can use fewer 
 > 3. 3x-2
 
 三项均正确。分段函数按样卷得分点计 1/1。x < 2/3 时取 0，x ≥ 2/3 时取 3x − 2。图像另占 1 分，本次口答未评图。作图时左段沿横轴画到 (2/3, 0)，从该点向右画经过 (1, 1) 的射线，斜率为 3。保留原卷 1/2。
+
+## 32 · Q13 Epoch 和参数更新次数
+
+05:07 · ChatGPT（OpenAI Codex）记录。自编变式，训练集 12,000 个样本，minibatch 大小为 80。未提示定义或公式，信心未报。
+
+> (a) An epoch is one pass through the whole training data. (b) 12000/80=150 updates
+
+无提示复测 2/2。完整遍历训练集一次，定义 1 分。每个 minibatch 更新一次，12,000 ÷ 80 = 150，计算 1 分。原卷 1/2 保留。
+
+本轮五题已答。Q5 换序正确，Q9 两端极限及纵轴交点正确，Q12 折点及分段正确，Q13 两项正确。Q9、Q12 未重画图，不合计整轮卷面成绩。Q2 仍需无提示回测。
