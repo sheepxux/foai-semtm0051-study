@@ -490,4 +490,13 @@ Deep networks combine simple features into complex features. They can use fewer 
 
 (b) Updates may overshoot the minimum, so the loss may oscillate or diverge. 更新可能跨过最低点，导致损失振荡或发散。
 
-- [ ] 学生补答两个后果，再做 Q5 softmax。
+04:58 · 看过短句后补答，信心未报。
+
+> oscillate and diverse
+>
+> small: converges is slowly
+
+小学习率一问已说出收敛慢，按语意 1/1。大步长一问答出了振荡，但缺主语，误用 diverse，第二分有风险。保留无提示 0/2。可写 Training converges slowly. The loss may oscillate or diverge. 收敛与发散的英文分别是 converge 与 diverge。
+
+- [x] 已补答两问。
+- [ ] 换题后回测大步长时损失的表现。
