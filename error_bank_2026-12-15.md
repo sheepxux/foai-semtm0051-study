@@ -695,3 +695,17 @@ Several heads run in parallel, each with its own Q, K and V matrices. Their outp
 多个注意力头并行计算，每个头有自己的 Q、K、V 投影矩阵。将各头的输出拼接后再投影。不同的头可以同时捕捉不同的关系。
 
 - [ ] 隔几题再用英文独立回答 Q25，回顾 Q24 时一起检查。
+
+## 41 · Q7 变式 二元交叉熵
+
+05:44 · ChatGPT（OpenAI Codex）记录。自编变式，给定正类概率 0.8，分别求真实标签为正、负时的损失。信心未报。
+
+> 我忘了咋做了
+
+无提示时未答，按 0/2 记。已讲解两种标签的取值，补答和独立复测待做。
+
+Use the probability assigned to the true class. For a positive label, the loss is −ln(0.8) ≈ 0.223. For a negative label, the loss is −ln(1 − 0.8) ≈ 1.609.
+
+先看真实标签，再取模型给这个类别的概率，最后取负自然对数。正类用 0.8，负类用 0.2。模型给真实类别的概率越小，损失越大。
+
+- [ ] 换一个正类概率，先检查负类时放进 ln 的数，再间隔复测完整计算。
