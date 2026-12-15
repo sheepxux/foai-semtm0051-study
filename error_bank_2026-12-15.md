@@ -219,3 +219,19 @@ The loss needs a probability, so sigmoid maps the score into (0, 1).
 > Because W1W2 can be combined into a single matrix W
 
 独立复测估 2/2。已说明两个权重矩阵的乘积是单个矩阵。考场可写 $W=W_1W_2$，所以 $y=xW$。[首次未答和讲解后判断](#11--q11-两个线性层为什么能合并)保留。
+
+## 15 · Q14 欠拟合
+
+03:36 · ChatGPT（OpenAI Codex）记录。官方样卷 Q14 无提示复测，信心未报。
+
+> 我理解的欠拟合就是训练数据不够，data不够多
+>
+> 第二个我不太会
+
+本轮估 0/2。仅凭数据量无法判断欠拟合，第二问未答。欠拟合时模型连训练集里的规律也没学好，常见原因是模型过于简单或训练时间不足。用直线拟合 U 形曲线时，即使训练点很多，直线也无法贴合曲线。训练损失和验证损失通常都高且接近。
+
+The model fails to learn the training patterns. Training and validation losses stay high and close together.
+
+模型没学好训练数据的规律。训练损失和验证损失都居高不下，且彼此接近。
+
+- [ ] 用英文补答两个得分点，稍后回测 Q16。
