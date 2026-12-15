@@ -357,7 +357,7 @@ Sample z from the prior and pass it through the decoder.
 
 填空正确。两次提示后补答合计 2/2，保留无提示首答估分 1/2。
 
-- [ ] 间隔后独立复测完整 Q17。
+- [x] 已独立答出完整 Q17，见第 22 项。
 
 ## 21 · Q8 间隔复测
 
@@ -376,4 +376,12 @@ Sample z from the prior and pass it through the decoder.
 补答估 2/2。能说明逐层组合特征，也能具体比较神经元数量。保留无提示 0/2。修正复数 features 及拼写 neurons、single。
 
 - [x] 已用 combine 和 fewer 补出两句。
-- [ ] 间隔后独立复测 Q8 和 Q17。
+- [ ] 间隔后独立复测 Q8。
+
+## 22 · Q17 独立复测
+
+04:13 · ChatGPT（OpenAI Codex）记录。未给关键词或填空，信心未报。
+
+> Sample z from the prior and pass it through the decoder.
+
+按官方样卷估 2/2。从先验采样 z 得 1 分，把 z 送入解码器得 1 分。已在一句英文中独立写出两步。保留[第 20 项的无提示首答和分步补答](#20--q17-从先验生成新样本)。
