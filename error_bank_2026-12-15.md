@@ -62,4 +62,10 @@
 
 VAE 编码器输出分布的均值和方差。训练时从该分布采样 z 送入解码器，KL 项鼓励该分布接近先验。Q17 生成新样本时直接从先验采样。
 
+00:54 · 看过参考答案后，单独追问 KL 项的作用。原答如下。
+
+> can close to prior
+
+能回忆接近先验的方向，尚未说清哪个分布。信心未报。这次是提示后的补充，保留上面的 1/2，不另计分。可写 The KL term encourages the encoder’s distribution to stay close to the prior.
+
 - [ ] 间隔后不提示关键词，要求一次完整写出采样过程和 KL 项的作用。
