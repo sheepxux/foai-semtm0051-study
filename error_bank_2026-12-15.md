@@ -50,4 +50,16 @@
 
 参照样卷答案第 4 页，两句合看，补答估 2/2。第二句说明只有少数特征活跃，第一句可明确写 most hidden activations。宽层提供大量候选特征，每个输入只用其中少量。英文用 encourages 和 only a few。原卷 0/2 保留。
 
-- [ ] 无提示回测 Q16，稍后换问法检查 Q18 能否独立作答。
+- [ ] 稍后换问法检查 Q18 能否独立作答。
+
+## 05 · Q16 两次补答对照
+
+00:53 · ChatGPT（OpenAI Codex）整理。无提示时学生说「omg, I forget it」。提示固定向量、均值与方差、采样和 KL 后，英文补答如下。
+
+> AE is fixed latent feature, and VAE is mean and variance can be sampled from generate the new data
+
+按表达意图估 1/2，信心未报。[前次补答](error_bank_2026-12-14.md#32--自编码器与变分自编码器)写出 KL，缺少均值、方差和采样。这次提到了均值、方差与采样，缺少 KL 与先验。两次分数分开记录，未独立通过。
+
+VAE 编码器输出分布的均值和方差。训练时从该分布采样 z 送入解码器，KL 项鼓励该分布接近先验。Q17 生成新样本时直接从先验采样。
+
+- [ ] 间隔后不提示关键词，要求一次完整写出采样过程和 KL 项的作用。
