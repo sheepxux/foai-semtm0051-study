@@ -486,6 +486,14 @@ Deep neural networks combine simple features into complex features. They can req
 
 深层神经网络把简单特征组合成复杂特征。表示同一函数时，它们可能比只有一个宽隐藏层的网络需要更少的神经元。
 
+07:45 · ChatGPT（OpenAI Codex）记录。学生提问，结合前文按 Q8 回顾，不另计分，保留 06:08 独立复测成绩。
+
+> neural network:
+>
+> 那两点是啥来着
+
+记忆提示为 combine features 和 fewer neurons。写第二点时保留 can，并写清与单个宽隐藏层的比较。
+
 ## 28 · Q2 学习率过小和过大
 
 04:56 · ChatGPT（OpenAI Codex）记录。官方样卷短题 Q2 无提示复测，信心未报。
