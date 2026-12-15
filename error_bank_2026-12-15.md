@@ -297,4 +297,17 @@ Deeper layers combine simple features into complex ones. This can require fewer 
 
 深层把简单特征组合成复杂特征。表示同样的复杂规律时，所需神经元可能比单个宽隐藏层更少。
 
-- [ ] 英文补答两个得分点，之后回测 Q16。
+03:57 · 看过范句后补答，信心未报。
+
+> deep layers combine simple features into complex features
+>
+> It can improve its effiency, which compared with one wide layer
+
+参照样卷按语意估 2/2。第一句明确说明组合特征，第二句提到和一个宽层相比的效率。英文比较句不完整，有丢分风险。efficiency 表示效率，直接写 fewer neurons 更具体。
+
+A deep network can use fewer neurons than a single wide hidden layer.
+
+深层网络可以用比单个宽隐藏层更少的神经元表示同样的规律。
+
+- [x] 已补答两个得分点。
+- [ ] 间隔后无提示复测 Q8。
