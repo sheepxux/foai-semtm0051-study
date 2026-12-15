@@ -604,3 +604,17 @@ Use the features (1, sin x, cos x). The model is linear in the parameters a, b a
 
 - [x] 换为二次多项式后写出完整特征向量。
 - [ ] 稍后再独立复测三角函数题。
+
+## 36 · Q21 卷积层参数较少的原因
+
+05:22 · ChatGPT（OpenAI Codex）记录。间隔复测，未给出关键词。信心未报。
+
+> yes, I remeber it.
+>
+> Because it share weight and local patch
+
+按语意估 2/2。权重共享、局部连接各 1 分。原句可能让人误解为共享图像块，考场要说清共享的对象是权重，每个输出只依赖一小块输入。保留样卷首答 0/2。
+
+Weights are shared across positions, and each output uses only a local patch.
+
+不同位置共享权重，每个输出只用一小块输入。
