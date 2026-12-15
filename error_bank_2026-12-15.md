@@ -234,4 +234,17 @@ The model fails to learn the training patterns. Training and validation losses s
 
 模型没学好训练数据的规律。训练损失和验证损失都居高不下，且彼此接近。
 
-- [ ] 用英文补答两个得分点，稍后回测 Q16。
+03:39 · 看过范句后英文补答，信心未报。
+
+> The model is too sample, and it not trained long enough.
+>
+> Both training and validation lossed are so high and close to each other
+
+按语意估 2/2。模型太简单或训练不足得 1 分，两种损失都高且接近得 1 分。保留无提示 0/2。拼写用 simple 和 losses，两种原因可单独出现，用 or 连接。
+
+The model is too simple or has not been trained long enough. Training and validation losses are both high and close together.
+
+模型太简单或训练时间不足。训练损失与验证损失都高且接近。
+
+- [x] 用英文补答两个得分点。
+- [ ] 间隔后无提示复测 Q14。
