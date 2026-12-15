@@ -398,4 +398,12 @@ Softmax converts a vector of scores into a probability distribution.
 
 Softmax 把一组分数转换成概率分布。
 
-- [ ] 独立补答公式，可口述分子、分母。之后回测 Q8。
+04:18 · 追问分子和分母，未提供公式提示，信心未报。
+
+> 分子是e^ai，分母是所有的e^aj相加
+
+公式正确，得 1/1。结合前面的定义，本轮分步作答估 2/2。考试写明 probability distribution。
+
+$$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
+
+- [x] 正确口述公式。
