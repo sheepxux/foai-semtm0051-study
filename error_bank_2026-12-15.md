@@ -247,7 +247,7 @@ The model is too simple or has not been trained long enough. Training and valida
 模型太简单或训练时间不足。训练损失与验证损失都高且接近。
 
 - [x] 用英文补答两个得分点。
-- [ ] 间隔后无提示复测 Q14。
+- [x] 间隔后无提示复测 Q14 变式，见第 17 项。
 
 ## 16 · Q16 是否要写 KL
 
@@ -270,3 +270,17 @@ KL 项鼓励编码器给出的潜在分布接近先验。
 按语意给 KL 项 1/1。结合前两句，补答后估 2/2，保留原先独立作答的 1/2。英文可写 “The KL term keeps the distribution close to the prior.”
 
 - [ ] 间隔后检查能否独立写出两个得分点。
+
+## 17 · Q14 欠拟合独立复测
+
+03:48 · ChatGPT（OpenAI Codex）记录。自编变式，要求给出欠拟合的一个原因，并描述训练与验证损失。信心未报。
+
+> (a)The model is too sample and it trained not long enough
+>
+> (b)When it underfitting, the traning and validation losses be so high and close to each other
+
+按语意估 2/2。第一问只需一个原因，训练时间不足可得 1 分。第二问两种损失都高且接近得 1 分。拼写注意 simple（简单的）、sample（样本）和 training。保留[最初的回答及订正](#15--q14-欠拟合)。
+
+(a) The model is too simple. 模型太简单。
+
+(b) Training and validation losses are both high and close together. 训练损失和验证损失都高且接近。
