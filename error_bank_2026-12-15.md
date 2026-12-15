@@ -499,7 +499,7 @@ Deep networks combine simple features into complex features. They can use fewer 
 小学习率一问已说出收敛慢，按语意 1/1。大步长一问答出了振荡，但缺主语，误用 diverse，第二分有风险。保留无提示 0/2。可写 Training converges slowly. The loss may oscillate or diverge. 收敛与发散的英文分别是 converge 与 diverge。
 
 - [x] 已补答两问。
-- [ ] 换题后回测大步长时损失的表现。
+- [x] 已回测大步长时损失的表现，见第 33 项。
 
 ## 29 · Q5 Softmax 排列顺序
 
@@ -538,3 +538,17 @@ Deep networks combine simple features into complex features. They can use fewer 
 无提示复测 2/2。完整遍历训练集一次，定义 1 分。每个 minibatch 更新一次，12,000 ÷ 80 = 150，计算 1 分。原卷 1/2 保留。
 
 本轮五题已答。Q5 换序正确，Q9 两端极限及纵轴交点正确，Q12 折点及分段正确，Q13 两项正确。Q9、Q12 未重画图，不合计整轮卷面成绩。Q2 仍需无提示回测。
+
+## 33 · Q2 学习率过大
+
+05:09 · ChatGPT（OpenAI Codex）记录。间隔后单问学习率过大的后果，未给关键词，信心未报。
+
+> the loss may oscillate and deverge
+
+按语意估 1/1。主语 loss 正确，想起了振荡和发散。发散拼作 diverge，两种可能用 or 连接更准确。仅评本问。
+
+The loss may oscillate or diverge.
+
+损失可能振荡或发散。
+
+- [ ] 复测学习率过小的后果。
