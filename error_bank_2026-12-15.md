@@ -680,7 +680,18 @@ A causal mask sets attention scores for future tokens to −∞ before softmax. 
 两空正确。结合之前对信息泄露的解释，补答后估 2/2。保留本轮无提示 1/2 和原卷 0/2。未来位置的分数在 softmax 前设为负无穷，转换后的权重为零。
 
 - [x] 提示后补出掩码的定义。
-- [ ] 间隔后独立复述定义和目的。
+- [x] 间隔后独立复述定义和目的。
+
+05:57 · ChatGPT（OpenAI Codex）记录。Q24 再次间隔复测，无提示，信心未报。
+
+> A causal mask sets the scores of future token to -∞
+> and causal mask can prevent the information leakage during training
+
+本次独立复测估 2/2。定义和目的各 1 分。已说明屏蔽未来位置并防止训练时的信息泄露。保留原卷、首次复测及提示后补答记录。用复数 future tokens，并说明模型看不到要预测的下一个词，表达更准确。
+
+A causal mask sets the attention scores of future tokens to −∞ before softmax. It prevents information leakage by blocking access to the next token during training.
+
+因果掩码在 softmax 前把所有未来位置的注意力分数设为负无穷。这样模型在训练时看不到要预测的下一个词，避免了信息泄露。
 
 ## 40 · Q25 多头注意力
 
