@@ -146,7 +146,7 @@ $$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
 
 看过简短范句后学生回复「ok I remember」，尚未独立复述。
 
-- [ ] 间隔后再测完整 Q16。
+- [x] 间隔后复测 Q16，见第 12 项。
 
 ## 10 · Q10 换数独立复测
 
@@ -182,3 +182,13 @@ Since $W_1W_2$ is a single matrix, the two layers are equivalent to one linear l
 
 - [x] 讲解后判断三层能否合并。
 - [ ] 间隔后用英文独立解释矩阵合并的理由。
+
+## 12 · Q16 采样和 KL 项
+
+03:27 · ChatGPT（OpenAI Codex）记录。间隔后再次口述，提醒使用之前的短句，未提示关键词。信心未报。
+
+> AE is fixed latent feature, and VAE is mean and variance, and it sampling learned the KL close to probability distribution
+
+按表达意图估 1/2。记住了固定编码、均值、方差和采样，需明确抽取的是 z。第二点没有说明先验，也没说清两个分布的关系。训练时从编码器给出的分布采样 z，KL 项鼓励该分布接近先验。
+
+- [ ] 先补出哪个分布接近哪个分布，之后再无提示复测完整 Q16。
