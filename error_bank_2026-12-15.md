@@ -474,7 +474,17 @@ Deep networks combine simple features into complex features. They can use fewer 
 
 深层网络把简单特征组合成复杂特征。表示同样的规律时，它们可能比只有一个宽隐藏层的网络需要更少的神经元。
 
-- [ ] 下次复测检查能否写清 complex features 和 one wide hidden layer。
+- [x] 已独立写清 complex features 和 a single wide layer。
+
+06:08 · ChatGPT（OpenAI Codex）记录。样卷 Q8 无提示间隔复测，信心未报。
+
+> deep neural networks combine simple features into complex features, and it can require fewer neurons than a single wide layer.
+
+按样卷估 2/2。简单特征组合成复杂特征得 1 分，与单个宽层相比可能用更少的神经元得 1 分。networks 为复数，后面用 they。补上 hidden 使比较更明确。
+
+Deep neural networks combine simple features into complex features. They can require fewer neurons than a network with a single wide hidden layer.
+
+深层神经网络把简单特征组合成复杂特征。表示同一函数时，它们可能比只有一个宽隐藏层的网络需要更少的神经元。
 
 ## 28 · Q2 学习率过小和过大
 
