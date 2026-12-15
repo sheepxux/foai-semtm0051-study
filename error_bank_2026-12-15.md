@@ -328,4 +328,18 @@ An AE gives a fixed latent vector. A VAE samples z from a distribution with a le
 
 AE 给出固定的潜在向量。VAE 从由编码器预测的均值和方差所确定的分布中采样 z。KL 项鼓励该分布接近先验。
 
-- [ ] 接着无提示复测 Q17，稍后再测 Q8。
+- [x] 已无提示复测 Q17，见第 20 项。
+
+## 20 · Q17 从先验生成新样本
+
+04:01 · ChatGPT（OpenAI Codex）记录。样卷 Q17 无提示复测，信心未报。
+
+> sample z to prior by mean and variance
+
+按意图估 1/2。提到了采样和先验，方向要明确写 from the prior。第二步遗漏了 decoder。训练时从编码器针对输入给出的分布采样，生成全新样本时直接从先验采样，无需编码器预测均值和方差。与[第 1 项的提示后补答](#01--q17-从训练好的-vae-生成样本)分开记录。
+
+Sample z from the prior and pass it through the decoder.
+
+从先验分布中取样得到 z，再送入解码器生成新样本。
+
+- [ ] 补答两步，再间隔回测 Q8 和 Q17。
