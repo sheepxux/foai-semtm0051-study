@@ -635,4 +635,15 @@ Each key is compared with the query to determine attention weights.
 
 把每个键与查询进行比较，用匹配结果计算注意力权重。字典中的词条名相当于键，释义相当于值。
 
-- [ ] 补答 Key 的作用，随后复测 Q23。
+05:26 · 看过范句后单独补答 Key 的作用，信心未报。
+
+> compared with query to determine the attention weight
+
+已说清与查询比较以确定注意力权重。结合前面的 Q 和 V，补答后估 2/2，保留本轮首答 1/2。考场可写完整句。
+
+Each key is compared with the query to determine its attention weight.
+
+每个键都与查询进行比较，用来确定对应的注意力权重。
+
+- [x] 已补答 Key 的作用。
+- [ ] 间隔后独立复述 Q、K、V 三者的作用。
