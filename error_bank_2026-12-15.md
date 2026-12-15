@@ -126,4 +126,11 @@ $$\operatorname{softmax}(a)_i=\frac{e^{a_i}}{\sum_j e^{a_j}}$$
 
 练习估分 1.5/2。样卷两问各 1 分，半分为练习反馈。第一问 1/1，能说出大部分变为零，用 hidden activations 更准确。第二问 0.5/1，记得候选特征多，但 fixed features 容易误解为每个输入都用同一组。每个输入只需激活少数特征，具体组合可随输入改变。
 
-- [ ] 补答 (b)，稍后无提示回测 Q16 和 Q10。
+01:08 · 讲解 few 与 fixed 并提供范句后，学生补答 (b)，信心未报。
+
+> because the wider hidden layer provides more features, but only activate few features
+
+补答 (b) 估 1/1。能说明候选特征多、只激活少数。可以写成 only a few are active for each input。结合 (a)，订正后 2/2，保留无提示复测 1.5/2。
+
+- [x] 补答 (b)。
+- [ ] 无提示回测 Q16 和 Q10。
