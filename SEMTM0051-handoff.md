@@ -1,8 +1,10 @@
 # SEMTM0051 · 2026 年 12 月 12–15 日复习交接
 
-> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 15 日 06:42 复习记录（伦敦时间）
+> **复习计划与交接整理**　ChatGPT（OpenAI Codex）　·　2026 年 12 月 15 日 06:44 复习记录（伦敦时间）
 
 ## 续学位置
+
+**12 月 15 日 06:44 · 计算和概念题变式**　已整理[考前换问法练习](#考前换问法练习)。本次讨论题型，未计分。Q17 暂停待答，之后回顾 Q18。
 
 **12 月 15 日 06:40 · Q19 变式**　卷积边长正确，池化多算 1，估 1/2。已讲完整公式与简式中的首个窗口。06:42 讲解填充后换为 40 × 40，两个边长均正确，未写过程。接续 Q17 和 Q18。见[第 45 项](error_bank_2026-12-15.md#45--q19-池化公式中的加一)。
 
@@ -1507,3 +1509,28 @@ ChatGPT（OpenAI Codex）记录。已讲解损失下降缓慢的英文说法，�
 06:40 · Q19 已讲池化公式的 +1 和窗口计数。
 
 06:42 · Q19 讲后换数两项正确，接续 Q17。
+
+## 考前换问法练习
+
+ChatGPT（OpenAI Codex）整理。以下为自编变式和回答要点，未作答、未计分。按最近的错题排序，不代表正式卷题目或分值。
+
+### 计算题
+
+1. **Attention · 换一行。** 沿用[样卷](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051.pdf)长题 Q2 的向量，仍忽略缩放，改求第三个位置的输出。第三行分数为 (1, 0, 1)，没有未来位置。权重是 (e, 1, e)/(2e+1)，再乘 V 得到 ((e+1)/(2e+1), 2e/(2e+1)) ≈ (0.58, 0.84)。按题目要求区分 scores、weights 和 output，最后再舍入。
+2. **CNN · 改步长并加通道。** 输入 31×31×3，卷积核 3×3，P=1，S=2，输出通道 8。每边 ⌊(31+2−3)/2⌋+1=16。接 2×2 最大池化，步长 2、无填充，得到 8×8×8。卷积权重 216 个，偏置 8 个，共 224 个。若只问 spatial dimensions 就写 16×16 和 8×8。
+3. **交叉熵 · 换题目给出的类别。** 题目给 P(negative)=0.8，真实标签为 positive。先找真实类的概率 0.2，损失为 −ln(0.2) ≈ 1.609。
+4. **反向传播 · 反传后再更新。** 样卷的 ReLU 网络若 a₁=(−2, 3)，第一单元导数为 0，这个样本对 W₁ 第一列的梯度为 0。简单梯度下降中，若某个权重 w=1、梯度为 −4、学习率 0.1，更新后 w=1−0.1×(−4)=1.4。
+5. **VAE 和 SAE · 代值。** 若 μ=2、σ=1、ε=−0.5，则重参数化采样 z=μ+σε=1.5。若 SAE 的 h=(0, 2, 0, 3)，λ=0.1，则仅惩罚项 λ‖h‖₁=0.5，需要总损失时另加重建误差。
+
+### 概念题
+
+- **Why can a VAE generate a new sample without an input?** We can sample z from the prior and pass it through the decoder. 从先验采样后解码即可。若给定输入要求重建，则先编码。
+- **What if the KL term is removed?** The latent distribution may drift from the prior, so samples from the prior may decode poorly. 训练时的潜在分布可能偏离先验，生成质量可能变差。
+- **What if the SAE penalty is too strong?** Fewer features may activate, so reconstruction can get worse. 激活的特征可能太少，重建效果变差。
+- **Does a larger image require more convolutional parameters?** No. The same filters are shared across positions. 只改图像高宽，卷积层参数量不变，计算量通常增加。
+- **Why scale attention scores?** Scaling keeps large dot products from making softmax too peaked. 缩放能避免权重过分集中导致梯度很小。
+- **How can you spot overfitting?** Training loss keeps falling while validation loss starts rising. 训练损失继续下降，验证损失开始上升。
+
+### 依据
+
+[官方样卷第 6 页](https://github.com/semtm0051/2026_27/blob/main/exams/2026_sample_semtm0051.pdf#page=6)给出交叉熵、缩放注意力、Momentum、Adam 和高斯 KL 等公式。样卷未直接列出卷积输出边长和卷积参数量公式。正式卷提供哪些条目以当场为准。[Week 9 SAE Workshop](https://github.com/semtm0051/2026_27/blob/main/Week_09/Workshop/sae_workshop.ipynb)讨论稀疏约束。[Week 10 Workshop](https://github.com/semtm0051/2026_27/blob/main/Week_10/Workshop/cnn_transformer_workshop.ipynb)的 Discussion 3、12、15 涉及卷积参数、第三行注意力、缩放和过拟合。
