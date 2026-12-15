@@ -349,4 +349,12 @@ Sample z from the prior and pass it through the decoder.
 解码这一步正确，得 1/1。it 指采样得到的 z。保留无提示首答估分 1/2。尚未在同一句里完整写出采样来源和解码。
 
 - [x] 补出第二步。
-- [ ] 填写第一步的采样来源，再间隔回测 Q8 和完整 Q17。
+- [x] 填写第一步的采样来源。
+
+04:03 · 给出 “Sample z from the _____ and pass it through the decoder.” 学生填空，信心未报。
+
+> prior
+
+填空正确。两次提示后补答合计 2/2，保留无提示首答估分 1/2。
+
+- [ ] 间隔后独立复测完整 Q17。
